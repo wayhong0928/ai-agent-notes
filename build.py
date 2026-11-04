@@ -194,6 +194,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <h1>AI Agent 筆記</h1>
 <p><strong>開始用 Claude Code、Codex 這類 AI 代理工具之前，先弄懂它怎麼運作、怎麼設定，以及哪些事要自己把關。</strong></p>
 <p>Claude、Codex 與 AI 代理工具的整理筆記</p>
+<p>本站已不再定期更新，最後一次查證是 2026-10-24。各頁頁首有該頁的查證日期，工具與方案請以官方最新說明為準。</p>
 </header>
 
 <figure class="fam fam-shot">
@@ -262,7 +263,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 
 <footer class="foot">
 <p>這是個人整理筆記，不是官方文件；工具與方案變動很快，請以官方最新說明為準。</p>
-<p><a href="pages/about.html">關於這個網站</a>　·　<a href="{repo}">GitHub</a>　·　最後更新：2026-09</p>
+<p><a href="pages/about.html">關於這個網站</a>　·　<a href="{repo}">GitHub</a></p>
 </footer>
 
 </main>
