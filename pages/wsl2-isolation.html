@@ -81,13 +81,13 @@
 <li>「WSL users have full access to their Linux instances.」</li>
 </ul>
 <p>這些預設是為了讓兩邊好整合。下表逐條列出預設開著的通道：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>通道</th>
-<th>預設</th>
-<th>實際上代表什麼</th>
-<th>怎麼關</th>
+<th class="col-w">通道</th>
+<th class="col-w">預設</th>
+<th class="col-w">實際上代表什麼</th>
+<th class="col-w">怎麼關</th>
 </tr>
 </thead>
 <tbody>
@@ -122,19 +122,19 @@
 <td>本頁不處理；這是 Windows 那一側的存取</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition warning">
 <p class="admonition-title">推論：預設 WSL2 裡的 agent，碰得到的 Windows 檔案大致等於你自己的帳號</p>
 <p>上表前兩列合起來看（<code>/mnt/c</code> 權限照 Windows 使用者換算、Windows 程式以目前使用者身分執行），在沒改設定的 WSL2 裡讓 agent 不受限地跑指令，它能動到的 Windows 檔案範圍，大致就是你 Windows 帳號能動到的範圍。這是本站依 Microsoft 文件推出來的結論，Microsoft 沒有用這句話寫過。</p>
 </div>
 <h3 id="wslconfig-和-wslconf-差在哪"><code>.wslconfig</code> 和 <code>wsl.conf</code> 差在哪</h3>
 <p>兩個設定檔名字很像，管的範圍不同[4]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th></th>
-<th><code>.wslconfig</code></th>
-<th><code>wsl.conf</code></th>
+<th class="col-w"><code>.wslconfig</code></th>
+<th class="col-w"><code>wsl.conf</code></th>
 </tr>
 </thead>
 <tbody>
@@ -154,7 +154,7 @@
 <td>自動掛載、interop、預設使用者、systemd 等</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>要把「某一個實驗 distro」關起來，用的是 <code>wsl.conf</code>。<code>.wslconfig</code> 的網路設定會一起影響你平常用的 distro；把 <code>networkingMode</code> 設成 <code>none</code> 也會讓 agent 連不到它自家的 API（推論：Claude Code、Codex 都要連網才能跟模型溝通）。Microsoft 也建議改 <code>.wslconfig</code> 時優先用開始功能表裡的「WSL Settings」，不要手改檔案[4]。</p>
 <p>改完設定要等 distro 完全停下來再啟動才會生效。官方說關掉所有該 distro 的視窗後通常要約 8 秒；想馬上生效可以用 <code>wsl --terminate &lt;distro 名稱&gt;</code> 立刻停掉那個 distro[4]。</p>
 <h2 id="三安裝與確認版本">三、安裝與確認版本</h2>
@@ -286,12 +286,12 @@ wsl -d agent-lab
 </code></pre>
 <h3 id="步驟-5確認有效">步驟 5：確認有效</h3>
 <p>在 <code>agent-lab</code> 裡逐行執行。右邊是依官方文件推得的預期，本站沒有實測：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>指令</th>
-<th>預期</th>
-<th>依據</th>
+<th class="col-w">指令</th>
+<th class="col-w">預期</th>
+<th class="col-w">依據</th>
 </tr>
 </thead>
 <tbody>
@@ -311,7 +311,7 @@ wsl -d agent-lab
 <td>interop 關掉會擋下啟動 Windows 程式[4]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition danger">
 <p class="admonition-title">這一層擋得住意外，擋不住有 root 權限的程式</p>
 <p><code>/etc/wsl.conf</code> 是 distro 裡的一個檔案，Microsoft 也寫明關掉自動掛載後仍可手動掛載[4]。能用 root 權限的程式就能把它改回去或自己掛載（推論）。所以這一層只能讓 agent 預設碰不到 Windows，還要配合下一頁的 agent 沙箱一起用。</p>
@@ -333,12 +333,12 @@ wsl -d agent-lab-restore
 <p>官方原文：「Once unregistered, all data, settings, and software associated with that distribution will be permanently lost.」[8] 執行前確認備份檔存在，而且你剛才已經從它還原成功過一次。</p>
 </div>
 <h2 id="六檔案放-linux-那邊還是放-mntc">六、檔案放 Linux 那邊，還是放 <code>/mnt/c</code></h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th></th>
-<th>放 Linux 檔案系統（例如 <code>~/code/proj</code>）</th>
-<th>放 Windows 磁碟（<code>/mnt/c/...</code>）</th>
+<th class="col-w"></th>
+<th class="col-w">放 Linux 檔案系統（例如 <code>~/code/proj</code>）</th>
+<th class="col-w">放 Windows 磁碟（<code>/mnt/c/...</code>）</th>
 </tr>
 </thead>
 <tbody>
@@ -363,7 +363,7 @@ wsl -d agent-lab-restore
 <td>原本的 Windows 路徑</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Microsoft、Anthropic、OpenAI 三方文件的方向一致：給 agent 用的專案放在 Linux 檔案系統裡，速度比較快，也配合得上前面關掉自動掛載的設定。</p>
 <h2 id="七從安裝到驗證勾選清單">七、從安裝到驗證：勾選清單</h2>
 <p>勾選狀態只存在這台裝置的這個瀏覽器。</p>
@@ -431,12 +431,12 @@ wsl -d agent-lab-restore
 <li>給 agent 的專案放在 Linux 檔案系統，速度比較快，也配合得上關掉自動掛載的設定。</li>
 </ul>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -501,7 +501,7 @@ wsl -d agent-lab-restore
 <td><a href="https://code.claude.com/docs/en/troubleshoot-install">https://code.claude.com/docs/en/troubleshoot-install</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="agent-sandbox.html">Coding agent 沙箱：Claude Code 與 Codex</a>｜<a href="official-config.html">Claude Code 設定總覽</a>｜<a href="agent-basics.html">AI Agent 怎麼運作</a></p>
 </article>
 <nav class="pager"><a class="prev" href="commands-cheatsheet.html">← 新手指令速查</a><a class="next" href="agent-sandbox.html">Coding agent 沙箱：Claude Code 與 Codex →</a></nav>

@@ -70,13 +70,13 @@
 <p>Claude 與 ChatGPT／Codex 加起來有五種以上的介面，名字又常常互相借用（Cowork、Work、Codex 分頁、Codex App……），第一次接觸很容易搞錯。這頁先用一張精簡表對照八種常見介面，細節放進表格下方的逐介面說明，再挑出最容易搞混的六組單獨說明。每一格背後都有來源，標記沿用查證文件的原始編號（<code>S</code>＝Claude 官方來源、<code>O</code>＝ChatGPT／Codex 官方來源、<code>X</code>＝補充查證來源），對照表列在頁尾；查無明確資料的格子直接寫「查無」，不用推測填補。</p>
 <h2 id="主表介面-方案">主表：介面 × 方案</h2>
 <p>「✅」可用、「❌」不可用、「⚠️」有限制或需額外條件、「？」查無或官方文件互相矛盾。這裡只列最關鍵的三個判斷維度，完整說明（跑在哪裡、Skill／Plugin／MCP 細節、適用情境）在表格下方的「逐介面細節」，來源標記也都在那裡。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>介面</th>
-<th style="text-align: center;">本機讀寫</th>
+<th class="col-w">介面</th>
+<th class="col-w" style="text-align: center;">本機讀寫</th>
 <th style="text-align: center;">執行指令</th>
-<th>最低方案</th>
+<th class="col-w">最低方案</th>
 </tr>
 </thead>
 <tbody>
@@ -129,7 +129,7 @@
 <td>桌面 App Free 起；CLI／IDE Plus 起</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition warning">
 <p class="admonition-title">2026-09-16 起：Cowork 正在併入一般 Chat（分階段推出，尚未全面生效）</p>
 <p>Claude 官方公告 Cowork 與一般 Chat 正在合併成同一個體驗，<strong>是分階段推出，不是已經全面生效</strong>：Pro／Max 帳號正在逐步收到（即使同方案，不同帳號收到的時間點也不一樣），Free 官方說「即將推出」但目前尚未開始。Team 的部分，2026-09-16 的官方部落格寫「隨後跟上」，但 2026-10-05 更新的 Team／Enterprise 說明頁寫兩者目前維持 chat 與 Cowork 分開的現狀，這裡以較新的說明頁為準<sup id="fnref:fresh4"><a class="footnote-ref" href="#fn:fresh4">4</a></sup>。Enterprise 在變動前會提前至少 30 天通知。合併後的體驗裡沒有獨立的「Cowork 模式」可切換，原本只有 Cowork 才有的檔案操作、任務、connector、skill 能力，在任何一段對話裡都能自動用到，由 Claude 自己判斷要不要動用。上面表格裡「Cowork」這一列，對還沒收到新體驗的帳號仍然照原樣運作；已經收到新體驗的帳號，請把這一列的能力直接理解成「一般對話多了這些能力」，不是找不到 Cowork 分頁就是設定錯了 [S25][S26][S27]。</p>
@@ -235,12 +235,12 @@
 <li>只有免費帳號、想先試試程式碼代理 → ChatGPT Free／Go 裡的 Codex（尤其桌面 App 內最明確可用）；Claude Code 免費帳號完全用不到，見<a href="free-tier.html">免付費區</a>。</li>
 </ul>
 <h2 id="資料來源2026-09-16-查證">資料來源（2026-09-16 查證）</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>URL</th>
-<th>用途</th>
+<th class="col-w">URL</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -430,7 +430,7 @@
 <td>Codex App Server 定位說明</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="free-tier.html">免付費區</a>｜<a href="paid-tier.html">付費區</a>｜<a href="claude-codex.html">Claude Code + Codex 協作</a></p>
 <div class="footnote">
 <hr />

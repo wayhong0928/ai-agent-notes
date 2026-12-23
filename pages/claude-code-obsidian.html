@@ -145,13 +145,13 @@ claude
 <h2 id="路徑-cmcp-server讓-claude-透過-obsidian-本身操作-vault">路徑 C：MCP server（讓 Claude 透過 Obsidian 本身操作 vault）</h2>
 <p>適合「Claude Code 跑在別的目錄、甚至別台機器，但要碰 vault」，或是你要的是 Obsidian 的搜尋／指令面板而不只是檔案內容。</p>
 <h3 id="目前找得到還在維護的選項">目前找得到、還在維護的選項</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>專案</th>
-<th>型態</th>
-<th>最後更新</th>
-<th>狀態與注意事項</th>
+<th class="col-w">專案</th>
+<th class="col-w">型態</th>
+<th class="col-w">最後更新</th>
+<th class="col-w">狀態與注意事項</th>
 </tr>
 </thead>
 <tbody>
@@ -174,7 +174,7 @@ claude
 <td><strong>已逾一年未更新</strong>，19 個開放 issue。<em>整理者觀察</em>：它的功能定位（<code>/ide</code> 自動探索）與路徑 D 的 Claude Code IDE 高度重疊，而後者維護較新，因此不建議新裝</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>整理者觀察</strong>：2025 年那一波「先裝 local REST API plugin，再裝一個獨立 MCP server 去接它」的兩層架構，現在大致過時了——<code>obsidian-local-rest-api</code> 自己就內建 MCP server，少一層就少一層壞。除非你有特別理由（例如需要 <code>mcp-obsidian</code> 獨有的某個工具），否則直接用下面的設定。另外 GitHub 上還有若干小型 fork 與變體（例如 <code>obsidian-mcp-router</code>），星數個位數、未經廣泛使用，這頁不列入推薦。</p>
 </blockquote>
@@ -209,13 +209,13 @@ claude
 </blockquote>
 <h2 id="路徑-dobsidian-社群-plugin在-obsidian-裡直接用-claude-code">路徑 D：Obsidian 社群 plugin（在 Obsidian 裡直接用 Claude Code）</h2>
 <p>前面三條都是「Claude Code 去找 vault」。這條反過來：<strong>在 Obsidian 視窗裡就能用 Claude Code</strong>。以下全部來自 Obsidian 官方社群 plugin 目錄，不是 Anthropic 官方產品。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Plugin</th>
-<th>作者</th>
-<th>做什麼</th>
-<th>現況</th>
+<th class="col-w">Plugin</th>
+<th class="col-w">作者</th>
+<th class="col-w">做什麼</th>
+<th class="col-w">現況</th>
 </tr>
 </thead>
 <tbody>
@@ -238,7 +238,7 @@ claude
 <td>官方目錄顯示 3000 次下載、v1.0.5、2026-05-15 更新 [G10]<sup id="fnref:fresh5"><a class="footnote-ref" href="#fn:fresh5">5</a></sup>。<em>整理者觀察</em>：以下載數與更新頻率看，規模明顯小於上面兩個。需本機已安裝並登入 Claude Code CLI（<code>claude</code> 要在 PATH 上）、僅桌面版、Obsidian 1.7.2+ [G10]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Claude Code IDE 的作者自己把定位講得很清楚：<strong>Claude Code 本來就能直接讀寫 vault 裡的檔案，這個 plugin 補的是反方向的「編輯器上下文」</strong>——你現在開著哪篇、選了哪一段 [G1]。也就是說它跟路徑 A 是疊加關係，不是取代關係。</p>
 <blockquote>
 <p><strong>整理者觀察</strong>：三個的取向完全不同。想「在 Obsidian 裡跟 agent 對話、讓它改筆記」選 Claudian；已經習慣在終端機用 Claude Code、只是希望它知道你在看哪篇，選 Claude Code IDE（而且它唯讀，風險最低）；Claude Code Skills 適合已經把自己的寫作規則做成 skill 的人。三個都是社群作品，Anthropic 不背書也不支援。</p>
@@ -252,11 +252,11 @@ claude
 <p><strong>整理者觀察</strong>：能連，不代表好用。Cowork 碰不到本機終端機，等於路徑 B 的 Obsidian 官方 CLI 完全用不上——改名不更新連結、開不了日記。加上「桌面 App 必須開著」這個限制，實務上要對 vault 做有結構的整理，Claude Code 仍然是比 Cowork 合適的工具。這段是操作判斷，不是官方說法。</p>
 </blockquote>
 <h2 id="怎麼選整理者觀察">怎麼選（整理者觀察）</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>你想做的事</th>
-<th>建議路徑</th>
+<th class="col-w">你想做的事</th>
+<th class="col-w">建議路徑</th>
 </tr>
 </thead>
 <tbody>
@@ -285,14 +285,14 @@ claude
 <td>目前沒有好答案；Cowork 需要桌面 App 開著 [A6]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="資料來源2026-09-17-查證">資料來源（2026-09-17 查證）</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>URL</th>
-<th>用途</th>
+<th class="col-w">URL</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -397,7 +397,7 @@ claude
 <td>Claude Code Skills 的官方目錄資訊與執行需求</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>註：A 系列為 Anthropic 官方文件，B 系列為 Obsidian 官方說明，G 系列為 GitHub 專案與 Obsidian 社群 plugin 目錄（社群作品，Anthropic 與 Obsidian 官方均不背書）。</p>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="official-config.html">Claude Code 設定總覽</a>｜<a href="paid-tier.html">付費區</a></p>
 <div class="footnote">

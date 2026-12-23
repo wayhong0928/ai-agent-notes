@@ -73,13 +73,13 @@
 <p>以下這句是整理者的推論，不是量化研究的結論：AI 代理讓打字寫程式這個動作本身變得更快，因此風險容易往前後兩端推，前端推向「有沒有把要做的事講清楚」，後端推向「有沒有人真的檢查過產出」。這裡沒有可靠研究支持「變快了多少」的具體數字，本頁也不會寫這類數字。如果只看到「AI 讓實作變快」就直接跳過需求跟驗證，反而是常見的翻車模式。</p>
 </div>
 <h2 id="一各階段對照表">一、各階段對照表</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>階段</th>
-<th>AI 可以幫什麼</th>
-<th>人一定要做的事</th>
-<th>常見翻車點</th>
+<th class="col-w">階段</th>
+<th class="col-w">AI 可以幫什麼</th>
+<th class="col-w">人一定要做的事</th>
+<th class="col-w">常見翻車點</th>
 </tr>
 </thead>
 <tbody>
@@ -120,7 +120,7 @@
 <td>說明檔案越寫越長，重要規則反而被忽略；沒寫進說明檔的慣例，換一個 session 就要重新講一次[3]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="二規格驅動開發spec-driven-developmentsdd">二、規格驅動開發（Spec-Driven Development，SDD）</h2>
 <h3 id="是什麼">是什麼</h3>
 <p>規格驅動開發是把「要做什麼、為什麼要做」寫成一份明確規格，再依規格產出技術計畫與可執行的任務清單，最後用一個收斂（convergence）步驟驗證實作是不是真的符合規格，不符合就回頭再對齊。這個定義來自 GitHub 官方的 <code>spec-kit</code> 專案，原文把核心精神講成「先決定 what 跟 why，再決定 how」（原文：Define what and why before deciding how to build it）[4]。<code>spec-kit</code> 把整個流程拆成幾個階段：Constitution（每個專案一次，訂出這個專案不變的原則）→ Specify（寫規格）→ Plan（技術計畫）→ Tasks（任務清單）→ Implement（實作）→ Converge（收斂，反覆進行直到實作與規格一致）[4]。</p>
@@ -184,11 +184,11 @@
 <h3 id="5-驗證">5. 驗證</h3>
 <p><strong>人</strong>：要求看實際執行輸出，不接受「應該沒問題」這句話。</p>
 <p><strong>誰審查</strong>：審查者不能是寫這段程式碼的那個執行者。兩種分工對應到：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>步驟 4 的實作者</th>
-<th>這一步的審查者</th>
+<th class="col-w">步驟 4 的實作者</th>
+<th class="col-w">這一步的審查者</th>
 </tr>
 </thead>
 <tbody>
@@ -201,7 +201,7 @@
 <td>乾淨上下文的 Claude Code</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>不論哪種分工，審查者只看 diff 跟驗收條件，不看實作過程中的推理，重新跑一次測試案例，並額外測邊界情況（空目錄、沒有任何連結的檔案、連結指向自己）。</p>
 <p><strong>驗收條件</strong>：貼出實際測試輸出（通過／失敗各幾條）；審查者發現的問題只處理會影響正確性的部分，其餘瑣碎建議（例如變數命名風格）可以判斷後決定不修，但要講清楚跳過了什麼。</p>
 <h3 id="6-交付">6. 交付</h3>
@@ -214,12 +214,12 @@
 <p>這一節整段是整理者對照官方文件推出的觀察，不是某篇研究的結論，也沒有量化數字支持：敏捷式方法原本假設的瓶頸是「寫程式碼要花多少時間」，Sprint 的節奏、Kanban 的 WIP 控制，都是在管理人力這個稀缺資源。如果 AI 代理讓寫程式碼這個動作變快，瓶頸有可能移到「怎麼確認 AI 寫出來的東西是對的」，也就是驗證這一段。官方 best practices 裡反覆出現的主題確實是驗證：給 AI 一個能自己跑的檢查、用乾淨上下文的審查者、用證據而非斷言判斷是否完成[2]，但官方沒有把這個現象直接連到「敏捷式的瓶頸轉移」這個框架上，這個連結是整理者自己推的，也沒有可靠的量化研究支持「變快了多少」。</p>
 </div>
 <h2 id="七風險清單">七、風險清單</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>風險</th>
-<th>說明</th>
-<th>避法</th>
+<th class="col-w">風險</th>
+<th class="col-w">說明</th>
+<th class="col-w">避法</th>
 </tr>
 </thead>
 <tbody>
@@ -249,14 +249,14 @@
 <td>換一個乾淨上下文的審查者，只看 diff 跟驗收條件，見<a href="harness.html">harness 頁</a>的驗證分級</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>主張</th>
-<th>來源</th>
+<th class="col-w">主張</th>
+<th class="col-w">來源</th>
 </tr>
 </thead>
 <tbody>
@@ -311,7 +311,7 @@
 <td>整理者觀察，正文已標示，查無官方出處</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="sdlc-traditional.html">SDLC 與流程模型</a>｜<a href="dev-practices.html">開發實踐：TDD、BDD、DDD 與 SDD</a>｜<a href="claude-codex.html">Claude Code + Codex 協作</a>｜<a href="harness.html">把 AI 代理的工作環境設計得可靠</a></p>
 </article>
 <nav class="pager"><a class="prev" href="dev-practices.html">← 開發實踐：TDD、BDD、DDD 與 SDD</a><a class="next" href="official-config.html">Claude Code 設定總覽 →</a></nav>

@@ -24,7 +24,7 @@
   --toc-w: 220px;
   --serif: "Noto Serif TC", "Source Han Serif TC", "PingFang TC", "Songti TC", Georgia, serif;
   --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, "Courier New", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -195,7 +195,7 @@ pre code { background: none; padding: 0; font-size: .875rem; }
 
 /* ---------- 表格 ---------- */
 .doc table {
-  width: 100%; border-collapse: collapse; margin: 1.2rem 0 1.6rem; font-size: .875rem;
+  width: 100%; border-collapse: collapse; margin: 0; font-size: .875rem;
   background: var(--panel);
 }
 .doc thead th {
@@ -204,11 +204,12 @@ pre code { background: none; padding: 0; font-size: .875rem; }
 }
 .doc td, .doc th { border-bottom: 1px solid var(--rule-soft); padding: .55rem .7rem; vertical-align: top; }
 .doc tbody tr:hover { background: var(--bg-soft); }
-.doc table + p { margin-top: -.4rem; }
+.tablewrap + p { margin-top: -.4rem; }
 
 /* 讓寬表格可以自己捲動 */
-.doc table { display: block; overflow-x: auto; white-space: normal; }
-@media (min-width: 900px) { .doc table { display: table; } }
+.tablewrap { overflow-x: auto; margin: 1.2rem 0 1.6rem; }
+.doc th.col-w { min-width: 7.2rem; }
+.doc td a { overflow-wrap: anywhere; }
 
 /* ---------- 提示框（admonition） ---------- */
 .admonition {

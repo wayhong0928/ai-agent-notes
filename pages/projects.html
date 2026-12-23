@@ -71,13 +71,13 @@
 <h2 id="1-現在有幾種projects">1. 現在有幾種「Projects」</h2>
 <p>先講結論：<strong>是同一條功能線的新舊兩版，正在交接，不是兩個獨立產品。</strong></p>
 <p>官方 Claude Code 文件在講新版 Projects 跟既有功能的關係時，明白把 claude.ai chat／Cowork 那個「先前的 Projects 體驗」跟新版擺在一起比較，原文：「Projects in claude.ai chat and Cowork: the earlier Projects experience, which groups conversations and reference files without threads or a coordinator. Those projects keep working as they do today <strong>until the redesigned experience reaches them</strong>。」[C1] 舊版目前照常運作，但官方講的方向很明確：新版最終會取代舊版，不是兩條永遠並行的產品線。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th></th>
-<th>舊版 Projects（claude.ai chat／Cowork）</th>
-<th>新版 Projects（beta，先從 Claude Code 推出）</th>
-<th>Claude Code 本機的「專案」</th>
+<th class="col-w"></th>
+<th class="col-w">舊版 Projects（claude.ai chat／Cowork）</th>
+<th class="col-w">新版 Projects（beta，先從 Claude Code 推出）</th>
+<th class="col-w">Claude Code 本機的「專案」</th>
 </tr>
 </thead>
 <tbody>
@@ -100,7 +100,7 @@
 <td>新版 Projects 的每個 thread 都會讀它，但<strong>不會</strong>讀你本機的 CLAUDE.md 或本機 auto memory [C1]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>第 2–4 節講舊版，第 5 節講 Claude Code 本機的「專案」概念，第 6 節講新版 beta。</p>
 <h2 id="2-舊版-claudeai-projects-能放多少東西">2. 舊版 claude.ai Projects 能放多少東西</h2>
 <p>Projects 讓你建立自成一體的工作空間，各自有獨立的對話歷史與知識庫，可以上傳文件、文字、程式碼給該 Project 底下所有對話共用 [S1]。</p>
@@ -121,11 +121,11 @@
 <p class="admonition-title">2026-09-19 更正：本站先前寫「Free 沒有 Projects」是錯的</p>
 <p>這頁與<a href="free-tier.html">免付費區</a>、<a href="paid-tier.html">付費區</a>原本都寫「Free 沒有 Projects」。經過兩位查證者各自直接讀 claude.com/pricing 與官方說明文章後確認：<strong>Free 帳號可以用 Projects，最多建立 5 個</strong>。開放時間查無，官方沒有寫是哪一天開始的。</p>
 </div>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>方案</th>
-<th>Projects 可用性</th>
+<th class="col-w">方案</th>
+<th class="col-w">Projects 可用性</th>
 </tr>
 </thead>
 <tbody>
@@ -150,7 +150,7 @@
 <td>✅ 同 Team [S1][S2]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>分享與協作僅 Team／Enterprise 開放：可用信箱單一分享，也可貼上信箱清單批次分享；權限分「Can view」（唯讀）與「Can edit」（可改指示、管理知識庫、管理成員）兩級 [S1][S2]。</p>
 <h2 id="5-claude-code-本機的專案是另一套邏輯">5. Claude Code 本機的「專案」是另一套邏輯</h2>
 <p>Claude Code 側講的「專案」，不是 claude.ai 那種產品功能，是靠 <code>CLAUDE.md</code> 分層＋<code>.claude/</code> 設定＋auto memory 這三件事撐起來的本機運作機制 [C2]。完整的分層規則、<code>.claude/rules/*.md</code> 怎麼拆檔、auto memory 四種類型，<a href="official-config.html">官方設定總覽</a>已經寫過，這裡不重複。</p>
@@ -158,12 +158,12 @@
 <h2 id="6-新版-projects-beta先從-claude-code-推出">6. 新版 Projects beta：先從 Claude Code 推出</h2>
 <p>新版是一個「協調型」對話：丟任務進去，Claude 會拆出多個 thread，每個 thread 通常是一個獨立的雲端 session（cloud session）<sup id="fnref:fresh1"><a class="footnote-ref" href="#fn:fresh1">1</a></sup>，在自己的 branch 上跑，關掉筆電也能繼續執行。官方原文：「A project is one ongoing conversation where Claude coordinates a stream of related work for you.」[C1]</p>
 <p><strong>每個新 thread 會自動載入什麼、不會載入什麼</strong>：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>單一 repository 的 project</th>
-<th>多個 repository 的 project</th>
+<th class="col-w">項目</th>
+<th class="col-w">單一 repository 的 project</th>
+<th class="col-w">多個 repository 的 project</th>
 </tr>
 </thead>
 <tbody>
@@ -188,19 +188,19 @@
 <td><strong>不套用</strong>（改由多個 repository 上層目錄的設定決定，沒有單一 repository 的檔案可讀）[C1]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>原文明確切這條線：「Cloud threads don't pick up anything from the Claude Code setup on your own machine.」<sup id="fnref:fresh3"><a class="footnote-ref" href="#fn:fresh3">3</a></sup>[C1] 這句話只吃 repo 裡版控的 <code>CLAUDE.md</code>／skills（repo 在 <code>.claude/settings.json</code> 啟用的 plugins 不會載入，要改在 Project settings &gt; Plugins 加）<sup id="fnref:fresh4"><a class="footnote-ref" href="#fn:fresh4">4</a></sup>，不吃你本機的 <code>~/.claude/CLAUDE.md</code> 或本機 auto memory。但<strong>不是只認 <code>CLAUDE.md</code></strong>：在 claude.ai 帳號層啟用的 skills，同樣會載入每個新 thread，跟 repo 裡的 skills 是兩條獨立的來源 [C1]。</p>
 <p><strong>方案限制與推出順序</strong>：目前只開放 Pro／Max，且是分階段推送，官方原文：「Projects are in public beta on Pro and Max plans and rolling out gradually, <strong>starting with accounts that have used cloud sessions and don't have existing projects in claude.ai chat or Cowork</strong>. They aren't available on Team or Enterprise plans yet.」[C1] 這句話交代了三件事：新版目前只給還沒有舊版 Projects 的帳號、之後會擴大到 Team／Enterprise、也會擴大到 chat 與 Cowork，不會永遠只綁在 Claude Code。</p>
 <p><strong>Project instructions 與 Project memory</strong>：Project instructions 上限 16,000 字元，每個新 thread 與協調對話都會收到 [C1]；Project memory 是 Claude 自己寫的筆記（需求、決策、雷點），每個 thread 啟動時讀索引檔 <code>MEMORY.md</code>，跟 Claude Code 本機的 auto memory 是分開機制，只是都用 <code>MEMORY.md</code> 這個命名概念 [C1][C2]。</p>
 <p><strong>不能碰什麼</strong>：雲端 thread 只能動 GitHub repository，以及使用者上傳到 project 的檔案／資料夾／Google Drive 資料夾，本機資料庫、VPN 後面的服務都碰不到；需要這些時，官方的做法是：「When a task needs something only your computer has, such as a local database, a device emulator, or an API behind your VPN, ask Claude to run the thread for that task on your computer instead of in the cloud.」[C1]<sup id="fnref:fresh5"><a class="footnote-ref" href="#fn:fresh5">5</a></sup></p>
 <h2 id="7-跟-chatgpt-projectsgemini-notebook原-notebooklm比一比">7. 跟 ChatGPT Projects、Gemini Notebook（原 NotebookLM）比一比<sup id="fnref:fresh6"><a class="footnote-ref" href="#fn:fresh6">6</a></sup></h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th></th>
-<th>claude.ai Projects（舊版）</th>
-<th>ChatGPT Projects</th>
-<th>Gemini Notebook（原 NotebookLM）<sup id="fnref:fresh7"><a class="footnote-ref" href="#fn:fresh7">7</a></sup></th>
+<th class="col-w"></th>
+<th class="col-w">claude.ai Projects（舊版）</th>
+<th class="col-w">ChatGPT Projects</th>
+<th class="col-w">Gemini Notebook（原 NotebookLM）<sup id="fnref:fresh7"><a class="footnote-ref" href="#fn:fresh7">7</a></sup></th>
 </tr>
 </thead>
 <tbody>
@@ -229,7 +229,7 @@
 <td>官方原文「the model uses the sources you upload to answer your questions」，信心高 [G2]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>ChatGPT 這欄的數字信心普遍偏低，官方頁面本次查證兩次都回傳 403，只能靠搜尋引擎的摘要交叉核對，不是直接讀到逐字原文。讀者要拿這幾個數字去做重要決定前，建議自己再查一次官方頁面。</p>
 <h2 id="8-cowork-併入-chat-之後project-多了什麼">8. Cowork 併入 Chat 之後，Project 多了什麼</h2>
 <p>2026-09-16 Cowork 併入 Chat 的公告裡，Projects 被重新定義成「在每一段對話裡都能用」，官方原文（出自 support 文章，不是部落格）：「Projects: Keep files, instructions, and context together for related work. <strong>Projects work in every conversation.</strong>」[S4]</p>
@@ -243,12 +243,12 @@
 </ol>
 <p>rollout 狀態：Pro／Max 分階段推送，「More plans will follow soon, and Enterprise admins will hear from us at least 30 days before anything changes.」[B1]</p>
 <h2 id="資料來源2026-09-19-查證">資料來源（2026-09-19 查證）</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>URL</th>
-<th>用途</th>
+<th class="col-w">URL</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -323,7 +323,7 @@
 <td>單一來源上限、只依來源回答的官方敘述</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="free-tier.html">免付費區</a>｜<a href="paid-tier.html">付費區</a>｜<a href="tools-compare.html">AI 介面比較總表</a>｜<a href="claude-code-cowork.html">Claude Code + Cowork 並用</a>｜<a href="official-config.html">Claude Code 設定總覽</a></p>
 <div class="footnote">
 <hr />

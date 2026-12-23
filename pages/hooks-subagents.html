@@ -71,11 +71,11 @@
 <h2 id="一hooks把一定要發生的事變成機制">一、Hooks：把「一定要發生」的事變成機制</h2>
 <h3 id="事件清單">事件清單</h3>
 <p><code>settings.json</code> 的 <code>hooks</code> 底下可以掛的事件，依生命週期分組，官方 Hooks reference 目前列出約 33 種，這裡列常用的幾組[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>分組</th>
-<th>事件</th>
+<th class="col-w">分組</th>
+<th class="col-w">事件</th>
 </tr>
 </thead>
 <tbody>
@@ -100,7 +100,7 @@
 <td><code>ConfigChange</code>、<code>FileChanged</code>、<code>CwdChanged</code>、<code>PreCompact</code>、<code>PostCompact</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>不是每個事件都能用 <code>exit 2</code> 擋。官方逐事件列了一張對照表，能擋的有 16 個：<code>UserPromptSubmit</code>、<code>UserPromptExpansion</code>、<code>PreToolUse</code>、<code>PostToolBatch</code>、<code>SubagentStop</code>、<code>TaskCreated</code>、<code>TaskCompleted</code>、<code>Stop</code>、<code>TeammateIdle</code>、<code>ConfigChange</code>、<code>WorktreeCreate</code>、<code>WorktreeRemove</code>、<code>PreCompact</code>、<code>PreModelSwitch</code>、<code>Elicitation</code>、<code>ElicitationResult</code>。其他事件回 <code>exit 2</code> 不會擋下任何東西。<code>PostToolUse</code> 只會把 stderr 交給 Claude，因為工具已經跑完了；<code>PermissionRequest</code> 不認 <code>exit 2</code>，要拒絕得改用 JSON 的 <code>decision</code> 物件[1]。這些事件在終端機、IDE 擴充、桌面 app 和雲端 session 裡都一樣會觸發[1]。</p>
 <figure class="diagram">
 <svg class="dg-wide" viewBox="0 0 700 320" role="img" aria-labelledby="dghk-w">
@@ -176,12 +176,12 @@
 <h3 id="設定寫在哪裡長什麼樣">設定寫在哪裡、長什麼樣</h3>
 <p>Hooks 設定寫在 <code>settings.json</code>（使用者層 <code>~/.claude/settings.json</code> 或專案層 <code>.claude/settings.json</code>，見<a href="official-config.html">Claude Code 設定總覽</a>的五層優先序）。<code>hooks</code> 是一個物件，key 是事件名稱，值是一個陣列，每個項目含 <code>matcher</code>（篩選何時觸發，可以是工具名、regex，或像 <code>SessionStart</code> 這種事件專屬的來源字串）與 <code>hooks</code>（真正要跑的處理器陣列）[1]。Handler 類型有五種：<code>command</code>（跑 shell 指令）、<code>http</code>（打 HTTP request）、<code>mcp_tool</code>（呼叫 MCP 工具）、<code>prompt</code>（送給 Claude 模型判斷）、<code>agent</code>（開一個 subagent）[1]。</p>
 <p>除了這兩個設定檔，hook 一共可以放在七個地方[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>位置</th>
-<th>生效範圍</th>
-<th>能不能分享</th>
+<th class="col-w">位置</th>
+<th class="col-w">生效範圍</th>
+<th class="col-w">能不能分享</th>
 </tr>
 </thead>
 <tbody>
@@ -221,7 +221,7 @@
 <td>可以，寫在 subagent 檔裡</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>雲端 session 不讀你本機的 <code>~/.claude/settings.json</code>[1]。各層的 hook 是疊加的，user、project、local 各自加進自己的 hook，不會把 managed 的 hook 蓋掉；同一個 handler 在好幾個設定檔都寫了，也只跑一次[1]。</p>
 <p>在 Claude Code 裡輸入 <code>/hooks</code>，會開一個唯讀畫面列出目前所有 hook。想移除就得從設定檔刪掉那一筆，官方沒有「留著設定、只停用其中一個」的做法。直接改設定檔，通常會被檔案監看自動讀進去[1]。</p>
 <h3 id="matcherif-與各種-handler-的細節">matcher、<code>if</code> 與各種 handler 的細節</h3>
@@ -331,11 +331,11 @@ fi
 <h3 id="放在哪裡">放在哪裡</h3>
 <p><code>.claude/agents/*.md</code>（專案層，適合團隊共用，走版控）或 <code>~/.claude/agents/*.md</code>（使用者層，跨你所有專案生效）；Plugin 也可以在自己的 <code>agents/</code> 目錄裡帶 subagent 定義[2]。</p>
 <p>好幾個地方有同名的 subagent 時，Claude Code 用優先順序高的那一個[2]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>位置</th>
-<th>生效範圍</th>
+<th class="col-w">位置</th>
+<th class="col-w">生效範圍</th>
 <th>優先順序</th>
 </tr>
 </thead>
@@ -366,17 +366,17 @@ fi
 <td>5（最低）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>基於安全考量，plugin 帶來的 subagent 不支援 <code>hooks</code>、<code>mcpServers</code>、<code>permissionMode</code> 三個 frontmatter 欄位，從 plugin 載入時這三個欄位會被忽略[2]。</p>
 <p>這頁只列欄位語意；<code>background</code> 實際怎麼換工具集、<code>isolation: worktree</code> 怎麼真的擋下越界指令、<code>SendMessage</code> 怎麼續問一個已完成的 subagent、多代理成本三層倍數怎麼算，見專篇<a href="subagent.html">Subagent 入門與實戰</a>。</p>
 <h3 id="frontmatter-欄位">frontmatter 欄位</h3>
 <p>只有 <code>name</code> 與 <code>description</code> 是必填，其餘全部可省略，省略時各自有預設行為：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>欄位</th>
+<th class="col-w">欄位</th>
 <th>必填</th>
-<th>語意</th>
+<th class="col-w">語意</th>
 </tr>
 </thead>
 <tbody>
@@ -471,7 +471,7 @@ fi
 <td>實驗性選項的 map（例如 <code>cacheTtl: 5m</code> 或 <code>1h</code>）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>範例（官方文件節錄）[2]：</p>
 <pre><code class="language-markdown">---
 name: code-improver
@@ -487,11 +487,11 @@ the problem, show the current code, and provide an improved version.
 <p>這個定義檔本身只有 <code>Read</code>、<code>Grep</code>、<code>Glob</code> 三個工具，代表它連檔案都不能改，只能讀跟搜尋——<code>tools</code> 欄位一旦寫了，就是完整覆蓋預設清單，不是在預設清單上追加。</p>
 <h3 id="內建-agent-跟自訂-agent-的差別">內建 agent 跟自訂 agent 的差別</h3>
 <p>官方內建幾種現成的 agent 類型，不用自己寫定義檔[2]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>內建 agent</th>
-<th>定位</th>
+<th class="col-w">內建 agent</th>
+<th class="col-w">定位</th>
 </tr>
 </thead>
 <tbody>
@@ -520,7 +520,7 @@ the problem, show the current code, and provide an improved version.
 <td>回答 Claude Code 功能問題</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>跟自訂 agent 的差別只在於：內建 agent 不需要你寫 <code>.claude/agents/*.md</code>，工具範圍與模型已經被官方先設定好；自訂 agent 則是你自己決定 <code>tools</code>、<code>model</code>、<code>permissionMode</code> 這些欄位，換取更精確地控制它能碰到什麼、用什麼模型跑。</p>
 <h2 id="三各自適合解決什麼問題">三、各自適合解決什麼問題</h2>
 <p><strong>Hooks 適合</strong>：某件事必須每次都發生，不能靠模型自己記得（格式化、擋下對敏感檔案的修改、session 結束時記一筆狀態）。<strong>不適合</strong>：需要模型判斷「這種情況要不要做」的事——hooks 的 <code>command</code> 類型本身不理解語意，只認腳本邏輯；需要模型判斷的情境該用 <code>prompt</code> 或 <code>agent</code> 類型的 hook，或乾脆交給 CLAUDE.md／skill。</p>
@@ -535,12 +535,12 @@ the problem, show the current code, and provide an improved version.
 <li>Hooks 解決「必須每次發生」，Subagent 解決「需要獨立乾淨視角」，兩者可以疊加使用。</li>
 </ul>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -575,7 +575,7 @@ the problem, show the current code, and provide an improved version.
 <td><a href="https://code.claude.com/docs/en/settings-reference">https://code.claude.com/docs/en/settings-reference</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="official-config.html">Claude Code 設定總覽</a>｜<a href="harness.html">把 AI 代理的工作環境設計得可靠</a></p>
 <div class="footnote">
 <hr />

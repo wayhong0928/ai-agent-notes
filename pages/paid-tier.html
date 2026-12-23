@@ -71,12 +71,12 @@
 <h2 id="一個常見錯誤要先更正">一個常見錯誤要先更正</h2>
 <p>網路上流傳「Claude Code 僅 Team／Enterprise 可用」的說法是錯的。官方有兩篇獨立文件分別對應 Pro/Max 與 Team/Enterprise，都明確寫「included」：Pro 與 Max 方案「現在都能用 Claude on the web、桌面、手機版<strong>以及 Claude Code</strong>，共用同一個訂閱」；Team 方案「每個席位都內含 Claude Code」。差別只在額度怎麼計算：Pro/Max 是跟 Chat 共用的訂閱額度，Team 是每席位額度，Enterprise 則分「usage-based（純按 API 用量計費）」與「seat-based（沿用 Team 式席位額度）」兩種 [S1][S2]。</p>
 <h2 id="功能對照最低方案與為什麼">功能對照：最低方案與為什麼</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>功能</th>
-<th>最低方案</th>
-<th>為什麼要 Claude Code／Codex 或付費方案才做得到</th>
+<th class="col-w">功能</th>
+<th class="col-w">最低方案</th>
+<th class="col-w">為什麼要 Claude Code／Codex 或付費方案才做得到</th>
 </tr>
 </thead>
 <tbody>
@@ -136,18 +136,18 @@
 <td>Free／Go 的 Codex 只到「輕量程式任務」等級，複雜任務需要更高額度與更快模型 [O1]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="claude-code-也能用-api-按量付費不一定要訂閱">Claude Code 也能用 API 按量付費，不一定要訂閱</h2>
 <p>除了 Pro／Max／Team／Enterprise 這幾種訂閱方案，Claude Code 也支援純用 Anthropic API key 按量計費：設定好 <code>ANTHROPIC_API_KEY</code> 之後就直接用 API 費率計費，不吃訂閱額度，也不需要先辦訂閱 [S23]。這對只想偶爾跑一下 Claude Code、不想固定月費的人是另一條路，但要注意：純 API key 不含 claude.ai 網頁版的 Chat 存取，訂閱與 API 是分開計費的兩套權限 [S23b]。</p>
 <h2 id="claude-code-codex-協作只需要一段先知道">Claude Code + Codex 協作，只需要一段先知道</h2>
 <p>Claude Code 和 Codex 可以互相搭配：OpenAI 官方 GitHub 組織發布了一個給 Claude Code 用的 <code>codex-plugin-cc</code> plugin，裝好之後能在 Claude Code 裡直接叫 Codex 幫你做唯讀 review（<code>/codex:review</code>）、挑戰設計決策（<code>/codex:adversarial-review</code>）、接手修 bug（<code>/codex:rescue</code>），或是把整個 session 轉交給 Codex 繼續（<code>/codex:transfer</code>）。這條路需要本機裝好 Codex CLI 並完成登入，且走的是「Claude Code 主持任務、Codex 支援」的分工，跟反過來讓 Codex 呼叫 Claude 是兩件不同難度的事。完整安裝步驟、指令列表與現況查證，見<a href="claude-codex.html">Claude Code + Codex 協作</a>（該頁另外撰寫）。</p>
 <h2 id="資料來源2026-09-16-查證">資料來源（2026-09-16 查證）</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>URL</th>
-<th>用途</th>
+<th class="col-w">URL</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -237,7 +237,7 @@
 <td>Codex/ChatGPT Skills、Plugins 關係</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="free-tier.html">免付費區</a>｜<a href="tools-compare.html">AI 介面比較總表</a>｜<a href="claude-codex.html">Claude Code + Codex 協作</a>｜<a href="projects.html">Projects 功能</a></p>
 <div class="footnote">
 <hr />

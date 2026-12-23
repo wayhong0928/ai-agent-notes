@@ -328,6 +328,24 @@ def legacy_anchor_script(slug, body):
             "f();addEventListener(\"hashchange\",f);})();</script>\n" % data)
 
 
+def wrap_tables(body):
+    """每張表包一層可左右捲動的外框；內容長的欄在表頭加 col-w，樣式給最小寬度，避免擠成一行一兩個字。"""
+    def width(cell):
+        t = html.unescape(re.sub(r"<[^>]+>", "", cell)).strip()
+        return sum(1 if ord(c) > 0x2E7F else .55 for c in t)
+
+    def one(m):
+        table = m.group(0)
+        rows = [re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, flags=re.S)
+                for r in re.findall(r"<tr[^>]*>(.*?)</tr>", table, flags=re.S)]
+        wide = {i for r in rows[1:] for i, c in enumerate(r) if width(c) >= 5}
+        n = iter(range(len(rows[0]) if rows else 0))
+        head, sep, rest = table.partition("</tr>")
+        head = re.sub(r"<th(?=[ >])", lambda _: '<th class="col-w"' if next(n) in wide else "<th", head)
+        return '<div class="tablewrap">' + head + sep + rest + "</div>"
+    return re.sub(r"<table[^>]*>.*?</table>", one, body, flags=re.S)
+
+
 def build():
     os.makedirs(PAGES, exist_ok=True)
     md = markdown.Markdown(extensions=["extra", "toc", "sane_lists", "admonition"],
@@ -342,7 +360,7 @@ def build():
         text = open(src, encoding="utf-8").read()
         # 移除 Markdown 檔開頭的 H1（HTML 由樣板統一呈現）
         text = re.sub(r"\A#\s+.*\n", "", text)
-        body = md.convert(text)
+        body = wrap_tables(md.convert(text))
         # 內部連結：docs/*.md → 同目錄的 *.html
         body = re.sub(r'href="(?!https?:|#|\.\./)([A-Za-z0-9\-_]+)\.md(#[^"]*)?"',
                       lambda m: 'href="%s.html%s"' % (m.group(1), m.group(2) or ""), body)

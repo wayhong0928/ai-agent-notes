@@ -78,11 +78,11 @@
 </ul>
 <p>這三種原語的分工，<a href="extensions.html#mcp接上外部工具">extensions.md</a>已經整理過對應範例，這裡不重複。</p>
 <p><strong>連線方式（transport）目前有兩種現行標準</strong>[2]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Transport</th>
-<th>運作方式</th>
+<th class="col-w">Transport</th>
+<th class="col-w">運作方式</th>
 </tr>
 </thead>
 <tbody>
@@ -95,7 +95,7 @@
 <td>每則訊息是對單一 MCP endpoint 的 HTTP POST，回覆用一般 JSON 物件或該次請求專屬的 SSE 串流，適合遠端伺服器</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <figure class="diagram">
 <svg class="dg-wide" viewBox="0 0 700 260" role="img" aria-labelledby="dgmc-w">
 <title id="dgmc-w">MCP 規格現行的兩種標準 transport，以 Claude Code 當 client 為例。stdio 是啟動一個本機子行程，透過標準輸入輸出傳 JSON-RPC 訊息；Streamable HTTP 是對遠端伺服器的單一 endpoint 發 HTTP POST，回覆是 JSON 或 SSE 串流。兩種 server 都對外提供 tools、resources、prompts 三種原語。</title>
@@ -170,13 +170,13 @@
 <p>context7 的 API key 是<strong>選填</strong>。同一份官方文件在另一個客戶端（OpenClaw）的段落寫「This works without an API key at the anonymous rate limit」，Claude Code 的段落本身沒有提到匿名存取；不過兩者連的是同一個伺服器端點，整理者實測把上面指令裡的 <code>--header</code> 那段拿掉、只留 <code>claude mcp add --transport http context7 https://mcp.context7.com/mcp</code>，<code>claude mcp get context7</code> 一樣顯示 <code>✔ Connected</code>，只是走匿名速率限制；要拿到更高的速率限制、或存取私有 repository，才需要去 context7.com/dashboard 申請 key，照官方寫法用 <code>--header "Authorization: Bearer YOUR_API_KEY"</code> 帶進去 [16]。</p>
 <h2 id="3-scope-怎麼選">3. scope 怎麼選</h2>
 <p><code>claude mcp add</code> 有三層 scope，差在存放位置跟誰看得到 [5]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Scope</th>
-<th>存放位置</th>
-<th>誰看得到</th>
-<th>用途</th>
+<th class="col-w">Scope</th>
+<th class="col-w">存放位置</th>
+<th class="col-w">誰看得到</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -199,7 +199,7 @@
 <td>個人常用工具</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>官方建議把 <code>project</code> scope 的 <code>.mcp.json</code> 進版控：「Check <code>.mcp.json</code> into version control so everyone on your team gets the same MCP tools and services.」團隊成員第一次啟動時會被要求核准（畫面顯示 <code>⏸ Pending approval</code>），核准清單可以用 <code>claude mcp reset-project-choices</code> 重置 [5]。</p>
 <p>同名伺服器在多層都有設定時，官方原文寫的是「When the same server is defined in more than one place, Claude Code connects to it once, using the definition from the highest-precedence source. The entire server entry from that source is used; fields are not merged across scopes.」優先序由高到低是 local → project → user → plugin 提供的 server → claude.ai connector；組織用 <code>managedMcpServers</code> 推送的設定又高於以上所有層級（v2.1.259 起）[5]。三個 scope 之間用名稱判斷是不是同一台；plugin 和 connector 則看端點，指向同一個 URL 或同一條指令的就算重複[5]。同一個名稱在不同 scope 設了不同端點，<code>claude mcp list</code> 和 <code>/mcp</code> 都會跳衝突警告[5]。</p>
 <p>幾個 scope 相關的細節：</p>
@@ -263,12 +263,12 @@
 <p><strong>檢查習慣</strong>：不管是裸跑 <code>npx</code> 還是手動包了 <code>cmd /c</code>，裝完都養成跑一次 <code>claude mcp get &lt;name&gt;</code> 看 <code>Args</code> 欄位的習慣。這是唯一能直接看到「Claude Code 實際上會執行的指令長什麼樣」的地方，比等連線逾時才回頭查快得多。</p>
 <h2 id="9-推薦清單">9. 推薦清單</h2>
 <p><strong>這頁範例本尊，2026-09-19 即時查證的 star 數與最後 push 日期</strong>[18]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Repo</th>
-<th>數據</th>
-<th>用途</th>
+<th class="col-w">Repo</th>
+<th class="col-w">數據</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -288,7 +288,7 @@
 <td>官方 GitHub MCP server</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>另外兩個跟本站其他頁重疊、直接連過去就好，不重複整理：</p>
 <ul>
 <li><strong>Obsidian vault</strong>：<code>coddingtonbear/obsidian-local-rest-api</code> 這個 Obsidian 社群 plugin 內建 MCP server，完整設定步驟與 TLS 憑證處理見<a href="claude-code-obsidian.html#路徑-cmcp-server讓-claude-透過-obsidian-本身操作-vault">Claude Code 接上 Obsidian vault</a> [19]。</li>
@@ -301,12 +301,12 @@
 <p>遠端 Streamable HTTP 伺服器改用 <code>--url</code>。<code>config.toml</code> 裡 stdio 型用 <code>[mcp_servers.&lt;name&gt;]</code> 搭配 <code>command</code>／<code>args</code>／<code>env</code>／<code>cwd</code>；HTTP 型用 <code>url</code>／<code>auth</code>（<code>oauth</code> 或 <code>chatgpt</code>）／<code>bearer_token_env_var</code>／<code>http_headers</code>。狀態檢查用 <code>codex mcp list</code>、OAuth 登入用 <code>codex mcp login &lt;name&gt;</code>，TUI 內也有 <code>/mcp</code>。這份 <code>config.toml</code> 是 ChatGPT 桌面版、Codex CLI、IDE 擴充共用的同一份設定，改一次三邊都能用 [11][12]。</p>
 <p>需要注意的是<strong>舊版 <code>codex mcp-server</code> 指令與獨立的 <code>codex-mcp-server</code> binary 已經被移除</strong>，現在的 <code>codex app-server</code> 也不是 MCP server、不能拿來取代舊教學裡的設定，這件事<a href="tools-compare.html#6-codex-mcp-server-教學已失效">AI 介面比較總表</a>已經寫過完整脈絡，這裡不重複 [13]。</p>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -406,7 +406,7 @@
 <td>GitHub API</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="tools-compare.html">AI 介面比較總表</a>｜<a href="claude-code-obsidian.html">Claude Code 接上 Obsidian vault</a>｜<a href="free-tier.html">免付費區</a></p>
 <div class="footnote">
 <hr />

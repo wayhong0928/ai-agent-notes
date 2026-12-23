@@ -75,12 +75,12 @@
 <p>「If you're on a Pro or Max plan and your message box still shows "Chat" and "Cowork" options, you don't have it yet.」[S2]</p>
 </blockquote>
 <p>打開 claude.ai 或桌面版，看訊息框：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>你看到的</th>
-<th>代表</th>
-<th>這頁怎麼讀</th>
+<th class="col-w">你看到的</th>
+<th class="col-w">代表</th>
+<th class="col-w">這頁怎麼讀</th>
 </tr>
 </thead>
 <tbody>
@@ -100,7 +100,7 @@
 <td>讀寫本機資料夾的條件不變：要桌面版開著（見後面路徑一）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>各方案的時程，官方目前的說法是：Pro 與 Max 先開始、在數週內推給既有與新使用者，<strong>Free 方案「隨後跟上」但尚未開始</strong>。部落格原本也把 Team 列在「隨後跟上」，但 2026-10-05 更新的 Team／Enterprise 說明頁寫，這兩種方案的組織目前維持 chat 與 Cowork 分開，這裡以較新的說明頁為準<sup id="fnref:fresh2"><a class="footnote-ref" href="#fn:fresh2">2</a></sup>，Enterprise 則是「管理員會在任何變動前至少 30 天收到通知」[S7][S2]。合併之後不能切回舊的分開模式，既有的 Cowork 任務、專案、connector、skill、artifact 與檔案會沿用，原本的 Cowork 任務也照舊打得開、可以繼續 [S2]。</p>
 <p>2026-10-06 起，Pro 與 Max 的新任務只在雲端執行。官方的說法是：如果工作必須留在自己的電腦上，用桌面版的 Claude Code，它在你的電腦上執行，資料夾與歷史也留在本機。要把一個 Cowork 任務帶到 Claude Code 接著做，官方給的步驟是：打開任務、選「Download task data」，解壓縮後在 Claude Code 開啟那個資料夾，再跑 <code>/port-task-data</code> 接上原本的脈絡；想留一份全部的備份，到桌面版首頁的卡片選「Export your Cowork data」<sup id="fnref2:fresh5"><a class="footnote-ref" href="#fn:fresh5">4</a></sup>。這項「新任務一律在雲端」官方只寫給 Pro 與 Max；Team／Enterprise 的 session 可在雲端或本機執行，雲端 session 由組織管理員開關<sup id="fnref:fresh4"><a class="footnote-ref" href="#fn:fresh4">3</a></sup>。</p>
 <p><strong>兩種現況有一件事是一樣的：Claude Code 不受影響。</strong> 官方在合併公告裡特別寫了「The model picker and the "Code" tab are where they were」[S2]；桌面版 App 的三個分頁（Chat 對話、Cowork 長時間代理工作、Code 軟體開發）當中，這次動到的是前兩個 [A1]。</p>
@@ -115,12 +115,12 @@
 <p>Dispatch 的官方路由規則把分界講得最直白：「Development tasks run in Claude Code; knowledge work runs in Cowork.」[S6] 官方另外舉例，會被導到 Code 的典型任務是修 bug、更新相依套件、跑測試、開 PR；<strong>研究、文件編輯、試算表工作留在 Cowork</strong> [A1]。</p>
 <h2 id="官方到底提供了什麼互通查證結果">官方到底提供了什麼互通？查證結果</h2>
 <p>把「互通」拆開來看，答案不是全有也不是全無：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>層面</th>
-<th>現況</th>
-<th>來源</th>
+<th class="col-w">層面</th>
+<th class="col-w">現況</th>
+<th class="col-w">來源</th>
 </tr>
 </thead>
 <tbody>
@@ -175,7 +175,7 @@
 <td>[S3] ＋ 整理者觀察</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>關於 Projects 與記憶這兩格，把查證過程寫清楚比較誠實：</p>
 <ul>
 <li>Anthropic 的 Agent SDK 工具參考裡確實有一個 <code>Projects</code> 工具，說明是「Reads and writes the claude.ai Project attached to the session」，方法包含讀、寫、搜尋 project 知識庫 [A9]。但<strong>「session 附掛了一個 claude.ai Project」這個前提在哪些情況成立，官方文件沒有寫</strong>；本次查證沒有找到任何一頁說終端機 session 可以指定掛上某個 claude.ai Project。</li>
@@ -253,11 +253,11 @@ claude
 <li><strong>不要期待兩邊同時改同一個檔案。</strong> 官方文件沒有針對這個情境的說明；<em>整理者建議</em>：交接時一次只讓一邊動檔案，或乾脆讓交換資料夾成為 git repo，改壞了隨時 <code>git diff</code> 看得出來、隨時還原。</li>
 </ul>
 <h2 id="怎麼選整理者觀察">怎麼選（整理者觀察）</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>你想做的事</th>
-<th>建議</th>
+<th class="col-w">你想做的事</th>
+<th class="col-w">建議</th>
 </tr>
 </thead>
 <tbody>
@@ -286,14 +286,14 @@ claude
 <td>讓 Claude Code 發佈成 artifact，再從 claude.ai 開 [A4]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="資料來源2026-09-17-查證2026-10-06-補查">資料來源（2026-09-17 查證；2026-10-06 補查）</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>URL</th>
-<th>用途</th>
+<th class="col-w">URL</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -383,7 +383,7 @@ claude
 <td>合併推出順序：Pro/Max 先、Team 與 Free 隨後、Enterprise 至少 30 天前通知</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>註：A 系列為 Claude Code 官方文件（code.claude.com），S 系列為 Anthropic 產品文件、官方說明中心與官方部落格。</p>
 <p>延伸：<a href="claude-codex.html">Claude Code + Codex 協作</a>｜<a href="claude-code-obsidian.html">Claude Code 接上 Obsidian</a>｜<a href="paid-tier.html">付費區</a>｜<a href="tools-compare.html">AI 介面比較總表</a></p>
 <div class="footnote">

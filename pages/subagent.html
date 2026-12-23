@@ -144,11 +144,11 @@
 <h3 id="claude-怎麼決定派誰你怎麼指名">Claude 怎麼決定派誰、你怎麼指名</h3>
 <p>Claude 會根據你的需求、各個 subagent 的 <code>description</code> 和當下的 context 自動決定要不要委派。想讓 Claude 更主動派給某個 subagent，可以在它的 <code>description</code> 寫上「use proactively」這類字眼[1]。這些 description 都會佔 context，內建以外的 subagent description 加起來超過 15,000 tokens，Claude Code 啟動時會跳警告並列出總數[1]。</p>
 <p>想自己指定，官方給了三種做法[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>做法</th>
-<th>效果</th>
+<th class="col-w">做法</th>
+<th class="col-w">效果</th>
 </tr>
 </thead>
 <tbody>
@@ -165,7 +165,7 @@
 <td>整個 session 都以這個 subagent 的身分執行</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>用 <code>@</code> 指名時，你的整段訊息還是先交給 Claude，由 Claude 依你的要求寫出 subagent 的任務 prompt。<code>@</code> 決定的是派給誰，不是它收到什麼 prompt[1]。</p>
 <p>官方對設計自訂 subagent 的建議有四條。每個 subagent 只專精一件事；description 要寫到能明確對上某一個 subagent，全部加起來還要守住 15,000 tokens 的預算；只給必要的工具；專案層 subagent 放進版本控制跟團隊共用[1]。Best practices 另外建議兩種用法。研究型任務直接說「use subagents to investigate X」，讓探索留在另一個 context，主對話保持乾淨，留給實作用；宣告任務完成前，請一個 subagent 在全新的 context 裡審查 diff，因為它只看得到 diff 和你給的標準，看不到產生這些改動的推理過程，比較能就結果本身評判。想對照計畫檢查，就自己寫審查 prompt，講清楚要檢查哪份成果、對照哪份計畫、什麼算一個缺失[8]。</p>
 <div class="admonition note">
@@ -174,12 +174,12 @@
 </div>
 <h2 id="2-內建-agent">2. 內建 agent</h2>
 <p>Claude Code 內建幾種不用自己寫定義檔的 agent[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>內建 agent</th>
-<th>模型</th>
-<th>定位</th>
+<th class="col-w">內建 agent</th>
+<th class="col-w">模型</th>
+<th class="col-w">定位</th>
 </tr>
 </thead>
 <tbody>
@@ -214,7 +214,7 @@
 <td>回答 Claude Code 功能問題</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Claude 叫用 <code>Explore</code> 時會指定搜尋的徹底程度，<code>quick</code> 用於鎖定目標的查找，<code>medium</code> 是平衡型探索，<code>very thorough</code> 是全面分析。想讓探索跑在便宜一點的模型上，自己在使用者層或專案層定義一個名為 <code>Explore</code> 的 subagent，設 <code>model: haiku</code>，它會蓋掉內建的那個，並沿用自己的 <code>model</code> 欄位[1]。<code>Explore</code> 和 <code>Plan</code> 都是一次性的，不回傳 agent ID，Claude 沒辦法續問它們；需要接著做下去的工作，改用 <code>general-purpose</code> 或自訂 subagent[1]。</p>
 <p>內建 subagent 在互動 session 裡預設就註冊好，要限制它們[1]：</p>
 <ul>
@@ -225,12 +225,12 @@
 </ul>
 <h2 id="3-自訂-agentfrontmatter-全欄位">3. 自訂 agent：frontmatter 全欄位</h2>
 <p><code>.claude/agents/*.md</code>（專案層）或 <code>~/.claude/agents/*.md</code>（使用者層）放一個 Markdown 檔，YAML frontmatter 只有 <code>name</code> 與 <code>description</code> 必填，官方文件實際列出的完整欄位如下[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>欄位</th>
+<th class="col-w">欄位</th>
 <th>必填</th>
-<th>語意</th>
+<th class="col-w">語意</th>
 </tr>
 </thead>
 <tbody>
@@ -325,7 +325,7 @@
 <td>實驗性選項的 map；目前唯一有效的鍵是 <code>cacheTtl</code>（<code>5m</code> 或 <code>1h</code>），決定這個 subagent 請求的 prompt cache 存活時間，只從 subagent 定義檔讀取這個欄位</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>--agents</code> CLI 旗標接受 JSON，每個 agent 除了 <code>prompt</code>（對應 Markdown 檔的內文部分，等同 system prompt），只支援上表其中 15 個欄位：<code>description</code>、<code>tools</code>、<code>disallowedTools</code>、<code>model</code>、<code>permissionMode</code>、<code>mcpServers</code>、<code>hooks</code>、<code>maxTurns</code>、<code>skills</code>、<code>initialPrompt</code>、<code>memory</code>、<code>effort</code>、<code>background</code>、<code>omitClaudeMd</code>、<code>isolation</code>；<code>color</code> 與 <code>experimental</code> 只能寫在定義檔裡[1]。<code>--agents</code> 定義的 subagent 只存在那個 session，不會寫進磁碟，適合快速測試或自動化腳本[1]。</p>
 <p><code>permissionMode</code> 不寫時，subagent 沿用主對話的權限模式。主對話處在 <code>bypassPermissions</code>、<code>acceptEdits</code> 或 auto mode 時，subagent 也跑同一個模式，你設的 <code>permissionMode</code> 會被忽略[1]。</p>
 <p>幾個管理上的細節[1]：</p>
@@ -385,12 +385,12 @@
 </div>
 <h2 id="8-其他多代理機制agent-viewagent-teams-與-dynamic-workflows">8. 其他多代理機制：agent view、agent teams 與 dynamic workflows</h2>
 <p>Subagent 只是 Claude Code 五種「同時處理多件事」的做法之一，官方對照表如下（翻譯自原文）[2]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>做法</th>
-<th>給你什麼</th>
-<th>什麼時候用</th>
+<th class="col-w">做法</th>
+<th class="col-w">給你什麼</th>
+<th class="col-w">什麼時候用</th>
 </tr>
 </thead>
 <tbody>
@@ -420,7 +420,7 @@
 <td>任務大到超出手動協調的規模，或想要多方交叉驗證的結果</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>每一種底層的工人都是 Claude session；要接別的工具，一律透過 <a href="mcp.html">MCP server</a>[2]。</p>
 <h3 id="workflow-工具與-dynamic-workflows">Workflow 工具與 dynamic workflows</h3>
 <p>Dynamic workflow 是一支由 Claude 寫出來、在背景由 runtime 執行的 JavaScript 腳本，一次協調多個 subagent，適合「單一對話輪協調不完」或「想把協調過程寫成可重跑的腳本」的任務，例如全庫規模的 bug 排查、500 個檔案的搬遷、需要互相核對來源的研究問題、或值得從多個角度分別起草再比較的高風險計畫[3]。</p>
@@ -457,12 +457,12 @@ Prefer fast search and targeted file reads over broad scans.
 </code></pre>
 <p>Codex 內建三種現成 agent：<code>default</code>（萬用備援）、<code>worker</code>（專注實作與修復）、<code>explorer</code>（偏重程式庫探索的唯讀 agent）。自訂 agent 的檔名不一定要跟 <code>name</code> 欄位一致，但 <code>name</code> 才是真正的識別依據；如果自訂 agent 的名字跟內建 agent 撞名，自訂的優先[7]。</p>
 <p>全域設定放在 <code>config.toml</code> 的 <code>[agents]</code> 區塊[7]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>欄位</th>
+<th class="col-w">欄位</th>
 <th>型別</th>
-<th>用途</th>
+<th class="col-w">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -492,7 +492,7 @@ Prefer fast search and targeted file reads over broad scans.
 <td>agent 的回合被中斷時，要不要在它的 context 留一則模型看得到的中斷訊息，預設 <code>true</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>model</code>／<code>model_reasoning_effort</code> 這兩項如果自訂 agent 檔案自己設定了，優先於派工當下傳入的值、<code>[agents]</code> 的預設值、跟父層 session 的值。Codex 的解析順序反過來是「檔案優先」，跟 Claude Code「派工參數優先於定義檔」剛好相反，這點在比較兩邊設計時容易搞混，這裡特別點出來[7]。</p>
 <h2 id="常見誤用">常見誤用</h2>
 <ul>
@@ -503,12 +503,12 @@ Prefer fast search and targeted file reads over broad scans.
 <li><strong>忘記 workflow 是另一條路，不是 subagent 的加強版</strong>：workflow 把計畫搬進腳本，跟 Claude 逐輪決定是不同的協調方式，規模到「一次對話輪協調不完」才值得換路，不是任務稍微複雜就該換。</li>
 </ul>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -558,7 +558,7 @@ Prefer fast search and targeted file reads over broad scans.
 <td><a href="https://code.claude.com/docs/en/worktrees">https://code.claude.com/docs/en/worktrees</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="hooks-subagents.html">Hooks 與 Subagent 設定</a>｜<a href="harness.html">把 AI 代理的工作環境設計得可靠</a>｜<a href="agent-basics.html">AI Agent 怎麼運作</a></p>
 <div class="footnote">
 <hr />

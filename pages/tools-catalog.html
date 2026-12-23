@@ -80,12 +80,12 @@
 <p><strong>靜態掃描器（例如 SkillSpector）能幫忙，但有極限，不能取代人工複核。</strong> 本站作者實際在用 <a href="https://github.com/NVIDIA/SkillSpector">NVIDIA/SkillSpector</a> 對新裝的 skill 跑掃描，但它至少有兩種已知的誤判模式：一是掃描沒有真的跑完就回傳一個嚇人的分數（曾經遇過某 skill 因為內容量大導致掃描中途觸發 runtime 限制、覆蓋率只有個位數百分比，仍然回傳「CRITICAL」）；二是把正常的 HTML 註解、或 <code>SKILL.md</code> 裡連到其他參考檔案的內部連結，誤判成 prompt injection 或「規避分析」。第 5 節的畫圖類 skill 審查筆記會給一個實際踩過這兩種誤判的例子。判斷原則：掃描分數是「要不要花時間去人工複核」的訊號，不是「能不能裝」的最終答案。</p>
 <h2 id="2-官方文件與-harness-文章">2. 官方文件與 harness 文章</h2>
 <p>每篇都用完整原文核對過核心觀點，不是憑標題猜的。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>文章</th>
-<th>核心觀點（一句話）</th>
-<th>信心</th>
+<th class="col-w">文章</th>
+<th class="col-w">核心觀點（一句話）</th>
+<th class="col-w">信心</th>
 </tr>
 </thead>
 <tbody>
@@ -115,15 +115,15 @@
 <td>高（讀完整正文）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="3-官方-skill-與-plugin">3. 官方 Skill 與 Plugin</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（截至 2026-09-19）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（截至 2026-09-19）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -182,15 +182,15 @@
 <td>官方文件沒寫這個側邊 agent 會用掉多少額度</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="4-mcp">4. MCP</h2>
 <p>MCP 的協定原理、安裝步驟、scope 與 OAuth 設定，還有 Windows 上的踩坑實錄，都寫在專篇<a href="mcp.html">MCP 入門與實戰</a>，這裡不重複，只列那篇沒收的項目：下表兩個是推薦項目，另外三個要帳號的搜尋與爬取服務放在本節最後。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>為什麼值得知道</th>
-<th>維護狀態（截至 2026-09-19）</th>
+<th class="col-w">項目</th>
+<th class="col-w">為什麼值得知道</th>
+<th class="col-w">維護狀態（截至 2026-09-19）</th>
 </tr>
 </thead>
 <tbody>
@@ -205,17 +205,17 @@
 <td>10,913★，最後 push 2026-09-19，license 未標註</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a href="mcp.html#9-推薦清單">MCP 入門與實戰第 9 節</a>已經收了 <code>upstash/context7</code>、<code>microsoft/playwright-mcp</code>、<code>github/github-mcp-server</code> 三個常用項目，這裡不重複列。另外 <code>MarkusPfundstein/mcp-obsidian</code>（透過 Obsidian Local REST API plugin 讀寫 vault）功能對 Obsidian 使用者很直接，但需要常駐 Obsidian 並在本機開一個 REST API port，屬於「功能對得上、但曝險面要自己權衡」的項目，不列入前兩項推薦。</p>
 <h3 id="網頁搜尋與爬取">網頁搜尋與爬取</h3>
 <p>Claude Code 內建 WebSearch、WebFetch，一般查資料用不到下面這幾個；需要指定搜尋引擎、整站爬取，或抓社群、電商等平台資料時再考慮。三個的完整功能都要註冊帳號。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>費用與注意事項</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">費用與注意事項</th>
 </tr>
 </thead>
 <tbody>
@@ -238,16 +238,16 @@
 <td>註冊送 100 點免費 credits，實際查資料才扣點（standard 1 點、advanced 5 點、premium 10 點），查文件類的工具不用 key。星數很少、repo 2026-04 才建立，成熟度要自己評估</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="5-社群-skill-與-plugin">5. 社群 Skill 與 Plugin</h2>
 <h3 id="一般用途">一般用途</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（截至 2026-09-19）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（截至 2026-09-19）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -294,16 +294,16 @@
 <td>目錄裡只有 SKILL.md、參考用的 .md 和 plugin 設定 JSON，沒有腳本。安裝用 <code>/plugin marketplace add kepano/obsidian-skills</code>，再 <code>/plugin install obsidian@obsidian-skills</code>；marketplace 安裝不會鎖版本，照第 1 節第 4 步自己處理</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="整套開發工作流">整套開發工作流</h3>
 <p>這類 skill 集會接管「怎麼規劃、怎麼執行、怎麼驗收」的整個流程，兩套擇一，不要同時裝。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -320,16 +320,16 @@
 <td>把資深工程師的工作流程與品質關卡寫成 skill，適合想看「一套完整流程長什麼樣」的人先讀再挑</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="前端設計">前端設計</h3>
 <p>跟第 3 節官方的 frontend-design 同類，三個挑一個裝。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -346,15 +346,15 @@
 <td>有 hook：<code>npx impeccable install</code> 會詢問要不要裝設計檢查 hook，預設是要。Claude Code 寫進 <code>.claude/settings.local.json</code>，之後每次編輯 UI 檔都跑偵測；第一次觸發時可能下載偵測引擎到 <code>~/.impeccable/bin/</code>。不想讓它改設定，安裝時選否</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="省-token">省 token</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -371,16 +371,16 @@
 <td>README 開頭的 "33.2% fewer input tokens" 是 proxy 省下的輸入 token，不是說話風格的效果。說話風格的部分，README 自己的十題測試：直接叫模型 "Answer concisely." 輸出 4,334 個 token，<code>/caveman</code> 4,119，<code>/ultracave</code> 2,693，README 也寫 <code>/caveman</code> 在中位數上只比單純叫它簡潔多省 3%。說話風格這部分只省輸出，用量大頭在讀檔與上下文的人，從這裡省得有限</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="程式碼庫知識圖譜">程式碼庫知識圖譜</h3>
 <p>把整個專案轉成圖譜，讓 agent 查圖譜而不是一直 grep。手上沒有大型程式碼庫的話用不到，要接手陌生的大 repo 時再看。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -397,16 +397,16 @@
 <td>原本在 Lum1104 帳號下，已轉到 Egonex-AI 組織，舊網址會自動導向。第一次 <code>/understand</code> 會分析整個專案，README 提醒大專案很耗 token；依 README 推得，分析時程式碼內容會經過你用的 coding agent 的模型；也可以改接 Ollama 等本機模型。做好的圖譜只要有 Node.js 就能開，不需要 LLM 或 API key</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="學術研究工作流">學術研究工作流</h3>
 <p>這五個是用 Claude Code 做學術研究的整套設定。規則量大，建議挑個別做法參考，不要整包裝進自己的專案。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>值得借的做法與注意事項</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">值得借的做法與注意事項</th>
 </tr>
 </thead>
 <tbody>
@@ -441,15 +441,15 @@
 <td>README 一處寫 9 個、另一處寫 10 個 subagent，agents 資料夾實際是 10 個。跑一份報告會讀 20 到 30 篇全文 PDF，token 用量大</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="資安">資安</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（截至 2026-10-24）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（截至 2026-10-24）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -466,16 +466,16 @@
 <td>驗證功能會拿找到的密鑰實際向對應的服務確認是否仍有效（例如 AWS 的 <code>GetCallerIdentity</code>），結果分 verified、unverified、unknown，所以掃描時密鑰會被送去那些服務。README 的範例是 <code>trufflehog git https://github.com/trufflesecurity/test_keys --results=verified</code>，掃本機 repo 時把網址換成 <code>file://</code> 路徑；網路上舊教學常見的 <code>--only-verified</code> 沒出現在現行 README。掃本機 repo 時會先複製到暫存資料夾（README 說明是為了防範 CVE-2025-41390），<code>--trust-local-git-config</code> 可略過。只讀過 README 與 LICENSE，沒實跑，沒讀原始碼</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="畫圖類-skill-審查筆記">畫圖類 skill 審查筆記</h3>
 <p>以下四個是本站作者實際審查過原始碼、且經過第二輪獨立複核（換模型重新判斷，不是同一次審查自己再看一次）的畫圖類 skill。四者的觸發時機會互相衝突（都想搶「畫個流程圖／架構圖」這類請求），<strong>同時只裝一個效果最好</strong>，裝多個反而會有搶觸發的問題。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Repo</th>
-<th>功能</th>
-<th>複核後判定</th>
-<th>關鍵發現</th>
+<th class="col-w">Repo</th>
+<th class="col-w">功能</th>
+<th class="col-w">複核後判定</th>
+<th class="col-w">關鍵發現</th>
 </tr>
 </thead>
 <tbody>
@@ -504,19 +504,19 @@
 <td>只有說明文件，沒有任何可執行腳本，風險面最小；輸的原因是<strong>品質</strong>不是安全——它沒有像 jasnell 那樣的稽核腳本，對不對齊全靠模型自己判斷。它自己 README 建議的一鍵安裝指令沒有鎖版本，屬於供應鏈風險，改用鎖定 commit 的手動複製可以繞開</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition note">
 <p class="admonition-title">作者自己的決定：目前四個都先不裝</p>
 <p>本站作者評估完後決定暫緩安裝，等真的需要時再照官方 plugin 方式裝最新版本，裝完再跟審查當時看過的版本比對差異——這是因為 <code>diagram-design</code> 這類會自我改寫內容的 skill，裝了之後版本會一直漂移，審查結果沒辦法一次定終身，重新核對比一次裝完就不管更划算。這不是說這四個不能裝，只是提醒：畫圖類 skill 挑一個裝、裝之前照第 1 節的步驟自己審一次，比照抄這張表的結論更可靠。</p>
 </div>
 <h2 id="6-學習資源">6. 學習資源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>內容</th>
-<th>維護狀態（截至 2026-09-19）</th>
-<th>適合誰</th>
+<th class="col-w">項目</th>
+<th class="col-w">內容</th>
+<th class="col-w">維護狀態（截至 2026-09-19）</th>
+<th class="col-w">適合誰</th>
 </tr>
 </thead>
 <tbody>
@@ -593,16 +593,16 @@
 <td>想比較向量檢索以外做法的人。只讀過說明，沒實跑。範例需要 <code>OPENAI_API_KEY</code>；README 另列用 Claude 訂閱的做法，<code>pip install -U "pageindex[claude]"</code>，模型名稱前加 <code>claude-code/</code>。本機版針對文字型 PDF，掃描檔要用它的雲端服務。README 裡的索引成本、準確度與 FinanceBench 98.7% 都是作者自報</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="7-簡報影片與圖表">7. 簡報、影片與圖表</h2>
 <p>這幾個都是讓 coding agent 寫程式碼產出視覺成品：簡報是 React 元件，影片是逐幀渲染的網頁，圖是單檔 HTML。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -631,16 +631,16 @@
 <td>以 skill 安裝（<code>npx skills add tt-a1i/archify -g</code>），這條指令不鎖版本，照第 1 節第 4 步自己處理。產出的 HTML 寄給別人，對方不用裝任何東西就能開。會定期抓一份固定的版本清單來提醒更新，README 寫伺服器收不到版本、專案資料與提示內容，設 <code>ARCHIFY_UPDATE_CHECK_DISABLED=1</code> 可關。觸發時機可能跟第 5 節的畫圖類 skill 重疊，挑一個裝</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="8-本機語音轉錄與本機模型">8. 本機語音轉錄與本機模型</h2>
 <p>錄音、訪談這類資料不想送上雲端時，可以全程在自己電腦處理。README 寫「完全離線」不代表沒有遙測，下表的網路行為是讀原始碼確認的，第一次用建議先斷網試。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>網路行為與注意事項</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">網路行為與注意事項</th>
 </tr>
 </thead>
 <tbody>
@@ -675,15 +675,15 @@
 <td>免設定就能用的免費辨識引擎 <code>bijian</code>、<code>jianying</code>，看原始碼是把音訊上傳到 Bilibili 必剪與字節跳動剪映的雲端服務，README 沒有這項提醒。私人錄音可以考慮 README 列的 <code>faster-whisper</code> 或 <code>whisper-cpp</code> 引擎，但這兩個是否全程在本機，沒有追程式碼確認，第一次用請先斷網試</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>noScribe 與 VideoCaptioner 是 GPL-3.0：自己安裝使用沒有影響；要散布含它們程式碼的專案，就要依 GPL 釋出原始碼。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>項目</th>
-<th>用途</th>
-<th>維護狀態（2026-10-08 查證）</th>
-<th>備註</th>
+<th class="col-w">項目</th>
+<th class="col-w">用途</th>
+<th class="col-w">維護狀態（2026-10-08 查證）</th>
+<th class="col-w">備註</th>
 </tr>
 </thead>
 <tbody>
@@ -700,7 +700,7 @@
 <td>在 Mac、Windows、Linux 上用 llama.cpp 執行，Apple Silicon 另支援 MLX。MoE 模型可以在進階載入設定把專家權重放到 CPU（2025-08 的 v0.3.23 加入，選項名 "Force Model Expert Weights onto CPU"），顯示卡記憶體不夠時有用。官方 2025-07 宣布個人與工作使用都免費；現行條款寫部分功能可能收費</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>兩個可以並用：Ollama 給程式串接，LM Studio 拿來試新模型、調載入設定。</p>
 <h2 id="9-看起來很熱門但我們不推薦的">9. 看起來很熱門，但我們不推薦的</h2>
 <ul>
@@ -708,12 +708,12 @@
 <li><strong>系統提示詞洩漏合集</strong>——網路上流傳的一批 repo，內容是透過技術手段從其他商業 AI 產品「萃取」出來的系統提示詞。這類內容通常不是原廠授權公開的，維護者自己的授權條款只涵蓋他們的彙編排版工作，不代表洩漏內容本身可以自由使用；多數被萃取的產品服務條款也明文禁止這種萃取與散布。公開推薦這類資源等於間接為「洩漏他人系統提示詞」背書，有著作權與服務條款的灰色地帶風險，所以這裡不列名稱、不附連結。</li>
 </ul>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -733,7 +733,7 @@
 <td><a href="https://code.claude.com/docs/en/plugins/mods/overview">https://code.claude.com/docs/en/plugins/mods/overview</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>stars／最後 push 日期除另有標註外，均為 2026-09-19 用 GitHub API（<code>gh api repos/&lt;owner&gt;/&lt;repo&gt;</code>）即時查證的快照。2026-09-25 補入的 OpenSpec、Orca、skill-of-skills 三列，stars 與最後 push 用 <a href="https://ungh.cc">ungh.cc</a> 的公開 GitHub 查詢 API（<code>/repos/&lt;owner&gt;/&lt;repo&gt;</code>）查，並跟 shields.io 的星數徽章交叉比對；license 對照 repo 裡的 LICENSE 檔。2026-10-03 補入的 ai-system-design 1 項，stars、最後 push 與建立日期用 <a href="https://api.github.com/repos/amitshekhariitbhu/ai-system-design">GitHub 公開 API</a> 即時查證；license 對照 repo 裡的 LICENSE 檔，內容與限制對照 README 原文及其中的連結。2026-10-08 補入的各列與第 7、8 節，stars、最後 push 與建立日期用 GitHub API（<code>gh api repos/&lt;owner&gt;/&lt;repo&gt;</code>）即時查證，license 對照 repo 裡的 LICENSE 檔；功能說明對照 README 原文；網路行為、hook 與遙測另外讀了 repo 裡的程式碼確認，README 沒寫、只從程式碼得知的地方會註明；Claude Code Mods 與 You should know 對照官方文件與 changelog；LM Studio 對照官方文件、部落格與使用條款頁。2026-10-24 補入的 obsidian-skills、security-audit-skill、trufflehog、PageIndex 四列，stars、最後 push 用 GitHub API 即時查證，license 對照 repo 裡的 LICENSE 檔，功能說明對照 README（security-audit-skill 與 obsidian-skills 另讀了 SKILL.md）；四項都沒有實跑。</p>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="mcp.html">MCP 入門與實戰</a>｜<a href="skill-build.html">把教材做成 SKILL</a></p>
 <div class="footnote">

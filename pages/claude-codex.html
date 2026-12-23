@@ -71,12 +71,12 @@
 <h2 id="一為什麼要讓兩個-agent-分工">一、為什麼要讓兩個 agent 分工</h2>
 <p>同一個模型自己審查自己寫的東西，很容易帶著「我當初是這樣想的」去護航；就算換一次對話重跑，同一顆模型在相近提示詞下產生的意見也容易系統性地往同一個方向靠攏，稱不上真正獨立的第二意見。換一個不同公司、不同模型的 agent 來審查或交叉查證，才是比較站得住腳的獨立視角。分工還有另一個現實理由：把研究、審查、實作拆給不同工具做，省下自己一個個手動比對的時間，也能各自用各自比較便宜或比較快的模型跑該做的那一段。</p>
 <p>以下四種組合，可行程度差很多，動手前先看這張表：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>組合</th>
-<th>現況</th>
-<th>出處</th>
+<th class="col-w">組合</th>
+<th class="col-w">現況</th>
+<th class="col-w">出處</th>
 </tr>
 </thead>
 <tbody>
@@ -101,7 +101,7 @@
 <td><a href="https://support.claude.com/en/articles/14479288-claude-cowork-architecture-overview">Cowork 架構</a>、<a href="https://learn.chatgpt.com/docs/mcp-server">Codex MCP server removal</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>後面的做法一、做法二只處理前兩種組合；第三種留在「已知的坑」一節簡單交代，第四種留在最後的 Cowork 段落說明為什麼接不上。</p>
 <h2 id="二做法一安裝-openaicodex-plugin-cc">二、做法一：安裝 openai/codex-plugin-cc</h2>
 <p>這個 plugin 由 OpenAI 官方 GitHub 組織發布，透過本機的 Codex CLI 與 Codex App Server 執行，不是另一套獨立的引擎。</p>
@@ -133,12 +133,12 @@ codex login
 </code></pre>
 <p>來源：<a href="https://github.com/openai/codex-plugin-cc/blob/main/README.md#install">Plugin README（Install 一節）</a></p>
 <h3 id="8-個指令">8 個指令</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>指令</th>
-<th>用途</th>
-<th>適合情境</th>
+<th class="col-w">指令</th>
+<th class="col-w">用途</th>
+<th class="col-w">適合情境</th>
 </tr>
 </thead>
 <tbody>
@@ -183,15 +183,15 @@ codex login
 <td>第一次裝好之後的健康檢查</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>來源：<a href="https://github.com/openai/codex-plugin-cc/blob/main/README.md">Plugin README（Commands 一節）</a></p>
 <h2 id="三做法二不裝-plugin直接呼叫-codex-exec">三、做法二：不裝 plugin，直接呼叫 <code>codex exec</code></h2>
 <p>不想裝 plugin，或想更細緻控制每次呼叫，可以在 Claude Code 裡直接叫 shell 執行 <code>codex exec</code>。以下語法已在 codex-cli 0.154.0 的 <code>--help</code> 實際確認存在：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>語法</th>
-<th>作用</th>
+<th class="col-w">語法</th>
+<th class="col-w">作用</th>
 </tr>
 </thead>
 <tbody>
@@ -228,7 +228,7 @@ codex login
 <td>改用即時（live）網路搜尋（不加時預設是 cached 快取結果）<sup id="fnref:fresh1"><a class="footnote-ref" href="#fn:fresh1">1</a></sup>；官方這句寫在互動式 <code>codex</code> 的說明裡。本機 codex-cli 0.160.0 實測 <code>codex exec --search</code> 會報錯，要寫成 <code>codex --search exec</code>；搜尋在 <code>exec</code> 裡是否生效，官方沒有另外寫</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>來源：<a href="https://developers.openai.com/codex/cli/reference">Codex CLI reference</a>（會轉址到 <code>learn.chatgpt.com/docs/developer-commands</code>）；<code>--add-dir</code> 與三段式 sandbox 另可見官方 <a href="https://learn.chatgpt.com/docs/sandboxing">Codex sandboxing</a>。</p>
 <p><strong>範例一：唯讀研究</strong>（<code>-s read-only</code> 不會修改研究對象或專案裡的任何檔案，但 <code>-o</code> 仍會在你指定的路徑新增或覆寫 <code>report.md</code> 這一份輸出檔，這不算沙箱破例，是這個旗標本來的作用）：</p>
 <p>終端機 Bash／macOS／Linux／Windows 的 Git Bash：</p>
@@ -244,11 +244,11 @@ codex login
 <p>上面這兩行 PowerShell 管線寫法官方文件沒有給範例，是本站按 PowerShell 一般語法推出的通用寫法，不是官方逐字教學，用之前建議自己先跑一次確認行為符合預期。</p>
 <h3 id="不指定-s-的時候預設是什麼">不指定 <code>-s</code> 的時候，預設是什麼</h3>
 <p>上面那張表講的是「你主動指定 <code>-s</code> 會怎樣」。實際更常踩到的是另一半：<strong>不指定的時候會怎樣</strong>。這件事互動式跟非互動式的答案不一樣。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>情境</th>
-<th>不指定時的行為</th>
+<th class="col-w">情境</th>
+<th class="col-w">不指定時的行為</th>
 </tr>
 </thead>
 <tbody>
@@ -261,7 +261,7 @@ codex login
 <td>固定是 <code>read-only</code>。官方原文：「By default, <code>codex exec</code> runs in a read-only sandbox.」</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>另外，<code>codex exec</code> 預設要求在 git repository 裡執行，官方說明的理由是避免破壞性變更；不在 repo 裡要加 <code>--skip-git-repo-check</code> 才會跑。</p>
 <p><strong>常見的誤解方向</strong>：不少人把這件事記成「每開一個新專案都要重新設定一次 workspace，否則沒辦法 CRUD」。照官方文件的描述，比較貼切的理解是：每個專案有一次性的信任判斷，不是每次手動重設。Codex 的 <code>config.toml</code> 分兩層——使用者層在 <code>~/.codex/config.toml</code>，專案層是 repo 裡的 <code>.codex/config.toml</code>——而專案層只有在你信任該專案時才會載入，官方原文是「For security, Codex loads project <code>.codex/</code> layers only when you trust the project.」；標記為不信任時，專案範圍的 <code>.codex/</code> 層（含專案本地 config、hooks、rules）會整組被略過。互動式的信任本身是明確的一個動作，官方舉的例子是啟動時的 onboarding 提示或 <code>/permissions</code>。</p>
 <p>這個方向差別會直接影響排查。讀者實際撞到的症狀通常是「在未受版控的目錄、或用 <code>codex exec</code> 的時候，因為預設唯讀所以寫不了檔、跑不了指令」，成因剛好跟「預設可以寫、只是要設定」相反。如果照後者的方向去排查，會一直在找「我是不是漏設了什麼權限」，而不是先去確認「我這次是不是根本落在唯讀預設上」——後者只要補一個 <code>-s workspace-write</code> 就解決了。</p>
@@ -338,11 +338,11 @@ Get-ChildItem &quot;$HOME\codex-trust-test&quot;
 <li>七個坑裡最容易踩的是背景任務狀態脫鉤跟前景逾時自動轉背景，兩者都要靠檢查輸出檔案而非信任狀態訊息；Windows 上讓 Codex 自己 <code>git init</code> 也是實測會出事的地方；CLAUDE.md／AGENTS.md 各讀各的也有官方留的共用做法（<code>project_doc_fallback_filenames</code>、<code>@AGENTS.md</code> 匯入），不是只能維護兩份重複內容——v2.1.277 起 Claude Code 在完全沒有 CLAUDE.md 時也會直接讀 AGENTS.md，但有 CLAUDE.md 的專案不受影響，細節見<a href="official-config.html">Claude Code 設定總覽</a>。</li>
 </ul>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -411,7 +411,7 @@ Get-ChildItem &quot;$HOME\codex-trust-test&quot;
 <td><a href="https://github.com/openai/codex-plugin-cc/issues">https://github.com/openai/codex-plugin-cc/issues</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="tools-compare.html">AI 介面比較總表</a>｜<a href="paid-tier.html">付費區</a>｜<a href="harness.html">把 AI 代理的工作環境設計得可靠</a></p>
 <div class="footnote">
 <hr />

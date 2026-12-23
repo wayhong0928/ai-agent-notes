@@ -130,12 +130,12 @@
 <p><code>/sandbox</code> 是作業系統在 Claude 執行的 shell 指令外面加的一道邊界，限制的是 Bash、PowerShell、Monitor 指令和它們啟動的子程序[1]。它支援 macOS、Linux 與 WSL2；官方原文：「On native Windows, Claude Code runs commands unsandboxed. To use the sandbox on a Windows machine, run Claude Code inside a WSL2 distribution.」[1] 沙箱預設是關的，要在 session 裡跑 <code>/sandbox</code>，或在設定檔把 <code>sandbox.enabled</code> 設成 <code>true</code>[1]。</p>
 <h3 id="擋什麼不擋什麼">擋什麼、不擋什麼</h3>
 <p>開啟後的預設範圍[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>存取</th>
-<th>預設</th>
-<th>用什麼改</th>
+<th class="col-w">預設</th>
+<th class="col-w">用什麼改</th>
 </tr>
 </thead>
 <tbody>
@@ -160,7 +160,7 @@
 <td><code>credentials</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>下面這些<strong>不在</strong>沙箱裡[1]：</p>
 <ul>
 <li>Claude 內建的 Read、Edit、Write、WebFetch、WebSearch 工具，改由 permission rules 管。官方特別提醒：「A <code>denyRead</code> entry doesn't stop the Read tool, and <code>allowedDomains</code> doesn't limit WebFetch」。</li>
@@ -195,11 +195,11 @@ sudo systemctl reload apparmor
 <pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash
 </code></pre>
 <h3 id="wsl1-與原生-windows">WSL1 與原生 Windows</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>環境</th>
-<th><code>/sandbox</code></th>
+<th class="col-w">環境</th>
+<th class="col-w"><code>/sandbox</code></th>
 <th>出處</th>
 </tr>
 </thead>
@@ -220,7 +220,7 @@ sudo systemctl reload apparmor
 <td>[1][3]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>另外，沙箱因為缺套件或平台不支援而起不來時，Claude Code 會<strong>照常執行指令、不加沙箱</strong>。要它直接拒絕啟動，設 <code>sandbox.failIfUnavailable: true</code>[1]。</p>
 <h3 id="檔案系統與網路白名單怎麼設">檔案系統與網路白名單怎麼設</h3>
 <p><code>/sandbox</code> 選的模式存在專案的 <code>.claude/settings.local.json</code>；要每個專案都開，在 <code>~/.claude/settings.json</code> 設 <code>sandbox.enabled</code>[1]。下面是一份給 WSL2 實驗 distro 用的使用者層設定範例，每個鍵都出自官方文件，網域請換成你真的需要的：</p>
@@ -265,11 +265,11 @@ sudo systemctl reload apparmor
 <p>官方的 permission mode 頁把「Manual 模式加上 Bash 沙箱的 auto-allow」列為想少一點確認、又不想用分類器時的常見組合[5]。</p>
 <h3 id="裝完怎麼確認">裝完怎麼確認</h3>
 <p>官方的驗證方法是<strong>請 Claude 執行</strong>下面兩行。你自己在 <code>!</code> 打的指令通常不在沙箱裡，自己打測不出來[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>請 Claude 執行</th>
-<th>沙箱有效時的預期（Linux／WSL2）</th>
+<th class="col-w">請 Claude 執行</th>
+<th class="col-w">沙箱有效時的預期（Linux／WSL2）</th>
 </tr>
 </thead>
 <tbody>
@@ -282,7 +282,7 @@ sudo systemctl reload apparmor
 <td>失敗，顯示 <code>Could not resolve host</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果 Claude 問要不要在沙箱外重跑，拒絕。如果 <code>touch</code> 成功了，而且家目錄不在可寫範圍裡，刪掉 <code>~/sandbox-probe</code>，再跑 <code>/sandbox</code> 檢查沙箱有沒有開、依賴有沒有裝齊[1]。</p>
 <p>WSL2 的 interop 通道，官方沒有給驗證指令。依上面 seccomp filter 的說明推得：裝了 filter、又沒有設 <code>allowAllUnixSockets</code> 時，請 Claude 跑 <code>cmd.exe /c ver</code> 應該啟動不了（推論，錯誤訊息官方沒寫）。</p>
 <h2 id="三codex-的沙箱">三、Codex 的沙箱</h2>
@@ -298,11 +298,11 @@ sudo systemctl reload apparmor
 <li>Auto 等於 <code>--sandbox workspace-write --ask-for-approval on-request</code>，官方標示不加旗標就是這個預設：工作區內自動做，要寫工作區外或要連網會先問你[7]。官方也寫，Codex 會依資料夾是否受版控、是否已信任，可能先以 <code>read-only</code> 啟動[7]，細節見<a href="claude-codex.html">Claude Code + Codex 協作</a>。</li>
 </ul>
 <h3 id="各平台用什麼機制">各平台用什麼機制</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>平台</th>
-<th>機制</th>
+<th class="col-w">平台</th>
+<th class="col-w">機制</th>
 <th>出處</th>
 </tr>
 </thead>
@@ -333,7 +333,7 @@ sudo systemctl reload apparmor
 <td>[8]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>MXC 需要 Windows 11 24H2（build 26100.9278）或 25H2（build 26200.9278）起提供的原生能力[8]。官方對原生 Windows 的建議是：「Use the native Windows sandbox by default. Choose WSL when you need Linux-native tooling, your workflow already lives in WSL2, or the available native Windows implementations don't meet your needs.」[8]</p>
 <h3 id="在-wsl2-安裝_1">在 WSL2 安裝</h3>
 <p>先裝 bubblewrap[6]：</p>
@@ -359,13 +359,13 @@ sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
 <p>官方寫 <code>workspace-write</code> 下 agent「can read files」[6]，沒有逐字寫出預設讀取範圍。目前還在 beta 的 permission profile 文件裡，要拒絕讀取工作區以外的檔案，範例是另外加 <code>":root" = "deny"</code>[10]。本站據此推論：預設設定下，Codex 讀得到工作區以外的檔案；在 WSL2 裡，這可能包含 <code>/mnt/c</code>（推論）。要避開，最直接的做法是上一頁的關閉自動掛載。</p>
 <h2 id="四疊起來各層擋什麼不擋什麼">四、疊起來：各層擋什麼、不擋什麼</h2>
 <p>「實驗 distro」指上一頁關掉自動掛載與 interop 的 distro；Claude 欄指開了 <code>/sandbox</code> 的預設值；Codex 欄指 <code>workspace-write</code> 的預設值。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>情境</th>
-<th>WSL2 實驗 distro</th>
-<th>Claude <code>/sandbox</code></th>
-<th>Codex <code>workspace-write</code></th>
+<th class="col-w">情境</th>
+<th class="col-w">WSL2 實驗 distro</th>
+<th class="col-w">Claude <code>/sandbox</code></th>
+<th class="col-w">Codex <code>workspace-write</code></th>
 </tr>
 </thead>
 <tbody>
@@ -412,7 +412,7 @@ sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
 <td>官方沒寫逐項清單</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>WSL2 這層擋的是「通往 Windows 的路」，agent 沙箱擋的是「這個 distro 裡的寫入與網路」。只有 WSL2 這層，agent 在 distro 裡可以隨意改檔案、上網；只有 agent 沙箱、WSL2 用預設設定，Claude 的 Read 工具、hooks、MCP server，以及沒裝 seccomp filter 時的 Windows 程式，都還碰得到 Windows（推論，依[1][11][12]）。</p>
 <figure class="diagram">
 <svg class="dg-wide" viewBox="0 0 700 330" role="img" aria-labelledby="dgsb-w">
@@ -708,12 +708,12 @@ sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
 <li>WSL2 實驗 distro 擋通往 Windows 的路，agent 沙箱擋 distro 裡的寫入與網路，兩層要一起用。</li>
 </ul>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -793,7 +793,7 @@ sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
 <td><a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="wsl2-isolation.html">WSL2 當隔離環境</a>｜<a href="official-config.html">Claude Code 設定總覽</a>｜<a href="agent-basics.html">AI Agent 怎麼運作</a>｜<a href="claude-codex.html">Claude Code + Codex 協作</a></p>
 </article>
 <nav class="pager"><a class="prev" href="wsl2-isolation.html">← WSL2 當隔離環境</a><a class="next" href="about.html">關於這個網站 →</a></nav>

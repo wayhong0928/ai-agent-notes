@@ -125,14 +125,14 @@
 <figcaption>四種機制裡只有 mod 能畫介面，依官方比較表整理[1]。「也能做 settings hook 做的事」指 mod 同樣能擋下或放行工具呼叫[3]。</figcaption>
 </figure>
 
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th></th>
-<th>Mod</th>
-<th>Settings hook</th>
-<th>Skill</th>
-<th>MCP server</th>
+<th class="col-w"></th>
+<th class="col-w">Mod</th>
+<th class="col-w">Settings hook</th>
+<th class="col-w">Skill</th>
+<th class="col-w">MCP server</th>
 </tr>
 </thead>
 <tbody>
@@ -158,7 +158,7 @@
 <td>Claude 要連到外部系統</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>表格依官方比較表翻譯整理[1]。官方的建議是，settings hook、skill 或 MCP 已經能做到的事，先比較過再決定要不要寫 mod[1]。</p>
 <h2 id="二運作原理事件hook三種處理方式">二、運作原理：事件、hook、三種處理方式</h2>
 <p>Claude Code 在事件發生時呼叫你的函式，例如 Claude 要用工具、你送出一段 prompt、畫面上某一塊要重畫[1]。函式會拿到三個東西：mods API（寫成 <code>$</code>）、事件本身（<code>e</code>）、下一個處理者（<code>next</code>）[3]。</p>
@@ -334,11 +334,11 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 </figure>
 
 <p>主要的工作由四種事件完成：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>事件</th>
-<th>在這個 mod 裡做什麼</th>
+<th class="col-w">事件</th>
+<th class="col-w">在這個 mod 裡做什麼</th>
 </tr>
 </thead>
 <tbody>
@@ -359,7 +359,7 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 <td>畫側欄。用 <code>Box</code>、<code>Text</code> 這類元件排版，寫法像 React，過期的條目標紅色</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>另外還接了三種事件，處理輸入框和側欄的小細節。你在輸入框打 <code>/todo c</code> 時，自動完成會列出名稱含 c 的專案和各自的條數（<code>prompt.autocomplete</code>）。輸入框只有 <code>/todo</code> 時，後面會淡淡顯示總條數，不會寫進草稿（<code>prompt.edit</code>）。你自己把側欄關掉時，mod 用 <code>$.store</code> 記下來，之後開 session 就不再自動打開（<code>ui.close</code>）。<code>$.store</code> 存成一個 JSON 檔，跨 session 都在[2]。</p>
 <p>做的過程中踩到三件事，官方文件都有寫，只是我一開始沒讀到：</p>
 <ol>
@@ -388,12 +388,12 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 </ul>
 <p>版本需求是終端機 v2.1.287 以上、Desktop app v2.1.286 以上，mod 預設開啟[1]。早期試用時設過 <code>CLAUDE_CODE_ENABLE_FUNCTION_HOOKS</code> 的話，把它拿掉，v2.1.287 起會忽略這個變數，設成 <code>0</code> 也關不掉 mod[1]。</p>
 <p>mod 的 hook 不管模型走哪個供應商都會跑，包括 Amazon Bedrock、Google Cloud 的 Agent Platform、Microsoft Foundry；畫介面的範圍比較窄[1]。各環境的差別如下[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>在哪裡跑 Claude Code</th>
-<th>hook 會不會跑</th>
-<th>畫的東西看不看得到</th>
+<th class="col-w">在哪裡跑 Claude Code</th>
+<th class="col-w">hook 會不會跑</th>
+<th class="col-w">畫的東西看不看得到</th>
 </tr>
 </thead>
 <tbody>
@@ -433,7 +433,7 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 <td>看不到</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>會畫介面的 mod 可以先檢查自己跑在哪個 app，在畫不出來的地方改成在對話記錄裡印一行，或改用指令的文字回覆[1]。</p>
 <h2 id="五裝別人的-mod-之前">五、裝別人的 mod 之前</h2>
 <p>官方警告寫著「A mod is code that runs with your permissions.」[1]。mod 載入之後，能用你的身分讀寫檔案、讀到環境變數和設定檔裡的 API key、看到你送出的每個 prompt、在權限提示出現前替你核准工具呼叫，也能用你的方案呼叫模型。而且「Mods aren't sandboxed.」，開了 <code>/sandbox</code> 也只隔離 Claude 跑的 Bash 指令，mod 自己啟動的程式不在沙箱裡[1]。</p>
@@ -454,11 +454,11 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 <p>官方範例 mod 除了 token-weather，還有 <code>blast-radius</code>（攔下 <code>rm -rf</code>、force push 這類危險指令，先顯示會改到什麼，再給你按鈕決定繼續或取消）和 <code>replay-theater</code>（加一個 <code>/replay</code> 指令，逐步重播 Claude 上一輪做的檔案修改）[1]。這些範例照原樣分享，不提供支援[1]。想試用，把 repo clone 下來，用 <code>--plugin-dir</code> 載入那個 mod 的資料夾，只在這一個 session 有效[1]。想留著用，把 clone 下來的 <code>claude-code/mods</code> 資料夾加成 marketplace，再從 <code>claude-code-playground-mods</code> 安裝；這個 marketplace 指向你的 clone，搬走或刪掉 clone，mod 就不會再載入[1]。</p>
 <h3 id="停用">停用</h3>
 <p>依要停多少、停多久，有三種做法[1]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>範圍</th>
-<th>做法</th>
+<th class="col-w">範圍</th>
+<th class="col-w">做法</th>
 </tr>
 </thead>
 <tbody>
@@ -475,16 +475,16 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 <td>在 <code>~/.claude/settings.json</code> 設 <code>"disableAllHooks": true</code>，你的 settings hook 和自訂 status line 也會一起停；組織管理的部分照常執行</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>disableAllHooks</code> 只停 mod，plugin 的其他部分還在。plugin 仍是已安裝狀態，它的 skill、指令、agent 和 MCP server 照常載入[1]。要恢復，把同一個改動還原就好[1]。</p>
 <h3 id="看載入了哪些沒作用時怎麼查">看載入了哪些、沒作用時怎麼查</h3>
 <p>在終端機 session 打 <code>/plugin</code>，分頁下方有一行淡色字列出數量和名稱，例如 <code>1 mod active · first-mod</code>[1]。這一行不列內建 mod[1]。</p>
 <p>想確認你的環境到底能不能載入 mod，不用裝任何東西，在一個沒有 mod 的資料夾從 shell 跑 <code>claude plugin test</code>，看它印出什麼[7]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>訊息包含</th>
-<th>意思</th>
+<th class="col-w">訊息包含</th>
+<th class="col-w">意思</th>
 </tr>
 </thead>
 <tbody>
@@ -501,17 +501,17 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 <td>Anthropic 從遠端關掉了已安裝的 mod</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>mod 載入失敗或 hook 被跳過時，Claude Code 會寫一行點名你的 mod，在哪裡看得到要看 session 的種類[7]。用 <code>--plugin-dir</code> 啟動、會熱重載的互動 session，這行會以淡色字出現在對話記錄裡。從 marketplace 安裝的 mod 等其他互動 session，只寫進 debug log，要用 <code>claude --debug</code> 啟動才有。<code>claude -p</code> 搭配 <code>--plugin-dir</code> 時，寫到 stderr。</p>
 <p>執行已安裝 mod 的 worker 當掉三次、又查不出是哪個 mod 造成的，Claude Code 會卸載所有非內建的 mod，對話記錄裡會出現 <code>mods that run in the hooks worker are off for this session</code>。跑 <code>/reload-plugins</code> 就能重新載入[7]。</p>
 <h2 id="七內建的-mod">七、內建的 mod</h2>
 <p>Claude Code 自己的一些功能就是 mod。在 <code>/plugin</code> 的 Installed 分頁，它們列在 Built-in 底下。內建 mod 不能更新也不能解除安裝[1]。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th><code>/plugin</code> 裡的名稱</th>
-<th>做什麼</th>
-<th>怎麼關掉</th>
+<th class="col-w"><code>/plugin</code> 裡的名稱</th>
+<th class="col-w">做什麼</th>
+<th class="col-w">怎麼關掉</th>
 </tr>
 </thead>
 <tbody>
@@ -541,16 +541,16 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 <td>預設關閉；開了之後在 <code>/plugin</code> 停用</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>表格依官方內建 mod 表翻譯整理，另一個 <code>cc-plugin-sec-default</code> 是保護組織設定的守門 mod，使用者關不掉[1]。停掉已安裝 mod 的設定和旗標，例如 <code>disableAllHooks</code>、<code>--bare</code>、<code>--safe-mode</code>，都停不了內建 mod[1]。</p>
 <p>You should know 要自己開，在 Claude Code 裡打 <code>/plugin enable cc-plugin-you-should-know@builtin</code>，關掉用 <code>/plugin disable cc-plugin-you-should-know@builtin</code>[9]。開著的時候，旁邊的 agent 會在 Claude 做比較長的任務時不時重讀對話。它是另一個送給同一個模型的請求，沒有任何工具，不能讀檔、跑指令，也改變不了 Claude 的行為[9]。這些檢查是背景請求，會算進你方案的用量上限或 API 費用[9]。</p>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -610,7 +610,7 @@ on('tool.call', { tool: 'Bash' }, guard).catch(async ($, e, next) =&gt; {
 <td><a href="https://code.claude.com/docs/en/plugins/mods/admin">https://code.claude.com/docs/en/plugins/mods/admin</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="hooks-subagents.html">Hooks 與 Subagent 設定</a></p>
 </article>
 <nav class="pager"><a class="prev" href="extensions.html">← SKILL、Plugin、MCP 與 Subagent</a><a class="next" href="subagent.html">Subagent 入門與實戰 →</a></nav>

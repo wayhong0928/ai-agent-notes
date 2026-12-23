@@ -80,11 +80,11 @@
 <p>輸入框裡已經有字的話，連按兩下 <code>Esc</code> 會變成清掉輸入，不會開選單。被清掉的文字會存進輸入歷史，離開選單之後按 <code>Up</code> 可以叫回來[1]。</p>
 <h2 id="三選單裡的六個動作">三、選單裡的六個動作</h2>
 <p>選單會列出這個 session 裡你送過的 prompt。先選定要回到哪一點，再選動作[1]。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>動作</th>
-<th>做什麼</th>
+<th class="col-w">動作</th>
+<th class="col-w">做什麼</th>
 </tr>
 </thead>
 <tbody>
@@ -113,7 +113,7 @@
 <td>回到訊息清單，什麼都不改</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>兩個還原程式碼的選項，只有在所選的 checkpoint 之後有被追蹤到的檔案修改時才會出現。沒有的話，選單只剩 Restore conversation、兩個 Summarize 和 Never mind[1]。</p>
 <p>幾個操作細節[1]。</p>
 <ul>
@@ -124,12 +124,12 @@
 </ul>
 <p>Summarize 留在同一個 session 裡壓縮 context，像是指定範圍的 <code>/compact</code>。想分出另一條路試別的做法、又要保住原本的 session，官方建議改用 <code>/branch</code> 或 <code>claude --continue --fork-session</code>[1]。</p>
 <h2 id="四哪些能復原哪些不能">四、哪些能復原、哪些不能</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>情況</th>
-<th>能不能用 <code>/rewind</code> 復原</th>
-<th>官方怎麼說</th>
+<th class="col-w">情況</th>
+<th class="col-w">能不能用 <code>/rewind</code> 復原</th>
+<th class="col-w">官方怎麼說</th>
 </tr>
 </thead>
 <tbody>
@@ -169,7 +169,7 @@
 <td>選單裡可能標成 No code restore，見下方說明[1]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>subagent 的部分，官方的說法是 subagent 用 Claude 的檔案編輯工具做修改，但 Claude Code 通常不會把這些修改記進你 session 的 checkpoint。還原得了多少，要看 subagent 怎麼跑[1]。</p>
 <ul>
 <li>在前景執行的 forked skill（<code>context: fork</code>）改的是你自己這一輪的工作目錄，所以照常還原。</li>
@@ -203,12 +203,12 @@
 <li>Checkpoint 是 session 內的快速復原，不取代版本控制。</li>
 </ul>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -223,7 +223,7 @@
 <td><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="commands-cheatsheet.html">新手指令速查</a>｜<a href="official-config.html">Claude Code 設定總覽</a>｜<a href="session-handoff.html">跨 session 接力：session_log</a></p>
 </article>
 <nav class="pager"><a class="prev" href="session-handoff.html">← 跨 session 接力：session_log</a><a class="next" href="commands-cheatsheet.html">新手指令速查 →</a></nav>

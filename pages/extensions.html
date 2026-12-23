@@ -70,13 +70,13 @@
 <p>看懂<a href="agent-basics.html">代理迴圈</a>之後，下一個常見的卡點是：SKILL、Plugin、MCP、Subagent、Hooks，這幾個詞經常混著用，但它們解決的問題完全不同。這頁先用一張精簡的支援矩陣對照六種擴充機制，再逐一給解決什麼問題、最小範例跟常見誤用，最後給一份「該用哪一種」的決策清單。</p>
 <h2 id="一六種機制支援矩陣">一、六種機制支援矩陣</h2>
 <p>「✅」代表官方文件明確查證到支援；「⚠️」代表有限制、有條件，或官方文件本身說法不一致；「❌」代表官方文件裡沒有查到對應機制，不是本站主觀認定不支援。Claude.ai 一欄把 Chat（一般對話）與 Cowork（本機或雲端 VM 裡的知識工作代理）合併標示，因為官方文件裡這兩者能碰到的機制常常不一樣，差異細節與完整來源標記在下方「一之二」逐項說明。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>機制</th>
-<th style="text-align: center;">Claude Code</th>
+<th class="col-w">機制</th>
+<th class="col-w" style="text-align: center;">Claude Code</th>
 <th style="text-align: center;">Codex</th>
-<th style="text-align: center;">Claude.ai（Chat／Cowork）</th>
+<th class="col-w" style="text-align: center;">Claude.ai（Chat／Cowork）</th>
 </tr>
 </thead>
 <tbody>
@@ -117,7 +117,7 @@
 <td style="text-align: center;">⚠️僅Cowork執行</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="一之二每種機制解決什麼問題什麼時候載入放在哪裡">一之二、每種機制解決什麼問題、什麼時候載入、放在哪裡</h2>
 <ul>
 <li><strong>CLAUDE.md／AGENTS.md</strong>：解決「讓代理每次啟動都知道專案的事實與規矩，不用每次重講一遍」；啟動時整份載入，全程留在上下文裡；放在專案根目錄或 <code>~/.claude/</code>（Claude Code），<code>~/.codex/</code>＋專案路徑逐層（Codex）。Claude Code 讀 <code>CLAUDE.md</code>[1]（v2.1.277 起，2026-09-18，專案完全沒有 CLAUDE.md 時也會直接讀 AGENTS.md；有 CLAUDE.md 就跟以前一樣不讀，細節見<a href="official-config.html">Claude Code 設定總覽</a>[25]）；Codex 讀 <code>AGENTS.md</code>，逐層合併，越接近目前目錄優先權越高[2]；Claude.ai 沒有 CLAUDE.md 這個檔案機制，但 Projects 的 Project instructions 用途類似：都能讓一組指示套用到之後每一次對話，只是載入方式與作用範圍不同（Project instructions 是整個 Project 的設定，不是依檔案路徑逐層載入）；Cowork 另有跨 session 的 Global instructions，跟針對單一本機資料夾的 Folder instructions[15][16]。</li>
@@ -226,12 +226,12 @@ description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案
 <p><strong>常見誤用</strong>：把 <code>description</code> 寫得太籠統（例如只寫「檢查文件」），代理判斷不出什麼時候該用；或者把整份參考資料塞進 <code>SKILL.md</code> 本體，官方建議本體控制在 500 行以內，細節另外放進 <code>reference.md</code> 用連結引用，需要時才載入[3]。</p>
 <h4 id="skill-在-claude-code-的細節">SKILL 在 Claude Code 的細節</h4>
 <p><strong>放在哪，哪些 session 會載入</strong>[3]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>位置</th>
-<th>路徑</th>
-<th>誰會載入</th>
+<th class="col-w">位置</th>
+<th class="col-w">路徑</th>
+<th class="col-w">誰會載入</th>
 </tr>
 </thead>
 <tbody>
@@ -266,7 +266,7 @@ description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案
 <td>Cowork、雲端 session，以及用這個帳號登入的終端機 session</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>同名時誰贏</strong>：組織部署的 enterprise skill 勝過 personal，personal 勝過 project。例如 <code>~/.claude/skills/</code> 和專案的 <code>.claude/skills/</code> 都有 <code>deploy</code>，<code>/deploy</code> 跑的是 personal 那份。skill 跟 <code>.claude/commands/</code> 裡的檔案同名時，skill 勝；plugin 的 skill 有命名空間，兩邊都會載入[3]。</li>
 <li><strong>從子目錄啟動</strong>：Claude Code 會讀啟動目錄和它往上一直到 repo 根目錄的每個 <code>.claude/skills/</code>，所以從 <code>packages/frontend/</code> 啟動也拿得到根目錄的 skill。啟動目錄底下的 <code>.claude/skills/</code> 啟動時不載入，要等 Claude 第一次讀或改那個子目錄的檔案才載入，之後整個 session 都能用[3]。</li>
@@ -274,13 +274,13 @@ description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案
 <li><strong>custom command 已併入 skill</strong>：<code>.claude/commands/deploy.md</code> 和 <code>.claude/skills/deploy/SKILL.md</code> 都會建立 <code>/deploy</code>，用起來一樣，舊的 command 檔照常能用。command 檔支援同樣的 frontmatter，<code>name</code> 和 <code>paths</code> 除外；新寫的官方建議用 skill，因為 skill 才能放附屬檔[3]。</li>
 </ul>
 <p><strong>誰能叫用</strong>：預設你和 Claude 都能叫用任何 skill[3]。兩個欄位可以收緊：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>frontmatter</th>
+<th class="col-w">frontmatter</th>
 <th>你能叫用</th>
-<th>Claude 能叫用</th>
-<th>什麼時候進 context</th>
+<th class="col-w">Claude 能叫用</th>
+<th class="col-w">什麼時候進 context</th>
 </tr>
 </thead>
 <tbody>
@@ -303,14 +303,14 @@ description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案
 <td>說明一直在 context，叫用時載入全文</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>有副作用、想自己決定時機的流程（例如 <code>/commit</code>、<code>/deploy</code>）用 <code>disable-model-invocation: true</code>；不適合當指令的背景知識用 <code>user-invocable: false</code>[3]。要直接執行 skill，把名字放在訊息開頭，例如 <code>/deploy staging</code>；名字寫在一般文字後面，只代表允許 Claude 用它，不會直接執行[3]。</p>
 <p><strong>常用欄位</strong>（全部選填）[3]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>欄位</th>
-<th>作用</th>
+<th class="col-w">欄位</th>
+<th class="col-w">作用</th>
 </tr>
 </thead>
 <tbody>
@@ -359,7 +359,7 @@ description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案
 <td><code>!`command`</code> 用的 shell，<code>bash</code>（預設）或 <code>powershell</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>frontmatter 壞掉時</strong>：開頭的 <code>---</code> 必須在檔案第一行，否則整份連 <code>---</code> 都當成內文。YAML 解析失敗的話，skill 照樣載入但欄位全空，<code>/skill-name</code> 能用，Claude 卻比對不到 <code>description</code>[3]。用 <code>--debug</code> 啟動可以看到解析錯誤，或對 skills 資料夾跑 <code>claude plugin validate .claude/skills</code>（v2.1.233 起）[3]。</li>
 <li><strong><code>allowed-tools</code> 不是限制</strong>：它只讓列出的工具在那一回合免問，不會限制哪些工具能用。沒列到的工具照你的權限設定處理[3]。</li>
@@ -367,11 +367,11 @@ description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案
 <li><strong>動態注入</strong>：<code>!`&lt;command&gt;`</code> 會在內容送給 Claude 之前先跑，輸出取代這個位置，Claude 拿到的是實際資料。任何一條指令失敗，整次叫用中止，Claude 完全看不到這次的 skill 內容[3]。<code>shell: bash</code> 卻沒有 bash 時，一條都還沒跑就失敗，Windows 沒裝 Git Bash 就會這樣[3]。</li>
 <li><strong>限制 Claude 能叫用哪些 skill</strong>：在 <code>/permissions</code> 把 <code>Skill</code> 加進 deny 規則就全部關掉；個別規則寫 <code>Skill(name)</code>（完全相符）或 <code>Skill(name *)</code>（前綴加任何參數）[3]。不想改別人的 SKILL.md（例如專案 repo 裡共用的），改在設定裡用 <code>skillOverrides</code>[3]：</li>
 </ul>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>值</th>
-<th>Claude 看到的清單</th>
+<th class="col-w">值</th>
+<th class="col-w">Claude 看到的清單</th>
 <th><code>/</code> 選單</th>
 </tr>
 </thead>
@@ -397,7 +397,7 @@ description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案
 <td>不列</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>plugin 的 skill 不受 <code>skillOverrides</code> 影響，要用 <code>/plugin</code> 管[3]。</p>
 <p><strong>佔多少 context</strong>[3]：</p>
 <ul>
@@ -475,12 +475,12 @@ the problem, show the current code, and provide an improved version.
 <p>不確定的時候，先從最輕的做起：一條規則先寫進 CLAUDE.md，發現自己在重複貼同一段指示三次以上，才升級成 SKILL；SKILL 累積到五個以上、且想分享時，才打包成 Plugin。</p>
 <p>想知道這些機制在 <code>settings.json</code> 裡具體怎麼寫、權限規則怎麼設，見<a href="official-config.html">Claude Code 設定總覽</a>；想看 Hooks 與 Subagent 更完整的設定範例與陷阱，見<a href="hooks-subagents.html">Hooks 與 Subagent 設定</a>。</p>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -620,7 +620,7 @@ the problem, show the current code, and provide an improved version.
 <td><a href="https://code.claude.com/docs/en/features-overview">https://code.claude.com/docs/en/features-overview</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="agent-basics.html">AI Agent 怎麼運作</a>｜<a href="harness.html">把 AI 代理的工作環境設計得可靠</a></p>
 <div class="footnote">
 <hr />

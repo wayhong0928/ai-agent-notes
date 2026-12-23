@@ -74,14 +74,14 @@
 </div>
 <h2 id="一sdlc-六個階段在做什麼">一、SDLC 六個階段在做什麼</h2>
 <p>不管套用哪種流程模型，底下這六件事大致都要做到，只是順序、重疊程度、反覆次數不同：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>階段</th>
-<th>在做什麼</th>
-<th>主要產出</th>
-<th>誰負責</th>
-<th>常見失誤</th>
+<th class="col-w">在做什麼</th>
+<th class="col-w">主要產出</th>
+<th class="col-w">誰負責</th>
+<th class="col-w">常見失誤</th>
 </tr>
 </thead>
 <tbody>
@@ -128,7 +128,7 @@
 <td>沒人接手舊系統的知識；文件沒跟著程式碼更新，後來的人看不懂為什麼這樣寫</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="二瀑布式v-模型螺旋模型迭代增量開發">二、瀑布式、V 模型、螺旋模型、迭代增量開發</h2>
 <p>這四種是比較早出現、以「怎麼把上面六個階段排成一條路徑」為核心問題的流程模型。</p>
 <h3 id="21-瀑布式waterfall">2.1 瀑布式（Waterfall）</h3>
@@ -150,11 +150,11 @@
 <p>敏捷式（Agile）是一組共同的價值觀與原則，具體怎麼落地要看採用哪一套做法：Scrum、XP 是明確的敏捷框架，Kanban 官方把自己定位成最佳化價值流動的「策略」（strategy）而非框架，三者的定位層級不完全一樣，但都常見於敏捷式的實務脈絡裡，詳見以下各節。</p>
 <h3 id="31-agile-manifesto-四大價值">3.1 Agile Manifesto 四大價值</h3>
 <p>2001 年，17 位軟體開發者在猶他州的一次聚會上共同發表了《敏捷軟體開發宣言》（Manifesto for Agile Software Development），提出四大價值（原文附中譯，中譯採直譯，「over」譯為「重於」）：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>原文</th>
-<th>中譯</th>
+<th class="col-w">原文</th>
+<th class="col-w">中譯</th>
 </tr>
 </thead>
 <tbody>
@@ -175,7 +175,7 @@
 <td>回應變化，重於遵循計畫</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>宣言本身特別註明：右邊列的項目不是沒有價值，只是左邊的項目價值更高。來源：<a href="https://agilemanifesto.org/">Manifesto for Agile Software Development</a>（另有<a href="https://agilemanifesto.org/principles.html">十二項原則</a>，本頁不逐條列出，感興趣可直接看原文）。</p>
 <h3 id="32-scrum職責歸屬事件產出物">3.2 Scrum：職責歸屬、事件、產出物</h3>
 <p>Scrum 是一套敏捷框架，規則寫在官方的《The Scrum Guide》，目前引用版本是 2020 年 11 月版[5]。</p>
@@ -187,11 +187,11 @@
 <li><strong>Scrum Master</strong>：建立並維護 Scrum 的運作方式，教練團隊、排除障礙，並協助組織理解 Scrum。2020 年版的原句是「Scrum Masters are true leaders who serve the Scrum Team and the larger organization」（Scrum Master 是服務 Scrum 團隊與更大的組織的真正領導者）[5]。</li>
 </ul>
 <p><strong>五個事件（Events）：Sprint 本身也是一個事件，是容納其餘四個正式事件的容器：</strong></p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>事件</th>
-<th>內容</th>
+<th class="col-w">事件</th>
+<th class="col-w">內容</th>
 </tr>
 </thead>
 <tbody>
@@ -216,13 +216,13 @@
 <td>團隊反思這個 Sprint 的做法，找出下一步要怎麼改善</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>三個產出物（Artifacts）與各自的承諾（Commitment）：</strong></p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>產出物</th>
-<th>承諾</th>
+<th class="col-w">產出物</th>
+<th class="col-w">承諾</th>
 </tr>
 </thead>
 <tbody>
@@ -239,7 +239,7 @@
 <td>Definition of Done：這塊產出要符合的品質標準</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>「承諾」是 2020 年版新增的概念。官方修訂說明給的理由是這些承諾「exist to bring transparency and focus toward the progress of each artifact」（為每個產出物的進展帶來透明度與聚焦）[6]；指南本文的說法則是「These commitments exist to reinforce empiricism and the Scrum values for the Scrum Team and their stakeholders」（強化經驗主義與 Scrum 價值觀）[5]。</p>
 <h3 id="33-kanban">3.3 Kanban</h3>
 <p>官方《Kanban Guide》（2025 年 5 月版）把 Kanban 定義為「最佳化價值流動的策略」（a strategy for optimizing the flow of value through a process），關注的重點是持續的工作流動，跟 Scrum 那種固定時間盒的衝刺是不同的節奏設計。Kanban 由三個互相搭配的做法組成：定義並視覺化工作流程（畫出工作從開始到完成要經過哪些狀態）、主動管理流程中的項目、持續改善流程本身。在製品（Work in Progress，WIP）的控制是核心機制之一，官方原文要求「團隊成員必須明確控制工作流程裡從開始到完成之間的項目數量」（Kanban system members must explicitly control the number of work items in a workflow from started to finished），但控制的具體形式由團隊自行決定，不一定要是每個階段各自訂一個數字上限，也可以是團隊認可的其他視覺化控制方式。官方另外訂出四個必須追蹤的流動指標：WIP（已開始未完成的項目數）、產出量（單位時間完成的項目數）、項目年齡（項目已經開始但還沒完成的時間）、週期時間（項目從開始到完成的時間）。來源：<a href="https://kanbanguides.org/the-kanban-guide/2025.5/">Kanban Guide 2025.5</a>。</p>
@@ -255,12 +255,12 @@
 <p>支撐 CI 的一個常見版本控制作法是<strong>主幹開發（trunk-based development）</strong>：開發者共同在一條主線（trunk）上工作，避免長期存在的功能分支，官方說法是團隊成員至少每 24 小時要合併回主幹一次[10]。Google 主導的 DevOps 研究計畫 DORA 把主幹開發列為跟軟體交付表現相關的能力之一，2016 到 2017 年的研究發現同時採用主幹開發與 CI 的團隊，交付速度、穩定性等表現通常較好[11]。</p>
 <h2 id="五安全開發nist-ssdf">五、安全開發：NIST SSDF</h2>
 <p>美國國家標準與技術研究院（NIST）在《SP 800-218：Secure Software Development Framework（SSDF）》裡，把安全開發實務整理成四個高層次的實踐群組[12]：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>群組</th>
+<th class="col-w">群組</th>
 <th>縮寫</th>
-<th>NIST 原文說明</th>
+<th class="col-w">NIST 原文說明</th>
 </tr>
 </thead>
 <tbody>
@@ -285,17 +285,17 @@
 <td>找出軟體發布後殘留的弱點，妥善回應，並避免類似弱點未來再發生</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>SSDF 不規定用哪種流程模型（瀑布式或敏捷式都可以套），只規定在整個生命週期裡，安全這件事要在哪些節點被處理到。截至查證日，正式版仍是 SP 800-218（SSDF v1.1）；NIST 已於 2025-12-17 公開 SP 800-218 Rev. 1（SSDF v1.2）的初版公開草案，尚未定案[13]。</p>
 <h2 id="六流程模型比較與怎麼選">六、流程模型比較與怎麼選</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>模型</th>
-<th>需求變動彈性</th>
-<th>交付頻率</th>
-<th>適合場合</th>
-<th>主要風險</th>
+<th class="col-w">模型</th>
+<th class="col-w">需求變動彈性</th>
+<th class="col-w">交付頻率</th>
+<th class="col-w">適合場合</th>
+<th class="col-w">主要風險</th>
 </tr>
 </thead>
 <tbody>
@@ -342,15 +342,15 @@
 <td>自動化測試不足時，等於加快把錯誤送上線的速度</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>怎麼選，一個粗略的判斷順序：需求已經確定、之後幾乎不會變、涉及實體或高成本變更（例如硬體整合）→ 偏向瀑布式或 V 模型；需求會隨著做出來的東西而調整、想儘早拿到使用者回饋 → 偏向 Scrum 或 Kanban；專案本身風險高、不確定性大到需要先做實驗才知道怎麼繼續 → 螺旋模型的精神值得參考（不一定要照搬整套流程）；不管選哪種流程模型，只要團隊有能力做到頻繁、可靠的整合與部署，DevOps／CI/CD 的實務都值得疊加上去，它處理的是「怎麼把已經寫好的程式碼安全送上線」，跟「怎麼安排開發階段」是兩個不同的問題，可以同時採用。</p>
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>主張</th>
-<th>來源</th>
+<th class="col-w">主張</th>
+<th class="col-w">來源</th>
 </tr>
 </thead>
 <tbody>
@@ -455,7 +455,7 @@
 <td><a href="https://csrc.nist.gov/pubs/sp/800/218/r1/ipd">SP 800-218 Rev.1 IPD</a>、<a href="https://csrc.nist.gov/projects/ssdf/publications">SSDF 發布清單</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="dev-practices.html">開發實踐：TDD、BDD、DDD 與 SDD</a>｜<a href="sdlc-ai-agent.html">AI 代理時代的 SDLC</a></p>
 </article>
 <nav class="pager"><a class="prev" href="claude-code-cowork.html">← Claude Code + Cowork 並用</a><a class="next" href="dev-practices.html">開發實踐：TDD、BDD、DDD 與 SDD →</a></nav>

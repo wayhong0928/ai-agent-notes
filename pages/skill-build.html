@@ -163,11 +163,11 @@
 <h2 id="九最終產出怎麼安裝">九、最終產出：怎麼安裝</h2>
 <p>完成的東西是一個 repo，<a href="https://github.com/wayhong0928/mis-thesis-skills">wayhong0928/mis-thesis-skills</a>（MIT 授權，公開），同時身兼 marketplace 跟 plugin 容器：根目錄的 <code>.claude-plugin/marketplace.json</code> 用相對路徑指向同一個 repo 裡的 <code>plugins/thesis-toolkit</code>，plugin 底下有三個 SKILL：研究方向收斂、研究問題稽核，跟學術寫作品質稽核。三個 SKILL 可以先後套用在同一份草稿上，互不重疊。</p>
 <p>不同介面的安裝方式不一樣，因為不是每個介面都支援 plugin marketplace 這套格式：</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>介面</th>
-<th>安裝方式</th>
+<th class="col-w">介面</th>
+<th class="col-w">安裝方式</th>
 </tr>
 </thead>
 <tbody>
@@ -188,7 +188,7 @@
 <td>官方也支援 SKILL 這個開放格式（<code>name</code>＋<code>description</code> 是雙方相容的核心欄位），但走的是不同路徑：Codex 依序掃描目前工作目錄、上層目錄、repo 根目錄底下的 <code>.agents/skills</code>，再加上個人層的 <code>$HOME/.agents/skills</code> 與系統層的 <code>/etc/codex/skills</code>。這不是 Claude Code／Cowork 用的 plugin marketplace 機制（Codex 另有自己的 <code>codex plugin marketplace</code> 指令），marketplace 是打包與發布方式，不等於 SKILL 格式本身。<sup id="fnref:fresh1"><a class="footnote-ref" href="#fn:fresh1">1</a></sup>官方文件沒有寫死「從指定 repo 安裝」這個動作要用哪個旗標，<code>$skill-installer</code> 官方說明是可以要求它從其他 repository 下載，所以實際做法是用自然語言告訴它路徑，例如在 Codex 裡輸入「請用 <code>$skill-installer</code> 從 <code>https://github.com/wayhong0928/mis-thesis-skills</code> 這個 repo 的 <code>plugins/thesis-toolkit/skills/research-question-audit</code> 路徑安裝這個 SKILL」；也可以不假手安裝指令，直接把該路徑底下的資料夾複製或用 symlink 放進上面任一掃描路徑，兩邊共用同一份檔案。裝新 SKILL 後 Codex 通常會自動偵測到，偵測不到就重開 Codex。Claude Code 專屬的進階欄位（例如工具權限白名單）Codex 不支援，但不會因此壞掉，只是少了那部分免詢問權限的體驗</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition note">
 <p class="admonition-title">為什麼要特別列這張表</p>
 <p>同一份 SKILL 在不同介面能不能裝、怎麼裝，取決於各家支援哪一層格式：SKILL.md 本身是開放標準，Claude 生態系用的 plugin marketplace 是另一層打包與發布方式，兩者不能混為一談。動手打包之前先查清楚目標讀者實際用的是哪個介面、走哪一層，免得包好了才發現裝不上去。</p>
@@ -239,12 +239,12 @@ https://github.com/wayhong0928/mis-thesis-skills
 <p>第二節解釋過，SKILL 的運作靠 progressive disclosure：<code>SKILL.md</code> 本身只是骨架，正文提到「詳見 <code>references/xxx.md</code>」的地方，是 Claude Code 在真的需要時才把那份檔案的內容展開讀進來。手動貼給一個沒有這層機制的對話工具時，這個展開動作不會自動發生，AI 只會看到「詳見 references/xxx.md」這句話，卻拿不到那份檔案的實際內容，等於叫它去查一張它手上沒有的表。三個 SKILL 裡最依賴 <code>references/</code> 的判準（研究缺口的五種定義、六種壞題目的判準、因果動詞的完整規則），沒有這份展開，正文的檢查點會變成空殼。</p>
 <h3 id="判斷哪些-references-非貼不可">判斷哪些 references 非貼不可</h3>
 <p>不是每份 <code>references/</code> 檔案都同等重要。判斷標準是：<strong>拿掉這份檔案，正文的判準還能不能被具體執行</strong>。能執行的可以先省，效果打折但堪用；不能執行的一定要貼，否則對應的檢查點直接失效。</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
-<th>SKILL</th>
-<th>一定要貼的 references（缺了對應檢查點就失效）</th>
-<th>可以先省的 references</th>
+<th class="col-w">SKILL</th>
+<th class="col-w">一定要貼的 references（缺了對應檢查點就失效）</th>
+<th class="col-w">可以先省的 references</th>
 </tr>
 </thead>
 <tbody>
@@ -264,7 +264,7 @@ https://github.com/wayhong0928/mis-thesis-skills
 <td><code>chapter-structure.md</code>（只在稽核緒論或方法章草稿時才用得到）、<code>grep-checks.sh</code>（本機批次檢查用，貼給對話式 AI 沒有意義）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、輸出格式都直接寫在正文裡，不在 references 裡，這點跟上面的判斷不衝突。</p>
 <h3 id="具體做法">具體做法</h3>
 <ol>
@@ -341,12 +341,12 @@ https://github.com/wayhong0928/mis-thesis-skills
 </ul>
 <hr />
 <h2 id="資料來源">資料來源</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>標記</th>
-<th>來源</th>
-<th>URL</th>
+<th class="col-w">來源</th>
+<th class="col-w">URL</th>
 </tr>
 </thead>
 <tbody>
@@ -386,7 +386,7 @@ https://github.com/wayhong0928/mis-thesis-skills
 <td><a href="https://code.claude.com/docs/en/plugins/create-marketplace">https://code.claude.com/docs/en/plugins/create-marketplace</a><sup id="fnref:fresh7"><a class="footnote-ref" href="#fn:fresh7">7</a></sup></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="claude-codex.html">Claude Code + Codex 協作</a>｜<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/ai-agents.html">AI 代理工具懶人包（原站）</a>｜<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html">AI 提示詞範本（原站）</a></p>
 <div class="footnote">
 <hr />
