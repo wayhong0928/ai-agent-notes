@@ -2,6 +2,11 @@
 
 > 查證日期：2026-10-10。WSL、Claude Code、Codex 的文件都改得很快，請以官方最新說明為準。本頁沒有實測任何沙箱行為：寫「預期」的地方都出自官方文件，沒有官方句子撐的地方標「推論」。
 
+!!! warning "2026-12-24：先看這三點再往下讀"
+    - 官方文件現在明寫，Bash 沙箱不是安全邊界，能左右 Claude 執行哪些指令的人繞得過它，例如透過惡意 repo（[Sandboxing](https://code.claude.com/docs/en/sandboxing)）。要跑不信任的 repo，放進容器或虛擬機。
+    - 指令在沙箱裡失敗後，Claude 可以改到沙箱外重跑。用 auto 模式、`bypassPermissions` 或符合 allow 規則時，它可能不問你就這麼做。要關掉這個出口，設 `sandbox.allowUnsandboxedCommands: false`。
+    - 這頁其他細節停在 2026 年 10 月，和現行文件已有出入，設定前以官方文件為準。
+
 [上一頁](wsl2-isolation.md)把 WSL2 調成一個實驗場。這頁講 agent 自己的沙箱：Claude Code 的 `/sandbox` 和 Codex 的 sandbox mode。兩者在 WSL2 裡都靠 bubblewrap 做隔離，但擋的東西不完全一樣。最後把 WSL2 和 agent 沙箱疊起來，逐項看每一層擋什麼、不擋什麼。
 
 Claude Code 的 permission rules 與 permission modes 怎麼寫，見[Claude Code 設定總覽](official-config.md)第四節；Codex 三種 sandbox mode 的基本定義，見[AI Agent 怎麼運作](agent-basics.md)第三節。這頁不重講。

@@ -31,7 +31,7 @@
 整理者觀察（以下適用場合與缺點沒有單一出處，是整理者歸納）：這種做法適合需求一開始就能講清楚、之後基本不會變的專案，例如某些政府採購案、硬體結合軟體的專案（改需求的成本極高，甚至涉及實體零件）；缺點是一旦晚期才發現需求理解錯了，回頭修改的代價非常大。
 
 !!! note "Royce 1970 年的論文常被誤讀"
-    瀑布式常被追溯到 Winston Royce 1970 年的論文，但論文本身沒有主張純單向的流程。畫出單向流程圖（Figure 2）之後，Royce 緊接著寫這種實作方式「risky and invites failure」（有風險、容易失敗，印刷頁 329）。下一頁的兩張圖是一組對照：Figure 3 的圖說用「希望」的語氣說反覆互動只侷限在相鄰步驟（Hopefully, the iterative interaction between the various phases is confined to successive steps），Figure 4 的圖說隨即指出實際上做不到（Unfortunately, for the process illustrated, the design iterations are never confined to the successive steps）。論文後段五項修正建議的第三項，標題直接寫「STEP 3: DO IT TWICE」（印刷頁 334），建議先用模擬或試作版做過一次，再做正式交付的版本。來源：Royce, W. W. (1970). Managing the Development of Large Software Systems. *Proceedings, IEEE WESCON*, 1–9；引文見重印版印刷頁 329、330、334，全文 328–338（[原始 PDF](https://cse.msu.edu/~cse435/Homework/HW3/royce1970.pdf)，密西根州立大學課程網站公開重印版）。
+    瀑布式常被追溯到 Winston Royce 1970 年的論文，但論文本身沒有主張純單向的流程。畫出單向流程圖（Figure 2）之後，Royce 緊接著寫這種實作方式「risky and invites failure」（有風險、容易失敗，印刷頁 329）。下一頁的兩張圖是一組對照：Figure 3 的圖說用「希望」的語氣說反覆互動只侷限在相鄰步驟（Hopefully, the iterative interaction between the various phases is confined to successive steps），Figure 4 的圖說隨即指出實際上做不到（Unfortunately, for the process illustrated, the design iterations are never confined to the successive steps）。論文後段五項修正建議的第三項，標題直接寫「STEP 3: DO IT TWICE」（印刷頁 334），建議先用模擬或試作版做過一次，再做正式交付的版本。來源：Royce, W. W. (1970). Managing the Development of Large Software Systems. *Proceedings, IEEE WESCON*, 1–9；引文見重印版印刷頁 329、330、334，全文 328–338（[原始 PDF](https://www.praxisframework.org/files/royce1970.pdf)，praxisframework.org 提供的重印版）。
 
 ### 2.2 V 模型
 
@@ -149,7 +149,7 @@ SSDF 不規定用哪種流程模型（瀑布式或敏捷式都可以套），只
 | — | SDLC 六階段拆解 | 整理者依業界通用拆法歸納，非逐字引用單一出處，屬於常識性架構而非個人推論 |
 | — | 瀑布式的單向階段結構 | Royce 1970 論文 Figure 2（印刷頁 329，圖說：Implementation steps to develop a large computer program for delivery to a customer） |
 | — | 瀑布式的適用場合與缺點 | 整理者觀察，正文已標示，無單一出處 |
-| — | Royce 1970 論文原文（含頁碼） | Royce, W. W. (1970). *Proceedings, IEEE WESCON*, 1–9；重印版印刷頁 328–338，引文見 329、330、334 頁，原始 PDF：<https://cse.msu.edu/~cse435/Homework/HW3/royce1970.pdf> |
+| — | Royce 1970 論文原文（含頁碼） | Royce, W. W. (1970). *Proceedings, IEEE WESCON*, 1–9；重印版印刷頁 328–338，引文見 329、330、334 頁，原始 PDF：<https://www.praxisframework.org/files/royce1970.pdf> |
 | [1] | V 模型定義（開發階段與測試層級一對一對應） | [ISTQB Glossary：V-model](https://glossary.istqb.org/en_US/term/v-model)（定義原文取自 <https://api.glossary.istqb.org/v1/terms/v-model>）、[ISTQB CTFL Syllabus v4.0.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf) 2.1 節 |
 | — | V 字圖形畫法、V 模型的適用場合 | 整理者說明／整理者觀察，正文已標示，官方定義未涵蓋 |
 | [2][3] | 螺旋模型論文出處（1986、1988） | Boehm, B. (1986). *ACM SIGSOFT Software Engineering Notes*, 11(4), 14–24. <https://doi.org/10.1145/12944.12948>；Boehm, B. (1988). *IEEE Computer*, 21(5), 61–72. <https://doi.org/10.1109/2.59> |

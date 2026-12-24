@@ -2,7 +2,7 @@
 
 這是個人整理筆記，不是官方文件；工具與方案變動很快，每頁標註查證日期，請以官方最新說明為準
 
-本站已不再定期更新，最後一次查證是 2026-10-24。
+本站已不再定期更新，多數頁面的內容停在 2026 年 9 月到 10 月。
 
 ## 更新紀錄
 
@@ -21,3 +21,4 @@
 | 2026-10-24 | **新頁**：放在「官方建議設定」區，[Checkpoints 與 /rewind](checkpoints-rewind.md)（checkpoint 的建立與保留、rewind 選單、哪些能復原哪些要靠 Git）與[新手指令速查](commands-cheatsheet.md)（依工作情境分組，含 `/model`、`/effort`、`/compact`），事實依 code.claude.com 文件 2026-10-24 查證。**擴充**：[Claude Code 設定總覽](official-config.md)的「壓縮之後哪些還在」補上用 `/context` 看起始用量的做法與一組單機讀數；[好用工具清單](tools-catalog.md)補入 4 項（obsidian-skills、security-audit-skill、trufflehog、PageIndex），新增「資安」小節。 |
 | 2026-10-30 | **版面**：字級整併成五階，最小 14px。拿掉首頁標題上方的小標籤、章節編號和側欄站名下的小字，「本頁目錄」不再加寬字距。 |
 | 2026-11-04 | **狀態**：本站不再定期更新，首頁與本頁標明最後一次查證是 2026-10-24。 |
+| 2026-12-24 | **更新**：[把教材做成 SKILL](skill-build.md)補上 thesis-toolkit 0.7.0 拿掉學術寫作品質稽核的後續，Claude.ai 上傳 SKILL 的 `description` 上限改為 1,024 字元。[Coding agent 沙箱](agent-sandbox.md)頁首補上官方的新警告。各篇文章頂端加上停更說明。首頁與本頁的停更說明改寫成多數頁面停在 2026 年 9 月到 10 月，首頁的工具介紹也跟著 thesis-toolkit 0.7.0 更新。另外修正 [Hooks 與 Subagent](hooks-subagents.md)、[跨 session 接力](session-handoff.md)的設定範例，換掉[SDLC 與流程模型](sdlc-traditional.md)一個失效連結。 |

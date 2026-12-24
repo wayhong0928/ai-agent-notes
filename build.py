@@ -145,6 +145,7 @@ TEMPLATE = """<!DOCTYPE html>
 <div class="wrap">
 <main id="main">
 <p class="crumb"><a href="../index.html">首頁</a> ／ {section}</p>
+<div class="admonition warning"><p class="admonition-title">這個站已停止定期更新</p><p>方案、版本、指令和設定可能已經改了，照著做之前先看官方文件。</p></div>
 <article class="doc" data-updated="{updated}">
 {body}
 </article>
@@ -194,7 +195,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <h1>AI Agent 筆記</h1>
 <p><strong>開始用 Claude Code、Codex 這類 AI 代理工具之前，先弄懂它怎麼運作、怎麼設定，以及哪些事要自己把關。</strong></p>
 <p>Claude、Codex 與 AI 代理工具的整理筆記</p>
-<p>本站已不再定期更新，最後一次查證是 2026-10-24。各頁頁首有該頁的查證日期，工具與方案請以官方最新說明為準。</p>
+<p>本站已不再定期更新，多數頁面的內容停在 2026 年 9 月到 10 月。工具與方案請以官方最新說明為準。</p>
 </header>
 
 <figure class="fam fam-shot">
@@ -220,7 +221,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <li class="fam-stage" style="--i:1"><b>找題目</b><a class="fam-chip" href="https://github.com/wayhong0928/mis-thesis-skills">thesis-toolkit</a></li>
 <li class="fam-stage" style="--i:2"><b>讀文獻</b><a class="fam-chip" href="https://wayhong0928.github.io/thesis-notes-template/">論文筆記庫範本</a></li>
 <li class="fam-stage" style="--i:3"><b>設計與分析</b><a class="fam-chip" href="https://wayhong0928.github.io/thesis-notes-template/">論文筆記庫範本</a></li>
-<li class="fam-stage" style="--i:4"><b>寫論文</b><a class="fam-chip" href="https://github.com/wayhong0928/mis-thesis-skills">thesis-toolkit</a></li>
+<li class="fam-stage" style="--i:4"><b>寫論文</b><a class="fam-chip" href="https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html#skill-lite-writing">檢查寫法的提示詞</a></li>
 <li class="fam-stage" style="--i:5"><b>口試與修訂</b><a class="fam-chip" href="https://wayhong0928.github.io/md-to-slides/">md-to-slides</a></li>
 </ol>
 <div class="fam-base fam-on" style="--i:6"><b>每一站都用得到的 AI 工作環境</b><a class="fam-chip" href="https://wayhong0928.github.io/claude-workflow-template/">Claude Code 工作流 template</a><span class="fam-chip fam-here" aria-current="page">AI Agent 筆記<em class="fam-tag">你在這裡</em></span></div>
@@ -251,7 +252,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <h2 id="fam-cards-h">同一套的工具</h2>
 <div class="fam-grid">
 <a class="fam-card" href="https://wayhong0928.github.io/mis-thesis-guide/"><small>網站</small><b>論文指南</b><span>研究方法、論文寫作和口試，每一站該怎麼做的說明。</span></a>
-<a class="fam-card" href="https://github.com/wayhong0928/mis-thesis-skills"><small>Claude Code 外掛</small><b>thesis-toolkit</b><span>幫你收斂題目、稽核研究問題、檢查學術寫法的 SKILL。</span></a>
+<a class="fam-card" href="https://github.com/wayhong0928/mis-thesis-skills"><small>Claude Code 外掛</small><b>thesis-toolkit</b><span>幫你收斂題目、檢查研究問題的 SKILL。</span></a>
 <a class="fam-card" href="https://wayhong0928.github.io/thesis-notes-template/"><small>Obsidian 範本</small><b>論文筆記庫範本</b><span>文獻筆記、構念卡和假說推導放在同一個筆記庫，寫第二、三章時直接取材。</span></a>
 <a class="fam-card" href="https://wayhong0928.github.io/md-to-slides/"><small>簡報工具</small><b>md-to-slides</b><span>用 Markdown 寫簡報，挑場合和主題就有一份範例可以改。</span></a>
 <a class="fam-card" href="https://wayhong0928.github.io/claude-workflow-template/"><small>Claude Code 設定</small><b>Claude Code 工作流 template</b><span>開場接上次進度，產出交給另一個 agent 驗收，論文跨很多 session 也不會斷。</span></a>

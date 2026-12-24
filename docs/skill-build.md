@@ -1,10 +1,15 @@
 # 把教材做成 SKILL：安裝版與手動版
 
-> 查證日期：2026-10-19（claude.ai 上傳的欄位限制、官方評測做法、validate 與 /skill-doctor）；其餘 2026-10-05。方案與功能變動快，請以官方最新說明為準。
+> 查證日期：2026-12-24（claude.ai 上傳的欄位限制）；2026-10-19（官方評測做法、validate 與 /skill-doctor）；其餘 2026-10-05。方案與功能變動快，請以官方最新說明為準。
 
 這一頁記錄一次真實發生的改造：把一批教材，從「使用者自己複製貼上的提示詞」，變成能用 `/plugin install` 裝進 Claude Code 的 SKILL。前半段是故事，包含一次規則被實務經驗糾正的真實教訓，都沒有美化；後半段是一套任何人都能照抄的步驟。
 
 案例背景是一組給資管碩士論文寫作用的 SKILL，公開在 [wayhong0928/mis-thesis-skills](https://github.com/wayhong0928/mis-thesis-skills)（MIT 授權）。**這個案例只是拿來示範方法，不是本頁的重點**：不寫論文的讀者，可以直接跳到第十一節「一套可以照抄的步驟」，把「研究問題稽核」換成你自己領域裡任何一套「你已經整理好、會重複套用的判準或檢查清單」，例如程式碼 review checklist、客服應答準則、教學備課流程，都適用同一套方法。中間幾節講的架構決策、SKILL 互相分工的設計、evaluation 怎麼跑、規則被使用者糾正的過程，都是可以直接搬過去的通用經驗，跟「這是不是論文」無關。
+
+!!! note "2026-12-24 的後續：三個 SKILL 剩兩個"
+    這一頁寫的是 2026 年 10 月以前的過程，當時做了三個 SKILL。thesis-toolkit 0.7.0 拿掉了其中的學術寫作品質稽核。我們把它重寫一版，和一段提示詞各改同樣的 6 份虛構稿件，兩邊平均都剩 0.47 處問題，SKILL 的花費卻是提示詞的將近五倍（[變更紀錄](https://github.com/wayhong0928/mis-thesis-skills/blob/main/plugins/thesis-toolkit/CHANGELOG.md)）。
+    第七節只比「有 SKILL」和「什麼都沒裝」，所以看不出這件事。你要做自己的 SKILL 時，多比一組寫得好的提示詞，贏不了它就不用做成 SKILL。
+    研究問題稽核的行為也改了：現在先直接說題目能不能做，再講最多四件要處理的事；使用者沒有方向時，直接改用研究方向收斂。第四、五、八節寫的是當時的版本。
 
 ---
 
@@ -30,7 +35,8 @@ skills/research-question-audit/
 └── references/
     ├── gap-and-innovation.md
     ├── question-forms.md
-    └── audit-checklist.md
+    ├── audit-checklist.md
+    └── full-report.md
 ```
 
 **觸發機制的關鍵是 `description`**，而且運作方式是分層展開的（progressive disclosure）：對話一開始，Claude 只會先讀進所有已安裝 SKILL 的 `name` 與 `description` 這種輕量摘要，不會整份 `SKILL.md` 都先塞進脈絡；只有判斷目前任務跟某個 `description` 描述的情境相符，才會把那份 `SKILL.md` 的完整內容展開讀進來；再往下，`SKILL.md` 裡如果指到 `references/` 底下的補充檔案，也是等真的需要引用時才展開讀取。這也是這次幾個 SKILL 都能把完整的判準表、例句庫、檢查清單整份放進 `references/` 的原因：平常這些內容完全不佔用對話的脈絡空間，只有真的用到的那一份才會被讀進來。
@@ -39,11 +45,11 @@ skills/research-question-audit/
 
 ### 2.2 Plugin：把多個 SKILL 包起來，變成可安裝、可分享的單位
 
-一個 SKILL 是本機資料夾，不透過任何機制也能用（Claude.ai 可以直接把資料夾包成 zip 上傳、Codex 可以用 `$skill-installer` 或直接放進它掃描的路徑，見第九節）。但若要在 Claude Code 裡提供可安裝、可版本化、可持續更新的發布體驗，通常會再包一層 plugin，也就是一個 `.claude-plugin/plugin.json` 加上放在根目錄的 `skills/`（欄位與資料夾配置見[SKILL、Plugin、MCP 與 Subagent](extensions.md)）。這裡只需要記住一件事：**一個 plugin 底下可以放不只一個 SKILL**，這次的案例就是同一個 plugin（`thesis-toolkit`）底下放了 `research-direction-finding`、`research-question-audit` 與 `academic-writing-discipline` 三個 SKILL 資料夾。
+一個 SKILL 是本機資料夾，不透過任何機制也能用（Claude.ai 可以直接把資料夾包成 zip 上傳、Codex 可以用 `$skill-installer` 或直接放進它掃描的路徑，見第九節）。但若要在 Claude Code 裡提供可安裝、可版本化、可持續更新的發布體驗，通常會再包一層 plugin，也就是一個 `.claude-plugin/plugin.json` 加上放在根目錄的 `skills/`（欄位與資料夾配置見[SKILL、Plugin、MCP 與 Subagent](extensions.md)）。這裡只需要記住一件事：**一個 plugin 底下可以放不只一個 SKILL**，這次的案例就是同一個 plugin（`thesis-toolkit`）底下放了 `research-direction-finding`、`research-question-audit` 與 `academic-writing-discipline` 三個 SKILL 資料夾（最後一個 0.7.0 起已移除）。
 
 **要讓別人透過 `/plugin install` 裝得到，還需要再包一層：marketplace。** Marketplace 是由 `.claude-plugin/marketplace.json` 定義的 plugin 目錄，裡面列出這個 marketplace 收錄哪些 plugin、各自的原始碼在哪裡。它不一定要是獨立的 repo，`marketplace.json` 裡每個 plugin 的 `source` 欄位可以用 `./plugins/<plugin名稱>` 這種相對路徑，直接指向同一個 repo 底下的資料夾。使用者的安裝流程分兩步：先把 marketplace 加進自己的 Claude Code（`/plugin marketplace add <repo擁有者>/<marketplace repo>`），再從這個 marketplace 裡挑要裝的 plugin（`/plugin install <plugin名稱>@<marketplace名稱>`）。
 
-這次實際的案例，就是同一個 repo 同時當 marketplace 也裝 plugin：repo 根目錄的 `.claude-plugin/marketplace.json` 用相對路徑指向同一個 repo 裡的 `plugins/thesis-toolkit`，這個 plugin 底下的 `skills/` 子目錄放了三個 SKILL 資料夾。層層往下：**marketplace 裝 plugin，plugin 裝 SKILL，SKILL 裝判準與參考資料**，但 marketplace 跟 plugin 這兩層可以共用同一個 repo，不必分開兩個 repo 維護。
+這次實際的案例，就是同一個 repo 同時當 marketplace 也裝 plugin：repo 根目錄的 `.claude-plugin/marketplace.json` 用相對路徑指向同一個 repo 裡的 `plugins/thesis-toolkit`，這個 plugin 底下的 `skills/` 子目錄放了各個 SKILL 的資料夾。層層往下：**marketplace 裝 plugin，plugin 裝 SKILL，SKILL 裝判準與參考資料**，但 marketplace 跟 plugin 這兩層可以共用同一個 repo，不必分開兩個 repo 維護。
 
 ---
 
@@ -67,7 +73,7 @@ skills/research-question-audit/
 
 這個 SKILL 管的是「完全沒有方向、或只有一個模糊領域興趣的人，怎麼收斂出一個具體到能寫成一句話的研究想法」。它跟研究問題稽核（下一節）刻意設計成互補：稽核是「你已經有想法，我來挑毛病」；收斂是「你還沒有想法，我陪你找」。兩者管的階段不一樣，也刻意不重疊。
 
-**這個定位不是憑空想出來的，是研究問題稽核 SKILL 自己留下的接口。** 研究問題稽核的前置檢查段落（`research-question-audit/SKILL.md` 第 1 節）早就明文寫著：如果使用者連一個模糊方向都沒有，就告訴他「建議先用收斂漏斗（領域 → 主題 → 子題 → 題目 → 研究問題，五層逐步收斂）自己收斂出一個初步方向，帶著具體想法回來，我再幫你稽核」，然後停止，不勉強往下跑判準。這段話指名了方法（收斂漏斗），卻沒有給工具。第三個 SKILL 做的事，就是把這個被指名但沒被實作的方法，做成真正能用的工具。兩個 SKILL 的邊界因此是天然對上的，不需要事後協調。
+**這個定位不是憑空想出來的，是研究問題稽核 SKILL 自己留下的接口。** 研究問題稽核的前置檢查段落（`research-question-audit/SKILL.md` 第 1 節）當時就明文寫著：如果使用者連一個模糊方向都沒有，就告訴他「建議先用收斂漏斗（領域 → 主題 → 子題 → 題目 → 研究問題，五層逐步收斂）自己收斂出一個初步方向，帶著具體想法回來，我再幫你稽核」，然後停止，不勉強往下跑判準。這段話指名了方法（收斂漏斗），卻沒有給工具。第三個 SKILL 做的事，就是把這個被指名但沒被實作的方法，做成真正能用的工具。兩個 SKILL 的邊界因此是天然對上的，不需要事後協調。
 
 !!! tip "這段的教訓"
     一個設計良好的 SKILL，會在它拒絕服務的地方，留下下一個 SKILL 該長什麼樣的規格。研究問題稽核沒有含糊帶過「我不管這個」，而是具體寫出了替代方案的形狀（五層漏斗），這讓後續要不要做、做成什麼樣，幾乎不用重新設計。
@@ -86,7 +92,7 @@ skills/research-question-audit/
 !!! warning "這段的教訓"
     動手改一份設定檔之前，先確認它在這套流程裡是輸入還是輸出。改在輸出物上，不只不會生效，下一次建置還會把這份修改整個抹掉。而且「我已經把它寫進去了」這種以動作為準的自我驗收完全看不出這個問題，要改成以產出物為準：去看該產生的檔案是不是真的出現，而不是看自己有沒有寫入成功。
 
-這個 SKILL 的評測案例包含一個邊界測試：使用者已經有一句話研究想法時，SKILL 應該拒絕越界，把人交棒給研究問題稽核，而不是繼續往下引導。**這組評測已經跑完**（詳見第七節），結果是：使用者的一句話研究想法確實沒有被誤拉進從零收斂的流程，但實際命中這個邊界的，是 Claude Code 在三個 SKILL 同時可用時自動路由到研究問題稽核，而不是研究方向收斂自己開口說「這已超出我的範圍，交給另一個 SKILL」。效果一樣，但發生的機制跟原本設計的不完全一樣，這個落差記錄在第七節。
+這個 SKILL 的評測案例包含一個邊界測試：使用者已經有一句話研究想法時，SKILL 應該拒絕越界，把人交棒給研究問題稽核，而不是繼續往下引導。**這組評測已經跑完**（詳見第七節），結果是：使用者的一句話研究想法確實沒有被誤拉進從零收斂的流程，但實際命中這個邊界的，是 Claude Code 在三個 SKILL 同時可用時自動路由到研究問題稽核，而不是研究方向收斂自己開口說「這已超出我的範圍，交給另一個 SKILL」。效果一樣，但發生的機制跟原本設計的不完全一樣。
 
 ---
 
@@ -112,7 +118,7 @@ skills/research-question-audit/
 
 **提煉過程**：把原本頁面裡的替換表、grep 自檢指令、正反例整理成一個「單輪結構化輸出」的判準庫：使用者貼一段文字進來，一次跑完全部判準，輸出一份標明嚴重程度、原句、問題、改法的清單，不追問、不分多輪。
 
-**中途的一次規則修正**：草稿寫進 SKILL 的第一版，把「橫斷面研究不能寫因果」的規則照搬，而且搬得比原意更死，「影響」跟「導致」一樣被列進了同一張禁用詞清單。使用者看過草稿後指出這是錯的：問卷調查在同時符合三個條件時（理論文獻支持因果方向、用迴歸或路徑分析明確區分自變數與依變數、模型中控制了背景變數），寫「具有顯著正向影響」是可以接受、甚至是安全專業的慣例寫法，不該一律判定不通過。真正該抓的問題，是**同一句話或同一節裡因果語言與相關語言前後矛盾**，而不是「用了『影響』這個詞」本身。這個修正同時套用回原始教材與 SKILL 本身，兩邊的判準現在是一致的。
+**中途的一次規則修正**：草稿寫進 SKILL 的第一版，把「橫斷面研究不能寫因果」的規則照搬，而且搬得比原意更死，「影響」跟「導致」一樣被列進了同一張禁用詞清單。使用者看過草稿後指出這是錯的：問卷調查在同時符合三個條件時（理論文獻支持因果方向、用迴歸或路徑分析明確區分自變數與依變數、模型中控制了背景變數），寫「具有顯著正向影響」是可以接受、甚至是安全專業的慣例寫法，不該一律判定不通過。真正該抓的問題，是**同一句話或同一節裡因果語言與相關語言前後矛盾**，而不是「用了『影響』這個詞」本身。這個修正當時同時套用回原始教材與 SKILL 本身。
 
 !!! warning "這段的教訓"
     先寫死一條規則，再被使用者的實務經驗糾正，這件事會反覆發生，不是寫錯一次就永遠不會再錯。規則寫得越死、越像非黑即白的禁用詞清單，越容易忽略「有條件允許」這種真實世界常見的中間狀態。
@@ -123,7 +129,7 @@ skills/research-question-audit/
 
 ## 七、用 skill-creator 做評測：誠實面對「差異不大」
 
-兩個 SKILL 都寫完規則，不代表真的有用。使用者提醒了一件容易被忽略的事：**要檢查的不只是「觸發時機準不準」（該用的時候有沒有自動叫用），還有「用了之後輸出品質真的比較好嗎」**。這兩件事都不能靠感覺判斷。
+規則寫完，不代表真的有用。使用者提醒了一件容易被忽略的事：**要檢查的不只是「觸發時機準不準」（該用的時候有沒有自動叫用），還有「用了之後輸出品質真的比較好嗎」**。這兩件事都不能靠感覺判斷。
 
 於是叫用了 Anthropic 官方的 `skill-creator` plugin，對三個 SKILL 各自跑過完整的評測流程：設計一組測試案例、平行跑「有 SKILL」跟「沒有 SKILL 的基準版」兩條線做比較、用可量化的判準逐項打分、最後產出一份 benchmark 報告。研究方向收斂在前兩輪評測時還不存在，是後補的第三輪，5 個測試案例整體結果為正向（有 SKILL 那組的判準通過率平均比沒有 SKILL 高出三成左右），其中差距最大的一題是「使用者答不出方向該不該繼續追問」：有 SKILL 引導時正確判斷該停下來送去讀文獻，沒有引導時則是換個問法繼續追問，這正好是 SKILL 補上使用者自己想不到的判準的典型例子。
 
@@ -150,7 +156,7 @@ skills/research-question-audit/
 
 ## 九、最終產出：怎麼安裝
 
-完成的東西是一個 repo，[wayhong0928/mis-thesis-skills](https://github.com/wayhong0928/mis-thesis-skills)（MIT 授權，公開），同時身兼 marketplace 跟 plugin 容器：根目錄的 `.claude-plugin/marketplace.json` 用相對路徑指向同一個 repo 裡的 `plugins/thesis-toolkit`，plugin 底下有三個 SKILL：研究方向收斂、研究問題稽核，跟學術寫作品質稽核。三個 SKILL 可以先後套用在同一份草稿上，互不重疊。
+完成的東西是一個 repo，[wayhong0928/mis-thesis-skills](https://github.com/wayhong0928/mis-thesis-skills)（MIT 授權，公開），同時身兼 marketplace 跟 plugin 容器：根目錄的 `.claude-plugin/marketplace.json` 用相對路徑指向同一個 repo 裡的 `plugins/thesis-toolkit`，plugin 底下現在有兩個 SKILL：研究方向收斂和研究問題稽核。
 
 不同介面的安裝方式不一樣，因為不是每個介面都支援 plugin marketplace 這套格式：
 
@@ -158,7 +164,7 @@ skills/research-question-audit/
 |---|---|
 | **Claude Code** | 先加入 marketplace，再安裝裡面的 plugin，詳細步驟見下方 |
 | **Claude Cowork** | Customize → Plugins → Add marketplace，在欄位填入 `wayhong0928/mis-thesis-skills`，走 GUI 流程；跟 Claude Code 是同一套 marketplace 格式，只是介面換成圖形化 |
-| **Claude.ai 網頁版** | 付費方案（Pro、Max、Team、Enterprise）可在 Customize → Plugins 直接安裝 plugin，也可以用 Add marketplace 加入 GitHub repository 或 git URL；步驟見下方。只想裝單一 SKILL、不想動用 marketplace 時，仍可在 Customize → Skills 上傳單一資料夾包的 zip。要注意 Claude.ai 的 `description` 欄位上限只有 200 字元，比 Claude Code 短，同一份 SKILL 搬過去可能要把 description 重寫得更精簡 |
+| **Claude.ai 網頁版** | 付費方案（Pro、Max、Team、Enterprise）可在 Customize → Plugins 直接安裝 plugin，也可以用 Add marketplace 加入 GitHub repository 或 git URL；步驟見下方。只想裝單一 SKILL、不想動用 marketplace 時，仍可在 Customize → Skills 上傳單一資料夾包的 zip。上傳時 `description` 最多 1,024 字元、`name` 最多 64 字元[6] |
 | **OpenAI Codex** | 官方也支援 SKILL 這個開放格式（`name`＋`description` 是雙方相容的核心欄位），但走的是不同路徑：Codex 依序掃描目前工作目錄、上層目錄、repo 根目錄底下的 `.agents/skills`，再加上個人層的 `$HOME/.agents/skills` 與系統層的 `/etc/codex/skills`。這不是 Claude Code／Cowork 用的 plugin marketplace 機制（Codex 另有自己的 `codex plugin marketplace` 指令），marketplace 是打包與發布方式，不等於 SKILL 格式本身。[^fresh1]官方文件沒有寫死「從指定 repo 安裝」這個動作要用哪個旗標，`$skill-installer` 官方說明是可以要求它從其他 repository 下載，所以實際做法是用自然語言告訴它路徑，例如在 Codex 裡輸入「請用 `$skill-installer` 從 `https://github.com/wayhong0928/mis-thesis-skills` 這個 repo 的 `plugins/thesis-toolkit/skills/research-question-audit` 路徑安裝這個 SKILL」；也可以不假手安裝指令，直接把該路徑底下的資料夾複製或用 symlink 放進上面任一掃描路徑，兩邊共用同一份檔案。裝新 SKILL 後 Codex 通常會自動偵測到，偵測不到就重開 Codex。Claude Code 專屬的進階欄位（例如工具權限白名單）Codex 不支援，但不會因此壞掉，只是少了那部分免詢問權限的體驗 |
 
 !!! note "為什麼要特別列這張表"
@@ -184,7 +190,7 @@ skills/research-question-audit/
 /plugin install thesis-toolkit@mis-thesis-skills
 ```
 
-`thesis-toolkit@mis-thesis-skills` 這個寫法讀作「安裝 `mis-thesis-skills` 這個 marketplace 裡名叫 `thesis-toolkit` 的 plugin」。一個 marketplace 底下可能放不只一個 plugin，所以要指名裝哪一個，不能只寫 marketplace 名稱。兩行都成功後，開一個新對話，三個 SKILL（研究方向收斂、研究問題稽核、學術寫作品質稽核）就會依你貼的內容自動被叫用，不用再手動切換或啟用。
+`thesis-toolkit@mis-thesis-skills` 這個寫法讀作「安裝 `mis-thesis-skills` 這個 marketplace 裡名叫 `thesis-toolkit` 的 plugin」。一個 marketplace 底下可能放不只一個 plugin，所以要指名裝哪一個，不能只寫 marketplace 名稱。兩行都成功後，開一個新對話，兩個 SKILL（研究方向收斂、研究問題稽核）就會依你貼的內容自動被叫用，不用再手動切換或啟用。
 
 **方法二：互動選單（滑鼠點選，不用背指令）**
 
@@ -218,7 +224,7 @@ Claude Code 收到後，實際上做的事跟方法一是同一件事，它會�
 3. 選 **Add from a repository**，欄位填入 `wayhong0928/mis-thesis-skills`（GitHub repository 或 git URL 都接受）。
 4. 加入後回到 Plugins 分頁點 **Browse plugins**，找到 `thesis-toolkit` 裝上去。
 
-只想裝單一 SKILL、不想管 marketplace 時，另一條路是把單個 SKILL 資料夾包成 zip，在 Customize → Skills 手動上傳；這條路才需要注意 200 字元的 `description` 上限。
+只想裝單一 SKILL、不想管 marketplace 時，另一條路是把單個 SKILL 資料夾包成 zip，在 Customize → Skills 手動上傳；`description` 最多 1,024 字元。
 
 這條路的 frontmatter 也比 Claude Code 窄。Claude Code 接受它文件裡列的所有欄位，但上傳到 claude.ai、走 Skills API，或用 anthropics/skills 的 `package_skill.py` 打包時，只能用 Agent Skills 規格裡的 `name`、`description`、`license`、`compatibility`、`metadata`、`allowed-tools`[1]。多放了規格不允許的欄位，打包或上傳會直接報錯失敗，不會略過那個欄位[1]。動態注入這類只有 Claude Code 才有的內文功能，在 claude.ai 對話和 API 裡也不會作用[1]。
 
@@ -226,11 +232,11 @@ Claude Code 收到後，實際上做的事跟方法一是同一件事，它會�
 
 ## 十、沒有 Claude Code／Codex、也沒有付費方案的讀者：手動版怎麼用
 
-三個 SKILL 都公開在 [wayhong0928/mis-thesis-skills](https://github.com/wayhong0928/mis-thesis-skills)，`plugins/thesis-toolkit/skills/<skill名稱>/` 底下。但不是每個人都有 Claude Code、Cowork 或付費的 Claude.ai／Codex 帳號。如果你只有免費額度的 ChatGPT、Gemini，或 Claude.ai 網頁版的免費對話（裝不了 plugin），一樣可以用這三個 SKILL 的判準，只是要自己動手貼，不能靠 `/plugin install` 或網頁版的 Add marketplace。
+兩個 SKILL 都公開在 [wayhong0928/mis-thesis-skills](https://github.com/wayhong0928/mis-thesis-skills)，`plugins/thesis-toolkit/skills/<skill名稱>/` 底下。但不是每個人都有 Claude Code、Cowork 或付費的 Claude.ai／Codex 帳號。如果你只有免費額度的 ChatGPT、Gemini，或 Claude.ai 網頁版的免費對話（裝不了 plugin），一樣可以用它們的判準。只想直接用的話，論文指南有兩段[濃縮好的提示詞](https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html#skill-lite)，複製就能貼。下面講的是怎麼把任何一個 SKILL 完整貼給對話式 AI。
 
 ### 為什麼不能直接把 SKILL.md 整份貼過去就好
 
-第二節解釋過，SKILL 的運作靠 progressive disclosure：`SKILL.md` 本身只是骨架，正文提到「詳見 `references/xxx.md`」的地方，是 Claude Code 在真的需要時才把那份檔案的內容展開讀進來。手動貼給一個沒有這層機制的對話工具時，這個展開動作不會自動發生，AI 只會看到「詳見 references/xxx.md」這句話，卻拿不到那份檔案的實際內容，等於叫它去查一張它手上沒有的表。三個 SKILL 裡最依賴 `references/` 的判準（研究缺口的五種定義、六種壞題目的判準、因果動詞的完整規則），沒有這份展開，正文的檢查點會變成空殼。
+第二節解釋過，SKILL 的運作靠 progressive disclosure：`SKILL.md` 本身只是骨架，正文提到「詳見 `references/xxx.md`」的地方，是 Claude Code 在真的需要時才把那份檔案的內容展開讀進來。手動貼給一個沒有這層機制的對話工具時，這個展開動作不會自動發生，AI 只會看到「詳見 references/xxx.md」這句話，卻拿不到那份檔案的實際內容，等於叫它去查一張它手上沒有的表。最依賴 `references/` 的判準（例如研究缺口的五種定義、六種壞題目的判準），沒有這份展開，正文的檢查點會變成空殼。
 
 ### 判斷哪些 references 非貼不可
 
@@ -239,8 +245,7 @@ Claude Code 收到後，實際上做的事跟方法一是同一件事，它會�
 | SKILL | 一定要貼的 references（缺了對應檢查點就失效） | 可以先省的 references |
 |---|---|---|
 | 研究方向收斂 | `convergence-funnel.md`（五層漏斗每層的引導問題與判準） | `venues.md`、`progress-note-template.md`、`handoff-to-literature.md` |
-| 研究問題稽核 | `gap-and-innovation.md`、`question-forms.md`、`audit-checklist.md`（三份分別對應檢查點 A、E、C+D+G），建議整組一起貼 | 無，三份都是必要展開 |
-| 學術寫作品質稽核 | `sentence-and-causal.md`、`taiwan-usage-apa.md`、`ai-flavor-and-common-errors.md`[^fresh4]（分別對應因果動詞、用語格式、去 AI 感三大判準） | `chapter-structure.md`（只在稽核緒論或方法章草稿時才用得到）、`grep-checks.sh`（本機批次檢查用，貼給對話式 AI 沒有意義） |
+| 研究問題稽核 | `gap-and-innovation.md`、`question-forms.md`、`audit-checklist.md`（三份分別對應檢查點 A、E、C+D+F+G），建議整組一起貼 | `full-report.md`（只有要逐項報告或質詢清單時才用） |
 
 SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、輸出格式都直接寫在正文裡，不在 references 裡，這點跟上面的判斷不衝突。
 
@@ -250,7 +255,7 @@ SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、�
 2. 依上表把 SKILL.md 正文與判斷為必要的 references 全文貼進去，每一份前面加一行「以下是 `xxx.md` 的內容」方便 AI 分辨來源。
 3. 最後加一句**「請完全按照上面的規則跑，不要用你自己的判斷取代規則裡寫的判準，也不要省略任何一個檢查點」**。這句話是必要的：沒有 SKILL 機制強制觸發時，AI 有時會混用自己既有的知識回答，反而稀釋掉判準的一致性。
 
-以研究問題稽核為例，起手式長這樣（其餘兩個 SKILL 依樣造句）：
+以研究問題稽核為例，起手式長這樣（另一個 SKILL 依樣造句）：
 
 ```
 你現在要扮演「研究問題稽核」的角色。以下依序貼給你四份文件：
@@ -311,7 +316,7 @@ SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、�
 
 ### 6. 用真實評測驗證，不要只憑直覺
 
-寫完不代表有用。找一組測試案例，實際比較「有這個 SKILL」跟「沒有這個 SKILL」的輸出差在哪裡，用可量化的方式打分，不要只憑感覺覺得「應該有幫助」。如果評測結果顯示差異不大，誠實面對這個結果，去想 SKILL 真正的價值在哪裡（通常是一致性與覆蓋率，而不是能力升級），而不是硬凹一個好看的結論。
+寫完不代表有用。找一組測試案例，實際比較「有這個 SKILL」跟「沒有這個 SKILL」的輸出差在哪裡，用可量化的方式打分，不要只憑感覺覺得「應該有幫助」。再加一組「沒有 SKILL，但提示詞寫得好」：這組就夠好的話，不用做成 SKILL。如果評測結果顯示差異不大，誠實面對這個結果，去想 SKILL 真正的價值在哪裡（通常是一致性與覆蓋率，而不是能力升級），而不是硬凹一個好看的結論。
 
 官方文件也把「有沒有觸發」和「觸發之後有沒有用」分開看。看到 skill 被觸發，只代表 Claude 找到它，不代表它照你的意思做了；要分別量 Claude 在該用的 prompt 上有沒有叫用，以及叫用之後的輸出符不符合預期[1]。官方建議的做法是收集幾個實際會遇到的 prompt，每個都在新的 session 裡跑兩次，一次開著 skill、一次關掉，再比較結果；`skill-creator` plugin 可以在 Claude Code 裡自動跑這套比較[1]。
 
@@ -328,12 +333,12 @@ SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、�
 - 起點是一條很多教學都提過的經驗法則：連續貼第三次同樣的提示詞，就該包成 SKILL。這次是親自示範一次完整的過程，案例雖然取材自論文寫作，方法本身跟領域無關。
 - SKILL 是資料夾＋`SKILL.md`，靠 `description` 決定觸發時機，用 progressive disclosure 分層展開內容，平常不佔用對話脈絡；Plugin 是把多個 SKILL 包起來、在 Claude Code 裡可安裝可分享的單位（Claude.ai 直接上傳 zip、Codex 直接放進掃描路徑則不需要 Plugin 這層）；Marketplace 是由 `.claude-plugin/marketplace.json` 定義的 plugin 目錄，可以獨立成一個 repo，也可以跟它收錄的 plugin 放在同一個 repo，要先加 marketplace 再裝 plugin。
 - 架構決策先做窄後做寬：單一階段起步，用 plugin marketplace 格式，未來加階段只是加資料夾，不用重新設計。
-- 三個 SKILL 的分工清楚：一個管還沒有方向的人怎麼收出一個方向，一個管研究設計邏輯站不站得住腳，一個管文字與格式品質，互不重疊，也各自從不同的來源提煉。
+- 當時三個 SKILL 分工清楚：一個管還沒有方向的人怎麼收出一個方向，一個管研究設計邏輯站不站得住腳，一個管文字與格式品質（0.7.0 起已移除），各自從不同的來源提煉。
 - 一個設計良好的 SKILL，會在它拒絕服務的地方留下下一個 SKILL 該長什麼樣的規格：研究問題稽核指名了收斂漏斗這個方法卻沒給工具，第三個 SKILL 補的正是那個工具。
 - 同一個目標下的不同起點，未必都該走同一條流程：延伸老師計畫這條起步策略本質是可行性判斷，不是興趣判斷，刻意跳過收斂漏斗直接交棒稽核，比硬塞進主流程划算。
 - 規則寫得太死一樣會出錯：因果動詞規則被使用者的實務經驗糾正，教訓是規則要留有條件允許的空間，不是非黑即白的禁用詞清單。
 - 動手改一份設定檔之前先確認它是輸入還是輸出：手動改建置產出物不但不生效，下次建置還會被整個覆寫，要用產出物本身（html 檔案是否真的出現）驗收，不能只看自己有沒有寫入成功。
-- 評測不能省，而且要誠實面對「差異不大」這種結果：SKILL 的價值常常是一致性與覆蓋率，不是能力升級；評測也真的抓到一個輸出格式的缺口並修好。三個 SKILL 目前都已完成評測。
+- 評測不能省，而且要誠實面對「差異不大」這種結果：SKILL 的價值常常是一致性與覆蓋率，不是能力升級；評測也真的抓到一個輸出格式的缺口並修好。三個 SKILL 當時都做過評測，後來加上和提示詞的比較，才決定拿掉一個。
 - 結構化檢查清單本身也可能變成新的盲點：一次評測抓到判準本身把稽核者的注意力鎖進清單規定要查的點，反而錯過清單沒設計到的更深層問題：沒有清單的基準版靠一般批判性閱讀，反而抓到了清單版漏掉的核心破綻。清單保證覆蓋率，不保證沒有盲區，這兩者不能混為一談。
 - 稽核報告只列問題清單還不夠，主動邀請、同意才進入的逐項引導模式，是把「知道有問題」帶到「解決問題」的關鍵一步。
 - 同一份 SKILL 在不同介面能不能裝、怎麼裝不一樣，動手包裝前先確認目標介面支不支援 plugin marketplace 格式；Codex 走的是 `.agents/skills` 這條完全不同的路徑，有自己的 `$skill-installer` 安裝指令。
@@ -351,7 +356,7 @@ SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、�
 | [3] | Build skills（Codex/ChatGPT Skills 掃描路徑、`$skill-installer`、與 Plugins 關係） | <https://learn.chatgpt.com/docs/build-skills> |
 | [4] | Use plugins in Claude（Claude.ai 網頁版／Cowork 安裝 plugin、Add marketplace 的步驟） | <https://support.claude.com/en/articles/13837440-use-plugins-in-claude> |
 | [5] | wayhong0928/mis-thesis-skills（本頁案例的實際 repo） | <https://github.com/wayhong0928/mis-thesis-skills> |
-| [6] | How to create custom skills（Claude.ai 的 `description` 200 字元上限） | <https://support.claude.com/en/articles/12512198-how-to-create-custom-skills> |
+| [6] | How to create custom skills（`description` 上限 1,024 字元，2026-12-24 查） | <https://support.claude.com/en/articles/12512198-how-to-create-custom-skills> |
 | [7] | Create a marketplace（marketplace 可與 plugin 同一個 repo，相對路徑 `source`） | <https://code.claude.com/docs/en/plugins/create-marketplace>[^fresh7] |
 
 延伸：[SKILL、Plugin、MCP 與 Subagent](extensions.md)｜[Claude Code + Codex 協作](claude-codex.md)｜[AI 代理工具懶人包（原站）](https://wayhong0928.github.io/mis-thesis-guide/pages/ai-agents.html)｜[AI 提示詞範本（原站）](https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html)
@@ -359,7 +364,6 @@ SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、�
 [^fresh1]: 2026-10-05 依官方原文更新，出處：<https://learn.chatgpt.com/docs/developer-commands?surface=cli>
 [^fresh2]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/plugins/install>
 [^fresh3]: 2026-10-05 依官方原文更新，出處：<https://support.claude.com/en/articles/13837440-use-plugins-in-claude>
-[^fresh4]: 2026-10-05 依 thesis-toolkit 的 CHANGELOG 更新，出處：<https://github.com/wayhong0928/mis-thesis-skills/blob/main/plugins/thesis-toolkit/CHANGELOG.md>
 [^fresh5]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/skills>
 [^fresh6]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/plugins/manifest-reference>
 [^fresh7]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/plugins/create-marketplace>

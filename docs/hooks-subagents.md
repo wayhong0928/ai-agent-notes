@@ -189,6 +189,8 @@ else
 fi
 ```
 
+這個 Bash 範例給 macOS、Linux 和 WSL 用。Windows 原生環境不要照抄：`"args": []` 這種寫法只能啟動 .exe，腳本跑不起來，`rm -rf` 會照常放行。
+
 腳本存成 `.claude/hooks/block-rm.sh` 之後要 `chmod +x`，而且 `jq` 要在 PATH 裡[1]。這個腳本走的是 JSON 那條路，`exit 0` 再印出 `permissionDecision: "deny"`，沒有用 `exit 2`。官方另外提供 Windows PowerShell 版，matcher 寫成 `Bash|PowerShell`，因為一條 `if` 規則只對得上一種工具，兩個工具各配一個 handler[1]。
 
 ### 輸入、exit code 與 JSON 輸出

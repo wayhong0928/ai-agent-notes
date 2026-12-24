@@ -37,11 +37,10 @@ Claude Code 的 Hooks 系統裡有一個 `SessionStart` 事件，會在**每個 
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup",
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/inject-log.sh"
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/inject-log.sh\""
           }
         ]
       }
@@ -50,7 +49,9 @@ Claude Code 的 Hooks 系統裡有一個 `SessionStart` 事件，會在**每個 
 }
 ```
 
-腳本本身只要把想給模型看的文字印到 stdout 就會被接住，不需要額外處理 JSON：
+沒寫 `matcher`，開新 session、`/clear`、`--resume` 和壓縮之後都會跑。不想自己寫的話，[Claude Code 工作流 template](https://wayhong0928.github.io/claude-workflow-template/)有裝好就能用的 Python 版，Windows 也能跑。
+
+腳本（Mac、Linux 要先 `chmod +x`）只要把想給模型看的文字印到 stdout 就會被接住，不需要額外處理 JSON：
 
 ```bash
 #!/bin/bash
