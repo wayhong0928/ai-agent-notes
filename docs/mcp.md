@@ -25,7 +25,7 @@ MCP 規格定了兩種標準的連線方式[2]，Claude Code 都支援：
 <svg class="dg-wide" viewBox="0 0 700 260" role="img" aria-labelledby="dgmc-w">
 <title id="dgmc-w">MCP 規格現行的兩種標準 transport，以 Claude Code 當 client 為例。stdio 是啟動一個本機子行程，透過標準輸入輸出傳 JSON-RPC 訊息；Streamable HTTP 是對遠端伺服器的單一 endpoint 發 HTTP POST，回覆是 JSON 或 SSE 串流。兩種 server 都對外提供 tools、resources、prompts 三種原語。</title>
 <defs><marker id="dgmc-hw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dg-you" x="10" y="20" width="150" height="220" rx="12"/>
+<rect class="dg-key" x="10" y="20" width="150" height="220" rx="12"/>
 <text class="dg-t" x="85" y="136" text-anchor="middle">Claude Code</text>
 <rect class="dg-box" x="430" y="20" width="260" height="100" rx="12"/>
 <text class="dg-t" x="560" y="50" text-anchor="middle">本機 MCP server</text>
@@ -52,7 +52,7 @@ MCP 規格定了兩種標準的連線方式[2]，Claude Code 都支援：
 <path class="dg-line" d="M100,170 L100,108" marker-start="url(#dgmc-hn)" marker-end="url(#dgmc-hn)"/>
 <text class="dg-c" x="116" y="134">stdio</text>
 <text class="dg-l" x="116" y="152">標準輸入輸出上的 JSON-RPC</text>
-<rect class="dg-you" x="25" y="172" width="300" height="46" rx="12"/>
+<rect class="dg-key" x="25" y="172" width="300" height="46" rx="12"/>
 <text class="dg-t" x="175" y="201" text-anchor="middle">Claude Code</text>
 <path class="dg-line" d="M100,220 L100,282" marker-start="url(#dgmc-hn)" marker-end="url(#dgmc-hn)"/>
 <text class="dg-c" x="116" y="246">Streamable HTTP</text>

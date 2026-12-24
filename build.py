@@ -203,6 +203,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <link rel="canonical" href="{site_url}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128218;</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/diagram.css">
 <link rel="stylesheet" href="assets/family.css">
 </head>
 <body>
@@ -219,10 +220,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <p>本站已不再定期更新，各頁開頭寫有查證日期。工具與方案請以官方最新說明為準。</p>
 </header>
 
-<figure class="fam fam-shot">
-<a href="pages/agent-basics.html"><img src="assets/img/agent-loop.png" alt="代理迴圈圖：你下指令後，代理蒐集脈絡、呼叫工具採取行動、驗證結果，沒做完或做錯就再來一輪，確認完成才回報給你" width="667" height="352" loading="lazy"></a>
-<figcaption>AI 代理做事的基本迴圈，出自<a href="pages/agent-basics.html">AI Agent 怎麼運作</a>。</figcaption>
-</figure>
+{loop_fig}
 
 <section class="fam fam-pains" aria-labelledby="fam-pains-h">
 <h2 id="fam-pains-h">你是不是卡在這裡</h2>
@@ -300,7 +298,7 @@ def build_index():
             f'<section class="mapsec"><h2>{sec}</h2>'
             f'<p class="secdesc">{SEC_DESC.get(sec, "")}</p>'
             f'<div class="cards">{"".join(cards)}</div></section>')
-    out = INDEX_TEMPLATE.format(nav=nav_html(None, prefix=""), sections="\n".join(parts),
+    out = INDEX_TEMPLATE.format(nav=nav_html(None, prefix=""), loop_fig=loop_figure(), sections="\n".join(parts),
                                 site_url=SITE_URL, repo=REPO_URL)
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(out)
@@ -405,6 +403,19 @@ def build():
     idx = [{"slug": s, "title": t, "desc": d, "section": section_of(s)} for s, t, d in FLAT]
     with open(os.path.join(ROOT, "assets", "index.json"), "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, indent=1)
+
+
+def loop_figure():
+    """首頁的迴圈圖直接取用「AI Agent 怎麼運作」那一張，連結改成從首頁算起，圖只維護一份。"""
+    with open(os.path.join(DOCS, "agent-basics.md"), encoding="utf-8") as f:
+        text = f.read()
+    fig = re.search(r'<figure class="diagram">.*?</figure>', text, re.S).group(0)
+    fig = re.sub(r'<figcaption>.*?</figcaption>',
+                 '<figcaption>AI 代理做事的基本迴圈。橘色是它自己重複跑的部分，完整說明見'
+                 '<a href="pages/agent-basics.html">AI Agent 怎麼運作</a>。</figcaption>', fig, flags=re.S)
+    fig = re.sub(r'<text [^>]*>↗</text>', '', fig).replace('；標 ↗ 的會打開另一頁。', '。')
+    fig = re.sub(r'<a href="#', '<a href="pages/agent-basics.html#', fig)
+    return re.sub(r'<a href="(?!pages/)([\w-]+\.html)', r'<a href="pages/\1', fig)
 
 
 READING_BODY = """

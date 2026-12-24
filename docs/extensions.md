@@ -18,11 +18,11 @@
 <figure class="diagram">
 <svg class="dg-wide" viewBox="0 0 700 312" role="img" aria-labelledby="dgex-w">
 <title id="dgex-w">Claude Code 裡六種機制生效的時間點。啟動時：CLAUDE.md 整份載入並全程留在上下文，Plugin 在啟動時載入其中的元件。用到時才載入：SKILL 在判斷相關或手動叫用時載入完整內容，MCP 要用某個工具時才載入細節，Subagent 在委派時另開獨立上下文。事件觸發時：Hooks 在編輯檔案前、session 結束時這類事件發生時自動執行。</title>
-<rect class="dg-you" x="10" y="10" width="216" height="40" rx="10"/>
+<rect class="dg-key" x="10" y="10" width="216" height="40" rx="10"/>
 <text class="dg-t" x="118" y="36" text-anchor="middle">啟動時</text>
 <rect class="dg-key" x="242" y="10" width="216" height="40" rx="10"/>
 <text class="dg-t" x="350" y="36" text-anchor="middle">用到時才載入</text>
-<rect class="dg-you" x="474" y="10" width="216" height="40" rx="10"/>
+<rect class="dg-key" x="474" y="10" width="216" height="40" rx="10"/>
 <text class="dg-t" x="582" y="36" text-anchor="middle">事件觸發時</text>
 <rect class="dg-box" x="10" y="66" width="216" height="70" rx="10"/>
 <text class="dg-c" x="26" y="92">CLAUDE.md</text>
@@ -46,7 +46,7 @@
 </svg>
 <svg class="dg-narrow" viewBox="0 0 350 560" role="img" aria-labelledby="dgex-n">
 <title id="dgex-n">Claude Code 裡六種機制生效的時間點。啟動時：CLAUDE.md 整份載入並全程留在上下文，Plugin 在啟動時載入其中的元件。用到時才載入：SKILL 在判斷相關或手動叫用時載入完整內容，MCP 要用某個工具時才載入細節，Subagent 在委派時另開獨立上下文。事件觸發時：Hooks 在編輯檔案前、session 結束時這類事件發生時自動執行。</title>
-<rect class="dg-you" x="25" y="10" width="300" height="36" rx="10"/>
+<rect class="dg-key" x="25" y="10" width="300" height="36" rx="10"/>
 <text class="dg-t" x="175" y="34" text-anchor="middle">啟動時</text>
 <rect class="dg-box" x="25" y="56" width="300" height="56" rx="10"/>
 <text class="dg-c" x="41" y="78">CLAUDE.md</text>
@@ -65,7 +65,7 @@
 <rect class="dg-box" x="25" y="366" width="300" height="56" rx="10"/>
 <text class="dg-c" x="41" y="388">Subagent</text>
 <text class="dg-s" x="41" y="410">委派時另開獨立上下文</text>
-<rect class="dg-you" x="25" y="438" width="300" height="36" rx="10"/>
+<rect class="dg-key" x="25" y="438" width="300" height="36" rx="10"/>
 <text class="dg-t" x="175" y="462" text-anchor="middle">事件觸發時</text>
 <rect class="dg-box" x="25" y="484" width="300" height="66" rx="10"/>
 <text class="dg-c" x="41" y="506">Hooks</text>
