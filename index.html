@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://wayhong0928.github.io/ai-agent-notes/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128218;</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/diagram.css">
 <link rel="stylesheet" href="assets/family.css">
 </head>
 <body>
@@ -18,10 +19,10 @@
 <div class="navsearch"><input type="search" id="navfilter" placeholder="篩選頁面…" aria-label="篩選頁面"></div>
 <a class="navread" href="reading.html">閱讀追蹤</a>
 <div class="navsec"><h2>AI Agent 原理</h2><ul>
-<li><a href="pages/agent-basics.html" data-title="AI Agent 怎麼運作" data-slug="agent-basics" data-updated="1798081472">AI Agent 怎麼運作</a></li>
-<li><a href="pages/extensions.html" data-title="SKILL、Plugin、MCP 與 Subagent" data-slug="extensions" data-updated="1798081472">SKILL、Plugin、MCP 與 Subagent</a></li>
+<li><a href="pages/agent-basics.html" data-title="AI Agent 怎麼運作" data-slug="agent-basics" data-updated="1798083370">AI Agent 怎麼運作</a></li>
+<li><a href="pages/extensions.html" data-title="SKILL、Plugin、MCP 與 Subagent" data-slug="extensions" data-updated="1798083370">SKILL、Plugin、MCP 與 Subagent</a></li>
 <li><a href="pages/harness.html" data-title="把 AI 代理的工作環境設計得可靠" data-slug="harness" data-updated="1798081472">把 AI 代理的工作環境設計得可靠</a></li>
-<li><a href="pages/mcp.html" data-title="MCP 入門與實戰" data-slug="mcp" data-updated="1798081472">MCP 入門與實戰</a></li>
+<li><a href="pages/mcp.html" data-title="MCP 入門與實戰" data-slug="mcp" data-updated="1798083370">MCP 入門與實戰</a></li>
 <li><a href="pages/tools-catalog.html" data-title="裝第三方工具前怎麼看" data-slug="tools-catalog" data-updated="1798081472">裝第三方工具前怎麼看</a></li>
 </ul></div>
 <div class="navsec"><h2>實戰協作</h2><ul>
@@ -53,9 +54,49 @@
 <p>本站已不再定期更新，各頁開頭寫有查證日期。工具與方案請以官方最新說明為準。</p>
 </header>
 
-<figure class="fam fam-shot">
-<a href="pages/agent-basics.html"><img src="assets/img/agent-loop.png" alt="代理迴圈圖：你下指令後，代理蒐集脈絡、呼叫工具採取行動、驗證結果，沒做完或做錯就再來一輪，確認完成才回報給你" width="667" height="352" loading="lazy"></a>
-<figcaption>AI 代理做事的基本迴圈，出自<a href="pages/agent-basics.html">AI Agent 怎麼運作</a>。</figcaption>
+<figure class="diagram">
+<svg class="dg-wide" viewBox="0 0 770 372" role="img" aria-labelledby="dgloop-w">
+<title id="dgloop-w">代理迴圈，圖上的方塊可以點。你給目標，代理蒐集脈絡、呼叫工具採取行動、驗證結果；沒做完或做錯就再來一輪，確認完成才回報給你。</title>
+<defs><marker id="dgloop-hw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<a href="pages/agent-basics.html#一聊天機器人跟-agent差在哪裡" aria-label="你：跳到聊天機器人跟 agent 差在哪裡"><rect class="dg-box" x="10" y="140" width="112" height="60" rx="8"/><text class="dg-t" x="66" y="166" text-anchor="middle">你</text><text class="dg-s" x="66" y="186" text-anchor="middle">下指令或目標</text></a>
+<a href="pages/agent-basics.html#二上下文視窗為什麼會滿滿了會怎樣" aria-label="蒐集脈絡：跳到上下文視窗"><rect class="dg-key" x="196" y="140" width="172" height="60" rx="8"/><text class="dg-t" x="282" y="166" text-anchor="middle">① 蒐集脈絡</text><text class="dg-s" x="282" y="186" text-anchor="middle">讀檔、搜尋、看目前狀態</text></a>
+<a href="pages/agent-basics.html#三工具權限與沙箱為什麼要先問過你" aria-label="採取行動：跳到工具權限與沙箱"><rect class="dg-key" x="440" y="26" width="140" height="60" rx="8"/><text class="dg-t" x="510" y="52" text-anchor="middle">② 採取行動</text><text class="dg-s" x="510" y="72" text-anchor="middle">決定並呼叫工具</text></a>
+<a href="pages/extensions.html" aria-label="工具：打開 SKILL、Plugin、MCP 與 Subagent"><rect class="dg-box" x="656" y="16" width="104" height="80" rx="8"/><text class="dg-t" x="704" y="40" text-anchor="middle">工具</text><text class="dg-s" x="708" y="62" text-anchor="middle">改檔、跑指令</text><text class="dg-s" x="708" y="81" text-anchor="middle">查資料</text></a>
+<a href="pages/harness.html" aria-label="驗證結果：打開把 AI 代理的工作環境設計得可靠"><rect class="dg-key" x="418" y="254" width="196" height="60" rx="8"/><text class="dg-t" x="510" y="280" text-anchor="middle">③ 驗證結果</text><text class="dg-s" x="516" y="300" text-anchor="middle">跑測試、重讀檔案、對照目標</text></a>
+<path class="dg-line" d="M122,170 L194,170" marker-end="url(#dgloop-hw)"/>
+<text class="dg-l" x="158" y="161" text-anchor="middle">目標</text>
+<path class="dg-sig" d="M330,138 L438,76" marker-end="url(#dgloop-hw)"/>
+<path class="dg-sig" d="M510,88 L510,252" marker-end="url(#dgloop-hw)"/>
+<path class="dg-sig" d="M430,252 L332,202" marker-end="url(#dgloop-hw)"/>
+<path class="dg-line" d="M582,46 L654,46" marker-end="url(#dgloop-hw)"/>
+<path class="dg-line" d="M654,70 L582,70" marker-end="url(#dgloop-hw)"/>
+<text class="dg-l" x="618" y="38" text-anchor="middle">呼叫</text>
+<text class="dg-l" x="618" y="87" text-anchor="middle">結果回傳</text>
+<text class="dg-s" x="440" y="164" text-anchor="middle">沒做完或做錯</text>
+<text class="dg-s" x="440" y="184" text-anchor="middle">就再來一輪</text>
+<path class="dg-ok" d="M510,316 L510,338 L66,338 L66,204" marker-end="url(#dgloop-hw)"/>
+<text class="dg-s" x="288" y="360" text-anchor="middle">④ 確認完成，回報給你</text>
+</svg>
+<svg class="dg-narrow" viewBox="0 0 340 464" role="img" aria-labelledby="dgloop-n">
+<title id="dgloop-n">代理迴圈，圖上的方塊可以點。你給目標，代理蒐集脈絡、呼叫工具採取行動、驗證結果；沒做完或做錯就再來一輪，確認完成才回報給你。</title>
+<defs><marker id="dgloop-hn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<a href="pages/agent-basics.html#一聊天機器人跟-agent差在哪裡" aria-label="你：跳到聊天機器人跟 agent 差在哪裡"><rect class="dg-box" x="50" y="10" width="184" height="56" rx="8"/><text class="dg-t" x="142" y="34" text-anchor="middle">你</text><text class="dg-s" x="142" y="54" text-anchor="middle">下指令或目標</text></a>
+<path class="dg-line" d="M142,66 L142,98" marker-end="url(#dgloop-hn)"/>
+<a href="pages/agent-basics.html#二上下文視窗為什麼會滿滿了會怎樣" aria-label="蒐集脈絡：跳到上下文視窗"><rect class="dg-key" x="50" y="100" width="184" height="60" rx="8"/><text class="dg-t" x="142" y="125" text-anchor="middle">① 蒐集脈絡</text><text class="dg-s" x="142" y="147" text-anchor="middle">讀檔、搜尋、看目前狀態</text></a>
+<path class="dg-sig" d="M142,160 L142,192" marker-end="url(#dgloop-hn)"/>
+<a href="pages/agent-basics.html#三工具權限與沙箱為什麼要先問過你" aria-label="採取行動：跳到工具權限與沙箱"><rect class="dg-key" x="50" y="194" width="150" height="60" rx="8"/><text class="dg-t" x="125" y="219" text-anchor="middle">② 採取行動</text><text class="dg-s" x="125" y="241" text-anchor="middle">決定並呼叫工具</text></a>
+<a href="pages/extensions.html" aria-label="工具：打開 SKILL、Plugin、MCP 與 Subagent"><rect class="dg-box" x="238" y="180" width="94" height="88" rx="8"/><text class="dg-t" x="282" y="204" text-anchor="middle">工具</text><text class="dg-s" x="285" y="228" text-anchor="middle">改檔、跑指令</text><text class="dg-s" x="285" y="250" text-anchor="middle">查資料</text></a>
+<path class="dg-line" d="M202,214 L236,214" marker-end="url(#dgloop-hn)"/>
+<path class="dg-line" d="M236,236 L202,236" marker-end="url(#dgloop-hn)"/>
+<path class="dg-sig" d="M142,254 L142,286" marker-end="url(#dgloop-hn)"/>
+<a href="pages/harness.html" aria-label="驗證結果：打開把 AI 代理的工作環境設計得可靠"><rect class="dg-key" x="50" y="288" width="184" height="60" rx="8"/><text class="dg-t" x="142" y="313" text-anchor="middle">③ 驗證結果</text><text class="dg-s" x="142" y="335" text-anchor="middle">跑測試、重讀檔案、對照目標</text></a>
+<path class="dg-sig" d="M50,318 L30,318 L30,130 L48,130" marker-end="url(#dgloop-hn)"/>
+<text class="dg-l" x="19" y="224" text-anchor="middle" transform="rotate(-90 19 224)">沒做完或做錯，就再來一輪</text>
+<path class="dg-ok" d="M142,348 L142,392" marker-end="url(#dgloop-hn)"/>
+<a href="pages/agent-basics.html#一聊天機器人跟-agent差在哪裡" aria-label="回報給你：跳到聊天機器人跟 agent 差在哪裡"><rect class="dg-you" x="50" y="394" width="184" height="50" rx="8"/><text class="dg-t" x="142" y="424" text-anchor="middle">④ 確認完成，回報給你</text></a>
+</svg>
+<figcaption>AI 代理做事的基本迴圈。橘色是它自己重複跑的部分，完整說明見<a href="pages/agent-basics.html">AI Agent 怎麼運作</a>。</figcaption>
+<p class="dg-hint">點圖上的方塊，看相關的說明。</p>
 </figure>
 
 <section class="fam fam-pains" aria-labelledby="fam-pains-h">
