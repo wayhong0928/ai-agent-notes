@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>好用工具清單｜AI Agent 筆記</title>
-<meta name="description" content="精選審查過的官方文章、skill、plugin、MCP 與學習資源">
+<title>裝第三方工具前怎麼看｜AI Agent 筆記</title>
+<meta name="description" content="審查 SKILL、plugin、MCP 的步驟，和實際踩過的坑">
 <link rel="canonical" href="https://wayhong0928.github.io/ai-agent-notes/pages/tools-catalog.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128218;</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -17,697 +17,108 @@
 <a class="brand" href="../index.html"><span class="brand-mark">◈</span><span class="brand-text">AI Agent</span></a>
 <div class="navsearch"><input type="search" id="navfilter" placeholder="篩選頁面…" aria-label="篩選頁面"></div>
 <a class="navread" href="../reading.html">閱讀追蹤</a>
-<div class="navsec"><h2>先搞懂工具</h2><ul>
-<li><a href="../pages/tools-compare.html" data-title="AI 介面比較總表" data-slug="tools-compare" data-updated="1791384637">AI 介面比較總表</a></li>
-<li><a href="../pages/free-tier.html" data-title="免付費區" data-slug="free-tier" data-updated="1791616480">免付費區</a></li>
-<li><a href="../pages/paid-tier.html" data-title="付費區" data-slug="paid-tier" data-updated="1791622926">付費區</a></li>
-<li><a href="../pages/projects.html" data-title="Projects 功能" data-slug="projects" data-updated="1791265294">Projects 功能</a></li>
-</ul></div>
 <div class="navsec"><h2>AI Agent 原理</h2><ul>
-<li><a href="../pages/agent-basics.html" data-title="AI Agent 怎麼運作" data-slug="agent-basics" data-updated="1792214180">AI Agent 怎麼運作</a></li>
-<li><a href="../pages/extensions.html" data-title="SKILL、Plugin、MCP 與 Subagent" data-slug="extensions" data-updated="1792809640">SKILL、Plugin、MCP 與 Subagent</a></li>
-<li><a href="../pages/mods.html" data-title="Mods：在 Claude Code 裡加自己的功能" data-slug="mods" data-updated="1792809640">Mods：在 Claude Code 裡加自己的功能</a></li>
-<li><a href="../pages/subagent.html" data-title="Subagent 入門與實戰" data-slug="subagent" data-updated="1792809640">Subagent 入門與實戰</a></li>
-<li><a href="../pages/mcp.html" data-title="MCP 入門與實戰" data-slug="mcp" data-updated="1792809640">MCP 入門與實戰</a></li>
-<li class="active"><a href="../pages/tools-catalog.html" data-title="好用工具清單" data-slug="tools-catalog" data-updated="1792820195">好用工具清單</a></li>
-<li><a href="../pages/harness.html" data-title="把 AI 代理的工作環境設計得可靠" data-slug="harness" data-updated="1792214180">把 AI 代理的工作環境設計得可靠</a></li>
+<li><a href="../pages/agent-basics.html" data-title="AI Agent 怎麼運作" data-slug="agent-basics" data-updated="1798081472">AI Agent 怎麼運作</a></li>
+<li><a href="../pages/extensions.html" data-title="SKILL、Plugin、MCP 與 Subagent" data-slug="extensions" data-updated="1798081472">SKILL、Plugin、MCP 與 Subagent</a></li>
+<li><a href="../pages/harness.html" data-title="把 AI 代理的工作環境設計得可靠" data-slug="harness" data-updated="1798081472">把 AI 代理的工作環境設計得可靠</a></li>
+<li><a href="../pages/mcp.html" data-title="MCP 入門與實戰" data-slug="mcp" data-updated="1798081472">MCP 入門與實戰</a></li>
+<li class="active"><a href="../pages/tools-catalog.html" data-title="裝第三方工具前怎麼看" data-slug="tools-catalog" data-updated="1798081472">裝第三方工具前怎麼看</a></li>
 </ul></div>
 <div class="navsec"><h2>實戰協作</h2><ul>
-<li><a href="../pages/claude-codex.html" data-title="Claude Code + Codex 協作" data-slug="claude-codex" data-updated="1791265294">Claude Code + Codex 協作</a></li>
-<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1798077112">把教材做成 SKILL</a></li>
-<li><a href="../pages/claude-code-obsidian.html" data-title="Claude Code 接上 Obsidian" data-slug="claude-code-obsidian" data-updated="1791352825">Claude Code 接上 Obsidian</a></li>
-<li><a href="../pages/claude-code-cowork.html" data-title="Claude Code + Cowork 並用" data-slug="claude-code-cowork" data-updated="1791352825">Claude Code + Cowork 並用</a></li>
+<li><a href="../pages/claude-codex.html" data-title="Claude Code + Codex 協作" data-slug="claude-codex" data-updated="1798081472">Claude Code + Codex 協作</a></li>
+<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1798081472">把教材做成 SKILL</a></li>
+<li><a href="../pages/claude-code-obsidian.html" data-title="Claude Code 接上 Obsidian" data-slug="claude-code-obsidian" data-updated="1798081472">Claude Code 接上 Obsidian</a></li>
 </ul></div>
 <div class="navsec"><h2>軟體開發流程 SDLC</h2><ul>
-<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1798077112">SDLC 與流程模型</a></li>
-<li><a href="../pages/dev-practices.html" data-title="開發實踐：TDD、BDD、DDD 與 SDD" data-slug="dev-practices" data-updated="1789655763">開發實踐：TDD、BDD、DDD 與 SDD</a></li>
-<li><a href="../pages/sdlc-ai-agent.html" data-title="AI 代理時代的 SDLC" data-slug="sdlc-ai-agent" data-updated="1790340239">AI 代理時代的 SDLC</a></li>
+<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1798081472">SDLC 與流程模型</a></li>
+<li><a href="../pages/dev-practices.html" data-title="開發實踐：TDD、BDD、DDD 與 SDD" data-slug="dev-practices" data-updated="1798081472">開發實踐：TDD、BDD、DDD 與 SDD</a></li>
+<li><a href="../pages/sdlc-ai-agent.html" data-title="AI 代理時代的 SDLC" data-slug="sdlc-ai-agent" data-updated="1798081472">AI 代理時代的 SDLC</a></li>
 </ul></div>
-<div class="navsec"><h2>官方建議設定</h2><ul>
-<li><a href="../pages/official-config.html" data-title="Claude Code 設定總覽" data-slug="official-config" data-updated="1792820195">Claude Code 設定總覽</a></li>
-<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1798077112">Hooks 與 Subagent 設定</a></li>
-<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1798077112">跨 session 接力：session_log</a></li>
-<li><a href="../pages/checkpoints-rewind.html" data-title="Checkpoints 與 /rewind：哪些能復原、哪些不能" data-slug="checkpoints-rewind" data-updated="1792820195">Checkpoints 與 /rewind：哪些能復原、哪些不能</a></li>
-<li><a href="../pages/commands-cheatsheet.html" data-title="新手指令速查" data-slug="commands-cheatsheet" data-updated="1792820195">新手指令速查</a></li>
-</ul></div>
-<div class="navsec"><h2>隔離與沙箱</h2><ul>
-<li><a href="../pages/wsl2-isolation.html" data-title="WSL2 當隔離環境" data-slug="wsl2-isolation" data-updated="1791632038">WSL2 當隔離環境</a></li>
-<li><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1798077112">Coding agent 沙箱：Claude Code 與 Codex</a></li>
+<div class="navsec"><h2>設定與隔離</h2><ul>
+<li><a href="../pages/official-config.html" data-title="Claude Code 設定總覽" data-slug="official-config" data-updated="1798081472">Claude Code 設定總覽</a></li>
+<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1798081472">跨 session 接力：session_log</a></li>
+<li><a href="../pages/wsl2-isolation.html" data-title="WSL2 當隔離環境" data-slug="wsl2-isolation" data-updated="1798081472">WSL2 當隔離環境</a></li>
 </ul></div>
 <div class="navsec"><h2>關於</h2><ul>
-<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1798077112">關於這個網站</a></li>
+<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1798081472">關於這個網站</a></li>
 </ul></div>
 </nav>
 <div class="wrap">
 <main id="main">
 <p class="crumb"><a href="../index.html">首頁</a> ／ AI Agent 原理</p>
 <div class="admonition warning"><p class="admonition-title">這個站已停止定期更新</p><p>方案、版本、指令和設定可能已經改了，照著做之前先看官方文件。</p></div>
-<article class="doc" data-updated="1792820195">
-<h1>好用工具清單</h1>
-<p class='lede'>精選審查過的官方文章、skill、plugin、MCP 與學習資源</p>
+<article class="doc" data-updated="1798081472">
+<h1>裝第三方工具前怎麼看</h1>
+<p class='lede'>審查 SKILL、plugin、MCP 的步驟，和實際踩過的坑</p>
 <blockquote>
-<p>查證日期：2026-09-19（2026-09-25 補入 4 項，2026-10-03 補入 1 項，2026-10-08 補入 31 項、新增第 7、8 節，並把 open-slide 移到第 7 節更新，這幾列另外標註查證日期；2026-10-05 依來源更新 agentic-engineering-handbook 一列的內容描述；2026-10-24 補入 4 項：obsidian-skills、security-audit-skill、trufflehog、PageIndex）。stars／最後更新日期／license 都是各列查證當天的快照，之後會變動，請自己重查一次再決定要不要裝。</p>
+<p>查證日期：2026-12-24。</p>
 </blockquote>
-<p>這頁收的是本站作者自己讀過、審查過的 Claude Code／Codex 官方文章、skill、plugin、MCP 與學習資源。目標是「精選」不是「收全」：能找到的相關 repo 遠不只這些，這裡只留下讀過原始碼、判斷過風險之後還願意留著的項目。2026-10-08 補入的項目，查的是 README、授權與關鍵的原始碼（網路行為、hook），沒有逐檔讀完全部程式碼。想看完整清單，第 6 節的幾個 awesome-list 本身就是更大的入口。</p>
-<h2 id="1-怎麼用這份清單">1. 怎麼用這份清單</h2>
-<p><strong>星數不是品質保證。</strong> CMU 一篇研究〈Six Million (Suspected) Fake Stars on GitHub〉（arXiv 2412.13459，收錄於 ICSE '26）估計 GitHub 上有約六百萬顆疑似造假的星星；影響最廣的 2024 年 7 月，熱門 repo 中有 16.66%（3,499 個）出現刷星活動 [1]（這是論文 2025-09 修訂版 v2 的數字；2024-12 的 v1 寫的是 50 星以上 repo 的 15.84%）。一個 repo 星數高，只能證明「有很多帳號按過星」，不能證明「內容被很多人讀過、用過、審過」。這份清單裡凡是星數成長曲線明顯異常的項目，會在備註裡老實寫出來，不會因為星數高就跳過審查。</p>
-<p><strong>安裝前的審查步驟（不分星數高低，每一項都要做）</strong>：</p>
+<p>這頁原本是一份附星數的工具清單。網站停止更新之後，清單上的版本、授權、維護者都會變，所以拿掉清單，只留下審查這些工具時用的步驟，和實際踩過的坑。適用於 SKILL、plugin、MCP server，以及一般的開源小工具。</p>
+<h2 id="1-星數不是品質保證">1. 星數不是品質保證</h2>
+<p>卡內基美隆大學等校的研究估計，GitHub 上有約六百萬顆疑似造假的星星[1]。星數高只能證明有很多帳號按過，不能證明內容有很多人讀過、審過。</p>
+<p>放心裝的前提是知道它會做什麼，不論星數高低，都照下面四步看。</p>
+<h2 id="2-安裝前的四個步驟">2. 安裝前的四個步驟</h2>
 <ol>
-<li>讀完整份 <code>SKILL.md</code> 或 plugin 的說明文件，不要只看 README 的安裝指令那一段。</li>
-<li>讀過它會執行的每一支腳本，確認它會讀寫哪些檔案、會不會呼叫網路、會不會要求你的帳密或 token。</li>
-<li>確認 license 與維護狀態——<code>null</code>／<code>NOASSERTION</code> 代表沒有偵測到標準授權條款，不能假設可以自由重製或散布；超過三個月沒更新的要多留意還有沒有人在維護。</li>
-<li>安裝方式鎖版本（鎖 commit hash 或 release tag），不要用 <code>npx &lt;package&gt; add</code> 這種每次都抓最新版、沒有版本鎖定的一鍵安裝指令——上游帳號或套件一旦被劫持，同一條指令下次就可能拉到惡意版本而你不會發現。</li>
+<li><strong>讀完整份 <code>SKILL.md</code> 或說明文件。</strong> 不要只看 README 的安裝指令那一段。</li>
+<li><strong>讀它會執行的每一支腳本。</strong> 看它會讀寫哪些檔案、會不會連網、會不會要你的帳密或 API key。看不懂程式碼，就把資料夾交給 AI，請它逐一列出這幾件事和對應的檔名、行號，你再打開那幾行對照。</li>
+<li><strong>看授權和維護狀態。</strong> 沒有標授權的 repo，不能假設可以自由重製或散布。很久沒更新的，出問題時可能沒有人修。</li>
+<li><strong>鎖定版本。</strong> 安裝時指定某一個 release 或 commit（專案在某個時間點的固定版本）。每次都抓最新版的一鍵安裝指令比較危險，上游帳號被盜之後，同一條指令下次就可能裝到惡意版本。</li>
 </ol>
-<p><strong>靜態掃描器（例如 SkillSpector）能幫忙，但有極限，不能取代人工複核。</strong> 本站作者實際在用 <a href="https://github.com/NVIDIA/SkillSpector">NVIDIA/SkillSpector</a> 對新裝的 skill 跑掃描，但它至少有兩種已知的誤判模式：一是掃描沒有真的跑完就回傳一個嚇人的分數（曾經遇過某 skill 因為內容量大導致掃描中途觸發 runtime 限制、覆蓋率只有個位數百分比，仍然回傳「CRITICAL」）；二是把正常的 HTML 註解、或 <code>SKILL.md</code> 裡連到其他參考檔案的內部連結，誤判成 prompt injection 或「規避分析」。第 5 節的畫圖類 skill 審查筆記會給一個實際踩過這兩種誤判的例子。判斷原則：掃描分數是「要不要花時間去人工複核」的訊號，不是「能不能裝」的最終答案。</p>
-<h2 id="2-官方文件與-harness-文章">2. 官方文件與 harness 文章</h2>
-<p>每篇都用完整原文核對過核心觀點，不是憑標題猜的。</p>
+<h2 id="3-審查時踩過的坑">3. 審查時踩過的坑</h2>
+<h3 id="掃描器的分數不能直接當答案">掃描器的分數不能直接當答案</h3>
+<p>靜態掃描器是不執行程式、只讀檔案找可疑寫法的工具。整理者用 SkillSpector 掃過自己裝的 SKILL，遇過兩種誤判：</p>
+<ul>
+<li>掃描沒有跑完，只看了少數檔案，就回傳最高風險等級。</li>
+<li>把正常的 HTML 註解，或 <code>SKILL.md</code> 裡連到其他參考檔的連結，當成藏起來的惡意指令。</li>
+</ul>
+<p>分數高，代表值得花時間打開原始碼看，能不能裝要看完才決定。</p>
+<h3 id="寫完全離線不代表不會送資料出去">寫「完全離線」不代表不會送資料出去</h3>
+<p>想在自己電腦上處理訪談錄音的人要特別留意這一點。整理者讀過幾款轉錄工具的原始碼，看到這些情況：</p>
+<ul>
+<li>README 寫資料不會離開你的裝置，程式卻預設開啟使用統計，送出系統版本、音檔長度這類資訊。</li>
+<li>轉錄在本機做，但摘要功能選了雲端模型，整份逐字稿就會送到那家公司。</li>
+<li>不用設定就能用的免費辨識引擎，實際上是把音訊上傳到別家的雲端服務。</li>
+</ul>
+<p>用受訪者的資料之前，先拿一段自己錄的聲音斷網試一次。斷網還能從頭跑到尾，才表示轉錄真的在本機完成。</p>
+<h3 id="同類的工具只裝一個">同類的工具只裝一個</h3>
+<p>SKILL 靠說明文字決定什麼時候啟動。同時裝好幾個畫流程圖的 SKILL，它們會搶同一個請求，啟動哪一個很難預期。會接管規劃、執行、驗收整個流程的大型 SKILL 集更是如此，它通常在每次開新對話時注入一大段指示，跟你自己的規則可能互相打架。</p>
+<h3 id="裝的時候順手改了你的設定">裝的時候順手改了你的設定</h3>
+<p>有些工具的安裝程式會順便裝 hook（特定時間點自動執行的動作），寫進你的設定檔，之後每次編輯檔案都會跑。安裝過程問你要不要裝 hook，不清楚用途就先選否。</p>
+<h3 id="審查過的東西會變">審查過的東西會變</h3>
+<p>會自動更新或自己改寫內容的 SKILL，裝完之後就跟當初看的版本不一樣了。Repo 也可能換主人，這一頁以前列過的一個 SKILL，後來就轉到另一個帳號底下。更新之前先看這次改了什麼，換了維護者就重新審一次。</p>
+<h2 id="4-看起來很熱門但我們不推薦的">4. 看起來很熱門，但我們不推薦的</h2>
+<ul>
+<li><strong>一鍵裝進十幾個 AI 工具設定目錄的合集。</strong> 安裝腳本會同時寫入好幾種工具的設定目錄，帶有自動執行的 hook，有的還要你裝一個自動更新的常駐程式。內容大到不可能逐條看完，等於放棄第 2 節的第一步，沒查到惡意行為也一樣不值得冒這個險。</li>
+<li><strong>系統提示詞洩漏合集。</strong> 內容是用技術手段從別家的商業 AI 產品取出來的系統提示詞，通常沒有經過原廠授權公開，多數產品的服務條款也禁止這樣取得和散布，有著作權與服務條款的風險。</li>
+</ul>
+<h2 id="5-值得讀的官方文章">5. 值得讀的官方文章</h2>
+<p>想自己判斷一個工具有沒有用，先懂原理比多看幾份清單有效。這四篇講的是做法，換工具也用得上：</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
 <th class="col-w">文章</th>
-<th class="col-w">核心觀點（一句話）</th>
-<th class="col-w">信心</th>
+<th class="col-w">核心觀點</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://code.claude.com/docs/en/best-practices">Claude Code Best Practices</a></td>
-<td>給 Claude 一個能自己跑的驗證（測試／build／截圖），把「看起來做完」變成有 pass/fail 訊號；同一個誤解被糾正兩次以上就該清掉上下文重開，而不是繼續磨</td>
-<td>高（讀完整正文）</td>
+<td><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a></td>
+<td>給 Claude 一個能自己跑、會回報成功或失敗的檢查；同一件事糾正兩次還不對，就清掉對話重開</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a>（Anthropic）</td>
-<td>最成功的實作用的是簡單、可組合的模式，不是複雜框架；先用最佳化過的單次呼叫，效果不夠才加多步驟架構</td>
-<td>高（讀完整正文）</td>
+<td><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a></td>
+<td>先用簡單、可組合的做法，效果不夠才加多步驟架構</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective Context Engineering for AI Agents</a>（Anthropic）</td>
-<td>上下文是有限資源、邊際報酬遞減，重點是精選進入注意力的內容，不是寫更長的提示詞</td>
-<td>高（讀完整正文）</td>
+<td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective Context Engineering for AI Agents</a></td>
+<td>上下文是有限的資源，重點在挑對內容放進去，提示詞寫得更長沒有用</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness Design for Long-Running Application Development</a>（Anthropic）</td>
-<td>提出規劃／生成／評估三代理分離的架構，因為代理自評會系統性偏高分，分離角色比自評更可靠</td>
-<td>中（摘要比對，未逐字核對全文細節）</td>
-</tr>
-<tr>
-<td><a href="https://learn.chatgpt.com/docs/build-skills">Codex Skills 官方指南</a></td>
-<td>Skill 搜尋路徑分四層（專案／使用者／系統管理員／內建），格式與 Claude Code 的 SKILL.md 相容；原則是一個 skill 只做一件事</td>
-<td>高（讀完整正文）</td>
+<td><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness Design for Long-Running Application Development</a></td>
+<td>規劃、生成、評估分給不同代理，因為代理替自己打分數會偏高</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="3-官方-skill-與-plugin">3. 官方 Skill 與 Plugin</h2>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（截至 2026-09-19）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td>
-<td>官方 Agent Skills 公開範例倉庫，<code>skill-creator</code>、<code>claude-api</code> 等都出自這裡</td>
-<td>177,055★，最後 push 2026-09-10，license NOASSERTION</td>
-<td>license 未標註，重製前自己確認條款；本站作者部分在用（透過打包後的 marketplace 版本）</td>
-</tr>
-<tr>
-<td><a href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official</a></td>
-<td>官方 plugin marketplace 原始碼</td>
-<td>36,480★，最後 push 2026-09-18，Apache-2.0</td>
-<td>來路最清楚的安裝來源，裝這裡的 plugin 風險最低</td>
-</tr>
-<tr>
-<td><a href="https://github.com/openai/codex-plugin-cc">openai/codex-plugin-cc</a></td>
-<td>Codex 官方的 Claude Code plugin，讓 Claude Code 直接呼叫 Codex 做 review 或委派任務</td>
-<td>33,317★，最後 push 2026-07-08，Apache-2.0</td>
-<td>本站作者實際在用</td>
-</tr>
-<tr>
-<td><a href="https://github.com/anthropics/claude-cookbooks">anthropics/claude-cookbooks</a></td>
-<td>官方 API 用法 cookbook，非 Claude Code 專用，但工具呼叫模式可參考</td>
-<td>52,810★，最後 push 2026-09-18，MIT</td>
-<td>適合想直接用 API 而非 Claude Code 的讀者</td>
-</tr>
-<tr>
-<td><code>claude-api</code> skill 的 <code>prompt-audit</code> 子指令（用法 <code>/claude-api prompt-audit</code>）</td>
-<td>檢查專案裡的 skill、CLAUDE.md、系統提示詞與工具描述，找出為舊模型寫、對新模型已經多餘或有害的寫法（例如當年為了觸發不足而加的強調語氣、一步一步照做的腳本），產出報告（附 <code>檔案:行號</code>、理由與信心等級）和一份建議 diff</td>
-<td>Claude Code 內建，不用另外安裝（2026-09-25 在 Claude Code 2.1.282 查證）</td>
-<td>預設只提建議、不直接改檔，要在指令裡明講要套用才會動檔案；低信心的項目只列在報告裡，不放進 diff。官方介紹見 Anthropic 部落格[2]；完整規則在 skill 內附的 <code>shared/prompt-audit.md</code></td>
-</tr>
-<tr>
-<td><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev">feature-dev</a>（官方 marketplace）</td>
-<td>七階段功能開發：先了解需求、探索程式碼、問清細節、設計架構，再實作、審查、總結。過程中會平行派 2 到 3 個 code-explorer、2 到 3 個 code-architect、3 個 code-reviewer agent（三種都設 <code>model: sonnet</code>）</td>
-<td>隨官方 marketplace 更新（repo 37,534★，Apache-2.0，2026-10-08 查證）</td>
-<td>一次功能開發會派出七到九個 subagent，用量跟著增加；小改動不必走完七階段。已經習慣「先規劃、做完另外驗收」的人，流程大致重疊</td>
-</tr>
-<tr>
-<td><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design">frontend-design</a>（官方 marketplace）</td>
-<td>做前端時的視覺設計指引。README 寫目標是 "avoid generic AI aesthetics"；SKILL.md 本身講的是美感方向、字型，以及 "making choices that don't read as templated defaults"</td>
-<td>同上（2026-10-08 查證）</td>
-<td>只有一個 skill，沒有 hook、agent 或指令，風險面小。跟第 5 節的 UI UX Pro Max、Impeccable 同類，三個挑一個裝；想先試的話從這個開始，官方出品、內容最少</td>
-</tr>
-<tr>
-<td><a href="https://code.claude.com/docs/en/plugins/mods/overview">Claude Code Mods</a>（官方文件）</td>
-<td>一種新的 plugin：內容是 JavaScript／TypeScript 函式，跑在 Claude Code 程序裡。能畫側邊面板與輸入框上方的提示帶、加一個不經過 Claude 回合就執行的 <code>/指令</code>、旁觀或改寫工具呼叫</td>
-<td>預設開啟：終端機 v2.1.287 起，Desktop app v2.1.286 起[3]（2026-10-08 查證）</td>
-<td>裝第三方 mod 前先讀官方的風險清單：mod 能讀寫你帳號碰得到的檔案、讀環境變數裡的 API key、在權限提示出現前替你核准工具呼叫、用你的方案呼叫模型，而且官方寫明 "Mods aren't sandboxed."。不用執行就能先看它會做什麼：把 repo 抓下來，對資料夾跑 <code>claude plugin validate</code>，看輸出的 <code>hooks:</code> 與 <code>calls:</code> 兩行。VS Code 擴充套件與 <code>claude -p</code> 也會跑 mod 的函式，只是看不到它畫的介面</td>
-</tr>
-<tr>
-<td><code>cc-plugin-you-should-know</code>（Claude Code 內建 mod，功能名稱 You should know）</td>
-<td>Claude 做較長的任務時，另外跑一個側邊 agent，發現你可能漏看的事，就在輸入框上方提示</td>
-<td>2.1.287 加入，預設關閉，用 <code>/plugin enable cc-plugin-you-should-know@builtin</code> 開啟；changelog 註明 "for first-party sessions with telemetry on"（2026-10-08 查證）</td>
-<td>官方文件沒寫這個側邊 agent 會用掉多少額度</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="4-mcp">4. MCP</h2>
-<p>MCP 的協定原理、安裝步驟、scope 與 OAuth 設定，還有 Windows 上的踩坑實錄，都寫在專篇<a href="mcp.html">MCP 入門與實戰</a>，這裡不重複，只列那篇沒收的項目：下表兩個是推薦項目，另外三個要帳號的搜尋與爬取服務放在本節最後。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">為什麼值得知道</th>
-<th class="col-w">維護狀態（截至 2026-09-19）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a></td>
-<td>用 Chrome DevTools Protocol 讓代理檢查效能、console、網路請求，比純截圖驗收更深入</td>
-<td>52,288★，最後 push 2026-09-18，Apache-2.0</td>
-</tr>
-<tr>
-<td><a href="https://github.com/modelcontextprotocol/inspector">modelcontextprotocol/inspector</a></td>
-<td>官方除錯／視覺化工具，裝任何 MCP server 之前先用這個看它實際會呼叫哪些方法，等於幫第 1 節「安裝前審查」的第 2 步省力</td>
-<td>10,913★，最後 push 2026-09-19，license 未標註</td>
-</tr>
-</tbody>
-</table></div>
-<p><a href="mcp.html#9-推薦清單">MCP 入門與實戰第 9 節</a>已經收了 <code>upstash/context7</code>、<code>microsoft/playwright-mcp</code>、<code>github/github-mcp-server</code> 三個常用項目，這裡不重複列。另外 <code>MarkusPfundstein/mcp-obsidian</code>（透過 Obsidian Local REST API plugin 讀寫 vault）功能對 Obsidian 使用者很直接，但需要常駐 Obsidian 並在本機開一個 REST API port，屬於「功能對得上、但曝險面要自己權衡」的項目，不列入前兩項推薦。</p>
-<h3 id="網頁搜尋與爬取">網頁搜尋與爬取</h3>
-<p>Claude Code 內建 WebSearch、WebFetch，一般查資料用不到下面這幾個；需要指定搜尋引擎、整站爬取，或抓社群、電商等平台資料時再考慮。三個的完整功能都要註冊帳號。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">費用與注意事項</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/brave/brave-search-mcp-server">brave/brave-search-mcp-server</a></td>
-<td>Brave 搜尋引擎的官方 MCP</td>
-<td>1,488★，最後 push 2026-10-05，MIT</td>
-<td>需要 Brave Search API key（<code>BRAVE_API_KEY</code>），到 brave.com/search/api 申請並選方案。README 沒寫價格，自己去官網看</td>
-</tr>
-<tr>
-<td><a href="https://github.com/firecrawl/firecrawl-mcp-server">firecrawl/firecrawl-mcp-server</a></td>
-<td>網頁抓取、搜尋、整站爬取</td>
-<td>7,569★，最後 push 2026-10-08，MIT</td>
-<td>用 npx 在本機跑要 <code>FIRECRAWL_API_KEY</code>；官方託管版的 scrape、search、parse 不用 key 但有速率限制，crawl、map、agent 仍要 key。按 credits 計費、有免費方案，價格會變，以官方定價頁為準</td>
-</tr>
-<tr>
-<td><a href="https://github.com/socialcrawl/mcp">socialcrawl/mcp</a></td>
-<td>社群、電商、求職等多種平台資料 API 的 MCP</td>
-<td>26★，最後 push 2026-10-08，MIT</td>
-<td>註冊送 100 點免費 credits，實際查資料才扣點（standard 1 點、advanced 5 點、premium 10 點），查文件類的工具不用 key。星數很少、repo 2026-04 才建立，成熟度要自己評估</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="5-社群-skill-與-plugin">5. 社群 Skill 與 Plugin</h2>
-<h3 id="一般用途">一般用途</h3>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（截至 2026-09-19）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/blader/humanizer">blader/humanizer</a></td>
-<td>去 AI 感改寫，依 Wikipedia〈Signs of AI writing〉整理的判準</td>
-<td>約 5.0 萬★，MIT，最後更新 2026-09-06</td>
-<td>本站作者實際在用，中英文都適用</td>
-</tr>
-<tr>
-<td><a href="https://github.com/forrestchang/andrej-karpathy-skills">forrestchang/andrej-karpathy-skills</a></td>
-<td>減少 LLM 寫程式時的過度工程化，強調外科手術式小改動與可驗證的完成標準</td>
-<td>約 21.4 萬★，license 欄位為空（使用前自行確認），最後更新 2026-04-20</td>
-<td>本站作者實際在用</td>
-</tr>
-<tr>
-<td><a href="https://github.com/wshobson/agents">wshobson/agents</a></td>
-<td>跨 Claude Code／Codex／Cursor／OpenCode／Copilot 的多用途 plugin marketplace，agent／skill／command 種類齊全</td>
-<td>39,789★，最後 push 2026-09-19，MIT</td>
-<td>規模大，建議先挑單一 agent／skill 讀過再裝，不要整包信任</td>
-</tr>
-<tr>
-<td><a href="https://github.com/github/spec-kit">github/spec-kit</a></td>
-<td>GitHub 官方的 Spec-Driven Development 工具包，把「先出規格再執行」流程化</td>
-<td>137,848★，最後 push 2026-09-18，MIT</td>
-<td>跟「先出規格、再交給執行者」這種分工方式同構，即使不整套裝，讀它怎麼把規格寫成可驗證的格式也有參考價值</td>
-</tr>
-<tr>
-<td><a href="https://github.com/Fission-AI/OpenSpec">Fission-AI/OpenSpec</a></td>
-<td>另一個規格驅動開發（SDD）工具：寫程式前先跟 AI 對齊提案、規格、設計與任務清單，每項變更各自一個資料夾</td>
-<td>70,307★，最後 push 2026-09-23，MIT（2026-09-25 查證）</td>
-<td>npm 套件 <code>@fission-ai/openspec</code>，全域安裝一次；每個專案各自執行 <code>openspec init</code>，會建立 <code>openspec/</code> 資料夾，並在 <code>.claude/</code> 加上 skill 與 slash command（例如 <code>/opsx:propose</code>）。跟上一列 spec-kit 定位相近，挑一個用就好；官方 README 的安裝指令用 <code>@latest</code>，照第 1 節第 4 步改成鎖定版本</td>
-</tr>
-<tr>
-<td><a href="https://github.com/stablyai/orca">stablyai/orca</a>（官網 <a href="https://onorca.dev">onorca.dev</a>）</td>
-<td>本機桌面 app（macOS／Windows／Linux），讓 Claude Code、Codex、OpenCode 等 CLI agent 各在自己的 git worktree 平行跑，集中在一個畫面監看；另有手機 app，可以看進度、收完成通知、補一句追問</td>
-<td>77,922★，最後 push 2026-09-25，MIT（2026-09-25 查證）</td>
-<td>它不是模型，跑的是你自己已經登入的 CLI（官方文件原文：bring your own Claude, Codex, or OpenCode subscription），用量照算在你自己的訂閱，不會替你省額度。「不同 session 之間直接傳遞 context」在官方討論區 <a href="https://github.com/stablyai/orca/discussions/681">#681</a> 是以提案（Ideas 分類）出現，README 沒有宣稱已經做到；維護者 2026-05-05 在同一串回覆已加入實驗性的 Agent Orchestration，官方文件寫明要先到 Settings → Experimental 開啟，做法是在 agent 之間傳任務規格和訊息，不是把整段對話 context 搬過去。打包版預設會送匿名使用統計，可以關掉（見官方 telemetry 文件）。repo 2026-03 才建立，半年累積近 7.8 萬★，照第 1 節的原則，星數不能當成審查過</td>
-</tr>
-<tr>
-<td><a href="https://github.com/kepano/obsidian-skills">kepano/obsidian-skills</a></td>
-<td>教 agent 寫 Obsidian 的檔案格式，含六個 skill：obsidian-markdown、obsidian-bases、json-canvas、obsidian-cli、defuddle、knap</td>
-<td>49,989★，最後 push 2026-09-15，MIT（2026-10-24 查證，對照 LICENSE 原文）</td>
-<td>目錄裡只有 SKILL.md、參考用的 .md 和 plugin 設定 JSON，沒有腳本。安裝用 <code>/plugin marketplace add kepano/obsidian-skills</code>，再 <code>/plugin install obsidian@obsidian-skills</code>；marketplace 安裝不會鎖版本，照第 1 節第 4 步自己處理</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="整套開發工作流">整套開發工作流</h3>
-<p>這類 skill 集會接管「怎麼規劃、怎麼執行、怎麼驗收」的整個流程，兩套擇一，不要同時裝。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
-<td>brainstorming、writing-plans、executing-plans、test-driven-development、subagent-driven-development 等 15 個 skill 組成的開發流程</td>
-<td>296,615★，最後 push 2026-10-08，MIT</td>
-<td>已上架官方 plugin marketplace（<code>/plugin install superpowers@claude-plugins-official</code>），但內容是第三方寫的。裝了之後，開新對話、<code>/clear</code>、compact 之後，都會由 SessionStart hook 把 using-superpowers 這份 skill 全文注入對話；自己已經有開場注入的 hook 或一套規劃與驗收規則的話，兩邊的指示可能互相打架。brainstorming 的可選視覺功能預設從作者網站載入 logo，網址帶著 Superpowers 的版本號，設環境變數 <code>SUPERPOWERS_DISABLE_TELEMETRY</code> 可關</td>
-</tr>
-<tr>
-<td><a href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills</a></td>
-<td>工程實務 skill 集，README 原文 "Production-grade engineering skills for AI coding agents."，附 /spec、/plan、/build、/test、/review、/ship 等 9 個指令</td>
-<td>103,215★，最後 push 2026-10-03，MIT</td>
-<td>把資深工程師的工作流程與品質關卡寫成 skill，適合想看「一套完整流程長什麼樣」的人先讀再挑</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="前端設計">前端設計</h3>
-<p>跟第 3 節官方的 frontend-design 同類，三個挑一個裝。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a></td>
-<td>附一份本機可搜尋的設計資料庫：79 種 UI 風格（README 註明其中 50 種啟用）、192 組配色、74 組字型搭配、25 種圖表、22 種技術棧</td>
-<td>134,004★，最後 push 2026-10-08，MIT</td>
-<td>沒有 hook。核心搜尋在本機；附帶的取背景圖腳本會連 Pexels，生 logo 的腳本要 Gemini 等服務的 API key，用到那些功能才會跑</td>
-</tr>
-<tr>
-<td><a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a></td>
-<td>設計語言加指令，README 原文 "1 skill, 24 commands, live browser iteration, and 59 deterministic detector rules for AI-generated frontend design."</td>
-<td>78,497★，最後 push 2026-10-07，Apache-2.0</td>
-<td>有 hook：<code>npx impeccable install</code> 會詢問要不要裝設計檢查 hook，預設是要。Claude Code 寫進 <code>.claude/settings.local.json</code>，之後每次編輯 UI 檔都跑偵測；第一次觸發時可能下載偵測引擎到 <code>~/.impeccable/bin/</code>。不想讓它改設定，安裝時選否</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="省-token">省 token</h3>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a></td>
-<td>一份 SKILL.md，要 agent 只寫任務需要的程式碼。README 特別寫 "The rule was never "fewest tokens.""，驗證、錯誤處理、安全與無障礙都不能省</td>
-<td>158,184★，最後 push 2026-10-08，MIT</td>
-<td>README 的 -53% 程式碼、-45% token 等數字，是作者自己在 Claude Code 跑 39 個任務的 benchmark，屬作者自報。方向跟上面的 karpathy-skills 相近</td>
-</tr>
-<tr>
-<td><a href="https://github.com/JuliusBrussee/caveman">JuliusBrussee/caveman</a></td>
-<td>讓 agent 用「原始人式」短句回答，減少輸出 token；README 現在主打的是另一個 proxy 功能</td>
-<td>110,511★，最後 push 2026-10-08，Apache-2.0</td>
-<td>README 開頭的 "33.2% fewer input tokens" 是 proxy 省下的輸入 token，不是說話風格的效果。說話風格的部分，README 自己的十題測試：直接叫模型 "Answer concisely." 輸出 4,334 個 token，<code>/caveman</code> 4,119，<code>/ultracave</code> 2,693，README 也寫 <code>/caveman</code> 在中位數上只比單純叫它簡潔多省 3%。說話風格這部分只省輸出，用量大頭在讀檔與上下文的人，從這裡省得有限</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="程式碼庫知識圖譜">程式碼庫知識圖譜</h3>
-<p>把整個專案轉成圖譜，讓 agent 查圖譜而不是一直 grep。手上沒有大型程式碼庫的話用不到，要接手陌生的大 repo 時再看。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a></td>
-<td>把專案裡的程式碼、文件、PDF、圖片、影片轉成可查詢的知識圖譜</td>
-<td>124,848★，最後 push 2026-10-07，Apache-2.0</td>
-<td>先裝 Python CLI（<code>uv tool install graphifyy</code>，套件名多一個 y），再用 <code>graphify install</code> 註冊成 skill。程式碼用 tree-sitter 在本機解析，不需 API key、不外傳；文件、PDF、圖片會送給你用的 AI 助手模型做語意抽取。README 開頭推的 graphify.com 是另一個商業雲端服務，用這個 repo 不需要它</td>
-</tr>
-<tr>
-<td><a href="https://github.com/Egonex-AI/Understand-Anything">Egonex-AI/Understand-Anything</a></td>
-<td>Claude Code plugin，用多個 agent 分析整個專案，產生可互動的知識圖譜儀表板</td>
-<td>85,581★，最後 push 2026-10-06，MIT</td>
-<td>原本在 Lum1104 帳號下，已轉到 Egonex-AI 組織，舊網址會自動導向。第一次 <code>/understand</code> 會分析整個專案，README 提醒大專案很耗 token；依 README 推得，分析時程式碼內容會經過你用的 coding agent 的模型；也可以改接 Ollama 等本機模型。做好的圖譜只要有 Node.js 就能開，不需要 LLM 或 API key</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="學術研究工作流">學術研究工作流</h3>
-<p>這五個是用 Claude Code 做學術研究的整套設定。規則量大，建議挑個別做法參考，不要整包裝進自己的專案。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">值得借的做法與注意事項</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/ericluo04/claude-academic-workflow">ericluo04/claude-academic-workflow</a></td>
-<td>20 個 skill，涵蓋讀論文、文獻回顧、預先登記、投稿回覆，以及 did、iv、rdd、synthetic-control 等研究設計</td>
-<td>25★，最後 push 2026-10-07，MIT（LICENSE 文末多一段致謝聲明，GitHub 因此顯示 NOASSERTION）</td>
-<td><code>bibcheck</code> 逐筆比對 <code>.bib</code> 與正式書目資料，抓年份錯、作者錯與 AI 編造的條目；<code>referee-response</code> 寫審查回覆信時，每一處宣稱的修改都先在稿件裡找到原文再標位置。README 註明 <code>review-paper</code> 不能拿來審別人的投稿</td>
-</tr>
-<tr>
-<td><a href="https://github.com/flonat/flonat-research">flonat/flonat-research</a></td>
-<td>87 個 skill、15 個 agent、18 條規則、3 個 hook 的大型研究設定，Claude Code 與 Codex 都能用</td>
-<td>146★，最後 push 2026-09-29，MIT</td>
-<td><code>code-paper-auditor</code> agent 會把論文裡每個數字對回產生它的程式碼與輸出檔。舊名 <code>claude-research</code>，網路上可能還有舊連結</td>
-</tr>
-<tr>
-<td><a href="https://github.com/gallantlab/literature-review-toolkit">gallantlab/literature-review-toolkit</a></td>
-<td>讓 agent 照一份 <code>PLAYBOOK.md</code> 做文獻回顧的腳本組，需要 Python 3 與 xlsxwriter、python-docx</td>
-<td>18★，最後 push 2026-10-08，MIT</td>
-<td>可以裝成 Claude Code plugin；不裝的話，在請求裡點名那份 playbook 就好。README 寫明大部分程式碼與文件是 Claude 寫的</td>
-</tr>
-<tr>
-<td><a href="https://github.com/debug-zhuweijian/ai-research-toolkit">debug-zhuweijian/ai-research-toolkit</a></td>
-<td>分七階段（找文獻、處理、分析、寫作、知識管理、簡報、流程串接）的研究工具組，串 paper-search、zotero、arxiv-latex、MinerU 等 MCP</td>
-<td>15★，最後 push 2026-06-14，MIT</td>
-<td>四個月沒更新。部分 MCP 預設用智譜 BigModel；MinerU 那條可能走 OpenXLab 的雲端 API，PDF 會不會上傳要自己確認</td>
-</tr>
-<tr>
-<td><a href="https://github.com/foundry-works/foundry-research">foundry-works/foundry-research</a></td>
-<td>Claude Code plugin，用 10 個 subagent 跑 Acquire → Read → Synthesize → Verify → Revise 五階段，產出研究報告</td>
-<td>4★，最後 push 2026-05-05，MIT</td>
-<td>README 一處寫 9 個、另一處寫 10 個 subagent，agents 資料夾實際是 10 個。跑一份報告會讀 20 到 30 篇全文 PDF，token 用量大</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="資安">資安</h3>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（截至 2026-10-24）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/cloudflare/security-audit-skill">cloudflare/security-audit-skill</a></td>
-<td>對程式碼庫做資安稽核的 skill，分六階段：偵察、找漏洞、候選驗證、結構化輸出、獨立驗證、報告，各階段用隔離的 agent</td>
-<td>42,441★，最後 push 2026-09-14，MIT</td>
-<td>預設是指引模式，明確要求才跑完整稽核。要實際執行目標程式碼來驗證時，需要作業系統層級的沙箱，沒有的話線索會停在 <code>needs_validation</code>。用大量平行 agent，以 agent 呼叫次數計 budget，token 用量大；驗證腳本需要 Node.js。README 寫單次執行約找到多次執行總和一半的漏洞，所以跑一次沒報東西不代表乾淨。安裝指令 <code>npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit</code> 不鎖版本，照第 1 節第 4 步處理。只讀過 README、SKILL.md 與 LICENSE，沒實跑，<code>.cjs</code> 驗證腳本沒逐行讀</td>
-</tr>
-<tr>
-<td><a href="https://github.com/trufflesecurity/trufflehog">trufflesecurity/trufflehog</a></td>
-<td>掃 Git repo、檔案系統等來源裡外洩的密鑰（API key、密碼），分類超過 800 種</td>
-<td>28,676★，最後 push 2026-10-24，AGPL-3.0（依 LICENSE 原文，GNU Affero General Public License Version 3）</td>
-<td>驗證功能會拿找到的密鑰實際向對應的服務確認是否仍有效（例如 AWS 的 <code>GetCallerIdentity</code>），結果分 verified、unverified、unknown，所以掃描時密鑰會被送去那些服務。README 的範例是 <code>trufflehog git https://github.com/trufflesecurity/test_keys --results=verified</code>，掃本機 repo 時把網址換成 <code>file://</code> 路徑；網路上舊教學常見的 <code>--only-verified</code> 沒出現在現行 README。掃本機 repo 時會先複製到暫存資料夾（README 說明是為了防範 CVE-2025-41390），<code>--trust-local-git-config</code> 可略過。只讀過 README 與 LICENSE，沒實跑，沒讀原始碼</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="畫圖類-skill-審查筆記">畫圖類 skill 審查筆記</h3>
-<p>以下四個是本站作者實際審查過原始碼、且經過第二輪獨立複核（換模型重新判斷，不是同一次審查自己再看一次）的畫圖類 skill。四者的觸發時機會互相衝突（都想搶「畫個流程圖／架構圖」這類請求），<strong>同時只裝一個效果最好</strong>，裝多個反而會有搶觸發的問題。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">Repo</th>
-<th class="col-w">功能</th>
-<th class="col-w">複核後判定</th>
-<th class="col-w">關鍵發現</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td>
-<td>40 種編輯風格架構／流程／資料圖，輸出單一自包含 HTML；可從 drawio／Mermaid／Excalidraw 匯入重繪</td>
-<td>了解行為後可裝</td>
-<td>會建立設定目錄、改寫自己的樣式指南、在專案裡寫一個標記檔、抓外部網站——但文件裡每一項都寫明「先徵得使用者同意」，首次使用會停下來問設定。靜態掃描器曾對它回報最高風險等級，但複核後確認那次是<strong>掃描本身沒有跑完</strong>（多數檔案還沒掃就先觸發執行限制），不是真的查出高風險內容；掃描器誤判 HTML 裡的排版順序註解為藏在圖裡的指令，也是同一次事件裡的另一個誤判</td>
-</tr>
-<tr>
-<td><a href="https://github.com/fredrick84823/fstack">fredrick84823/fstack</a>（僅 <code>skills/understanding/ascii</code> 子技能）</td>
-<td>中英混排的等寬字元圖，核心是用「顯示寬度」而非「字元數」算欄寬，解決中文字在等寬字型佔兩欄的對齊問題</td>
-<td>可裝</td>
-<td>四個裡風險面最小：稽核腳本只依賴 Python 標準函式庫，沒有對外部檔案或網路的相依；官方安裝法會把整個 repo 其餘 30 幾個技能一起裝進來，其中幾個會碰網路／外部帳號，建議只手動複製這一個子目錄</td>
-</tr>
-<tr>
-<td><a href="https://github.com/jasnell/opencode-skill-ascii-art-diagrams">jasnell/opencode-skill-ascii-art-diagrams</a></td>
-<td>強制「規劃→畫圖→驗證」三階段流程的純 ASCII 圖，附機械化稽核腳本（檢查禁用字元、接點對齊、框寬一致）</td>
-<td>可裝，但觸發語氣很強勢</td>
-<td>說明文字寫「必須在畫任何 ASCII 圖之前載入」，會蓋過上一項 fstack 的觸發權；不處理中文顯示寬度，中英混排時一樣會對齊失敗</td>
-</tr>
-<tr>
-<td><a href="https://github.com/HelioFernandes404/ascii-diagrams-skill">HelioFernandes404/ascii-diagrams-skill</a></td>
-<td>基於一篇 CHI'24 論文分析真實 ASCII 圖整理出的 7 類樣式參考庫</td>
-<td>內容乾淨，鎖版本手動複製即可裝，但目前輸給上一項</td>
-<td>只有說明文件，沒有任何可執行腳本，風險面最小；輸的原因是<strong>品質</strong>不是安全——它沒有像 jasnell 那樣的稽核腳本，對不對齊全靠模型自己判斷。它自己 README 建議的一鍵安裝指令沒有鎖版本，屬於供應鏈風險，改用鎖定 commit 的手動複製可以繞開</td>
-</tr>
-</tbody>
-</table></div>
-<div class="admonition note">
-<p class="admonition-title">作者自己的決定：目前四個都先不裝</p>
-<p>本站作者評估完後決定暫緩安裝，等真的需要時再照官方 plugin 方式裝最新版本，裝完再跟審查當時看過的版本比對差異——這是因為 <code>diagram-design</code> 這類會自我改寫內容的 skill，裝了之後版本會一直漂移，審查結果沒辦法一次定終身，重新核對比一次裝完就不管更划算。這不是說這四個不能裝，只是提醒：畫圖類 skill 挑一個裝、裝之前照第 1 節的步驟自己審一次，比照抄這張表的結論更可靠。</p>
-</div>
-<h2 id="6-學習資源">6. 學習資源</h2>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">內容</th>
-<th class="col-w">維護狀態（截至 2026-09-19）</th>
-<th class="col-w">適合誰</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/hesreallyhim/awesome-claude-code">hesreallyhim/awesome-claude-code</a></td>
-<td>手工精選的 Claude Code 資源清單，公認的入口清單</td>
-<td>54,285★，最後 push 2026-09-19，license NOASSERTION</td>
-<td>想看比本頁更全的清單時的第一站</td>
-</tr>
-<tr>
-<td><a href="https://github.com/VoltAgent/awesome-agent-skills">VoltAgent/awesome-agent-skills</a></td>
-<td>1000＋ agent skill 精選集，跨 Claude Code／Codex／Gemini CLI／Cursor</td>
-<td>34,581★，最後 push 2026-09-15，MIT</td>
-<td>找特定領域 skill 時的搜尋起點，裝之前仍要照第 1 節逐一審查</td>
-</tr>
-<tr>
-<td><a href="https://github.com/bojieli/ai-agent-book">bojieli/ai-agent-book</a></td>
-<td>中文 AI Agent 原理書＋程式碼，涵蓋多代理系統設計的常見陷阱（例如同模型多樣本輸出容易同質化、不能當獨立意見）</td>
-<td>48,561★，最後 push 2026-09-19，Apache-2.0</td>
-<td>想懂原理而不只是會用工具的中文讀者</td>
-</tr>
-<tr>
-<td><a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a></td>
-<td>從零拆解 Claude Code 底層運作原理的教學型迷你 harness</td>
-<td>77,152★，最後 push 2026-08-26，MIT</td>
-<td>想知其所以然、不滿足於「照著設定檔抄」的讀者</td>
-</tr>
-<tr>
-<td><a href="https://github.com/datawhalechina/hello-agents">datawhalechina/hello-agents</a></td>
-<td>中文「從零構建智能體」教程，補 agent 通論知識</td>
-<td>79,806★，最後 push 2026-09-18，license NOASSERTION</td>
-<td>跟上一項互補：一個講 Claude Code 本身，一個講 agent 通論；license 未標註，讀沒問題，要重製內容先自己確認</td>
-</tr>
-<tr>
-<td><a href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">WenyuChiou/awesome-agentic-ai-zh</a></td>
-<td>繁中／英／簡中三語的 agentic AI 學習地圖，240＋ 精選資源</td>
-<td>7,084★，最後 push 2026-09-19，MIT</td>
-<td>對台灣讀者最友善的延伸閱讀入口</td>
-</tr>
-<tr>
-<td><a href="https://github.com/clayzhang-TW/claude-academic-workflow-zh">clayzhang-TW/claude-academic-workflow-zh</a></td>
-<td>中文學術寫作＋Claude 工作流整理</td>
-<td>74★，最後 push 2026-09-03，license NOASSERTION</td>
-<td>跟本站「用 Claude 做學術工作流」的定位最接近，適合交叉參考寫法；規模小、license 未標註，不建議未經自己審視就直接套用其規則</td>
-</tr>
-<tr>
-<td><a href="https://github.com/ComposioHQ/awesome-claude-skills">ComposioHQ/awesome-claude-skills</a></td>
-<td>Claude skill 清單，根目錄也直接收了約 30 個 skill 資料夾（artifacts-builder、mcp-builder、webapp-testing 等）</td>
-<td>76,699★，最後 push 2026-09-18（2026-10-08 查證）</td>
-<td>找 skill 時的另一個入口。README 宣稱 Apache-2.0，但 repo 沒有 LICENSE 檔，README 也說各 skill 授權不同，用之前逐個確認</td>
-</tr>
-<tr>
-<td><a href="https://github.com/the911fund/skill-of-skills">the911fund/skill-of-skills</a>（網站 <a href="https://skills.911fund.io">skills.911fund.io</a>）</td>
-<td>自動更新的 AI coding 工具排行榜，收錄 skill、plugin、MCP server 等，依結構品質、星數成長、近期活躍度等訊號加權排名；README 由 GitHub Actions workflow 定時抓資料改寫，也可以接成 MCP server 查詢</td>
-<td>62★，最後 push 2026-09-25，MIT（2026-09-25 查證）</td>
-<td>想掃一輪「最近有哪些工具」時的查詢起點。它是目錄，不是可以安裝的 skill；排名是自動算出的分數，不是人工審查結論（例如它的「Best of the Best」目前就收了本頁第 9 節不推薦的 <code>affaan-m/ECC</code>），從這裡找到的項目，裝之前仍要照第 1 節逐一審查。星數不多</td>
-</tr>
-<tr>
-<td><a href="https://github.com/keyuchen21/agentic-engineering-handbook">keyuchen21/agentic-engineering-handbook</a></td>
-<td>英文的 agent 工程學習路線，分核心的 Phase 0–6（agent loop、MCP、context 與 skill、harness、coding agent、evals 與安全），另加進階的 Phase 7（agent 訓練與搜尋）<sup id="fnref:fresh1"><a class="footnote-ref" href="#fn:fresh1">1</a></sup>，每個階段列「先讀」「再讀」與一個實作練習，收錄 206 篇 OpenAI、Anthropic、Google 官方文章與社群資源<sup id="fnref:fresh2"><a class="footnote-ref" href="#fn:fresh2">2</a></sup></td>
-<td>348★，最後 push 2026-09-22，MIT（2026-09-25 查證；內容描述 2026-10-05 更新）</td>
-<td>想有系統補官方文章時當閱讀清單用。本體是連結整理，Phase 0 的教學改寫自 <code>shareAI-lab/mini-claude-code</code>（README 有註明）。README 標的最後更新日是 2026-10-04，之後出的文章要自己補<sup id="fnref:fresh3"><a class="footnote-ref" href="#fn:fresh3">3</a></sup></td>
-</tr>
-<tr>
-<td><a href="https://github.com/amitshekhariitbhu/ai-system-design">amitshekhariitbhu/ai-system-design</a></td>
-<td>英文的 LLM、RAG 與 AI agent 系統設計長篇教學，涵蓋推論伺服器、快取、路由、向量資料庫與 context 管理；〈Caching in AI〉分別解釋 KV Cache、Prompt Cache、Semantic Cache、Embedding Cache，提醒固定內容放在 prompt 開頭以便重用前綴</td>
-<td>623★，最後 push 2026-10-03，Apache-2.0（2026-10-03 查證）</td>
-<td>想懂 prompt cache 為什麼沒命中、或準備 AI 系統設計面試的人，可當閱讀資料。repo 2026-09-25 才建立；作者是 Outcome School 創辦人，README 宣傳自家課程，延伸閱讀連結多導向自家部落格</td>
-</tr>
-<tr>
-<td><a href="https://github.com/VectifyAI/PageIndex">VectifyAI/PageIndex</a></td>
-<td>不用向量資料庫的 RAG：先把長文件建成樹狀目錄索引，再讓模型沿著索引推理找內容；<code>pip install -U pageindex</code></td>
-<td>39,586★，最後 push 2026-10-23，MIT（2026-10-24 查證）</td>
-<td>想比較向量檢索以外做法的人。只讀過說明，沒實跑。範例需要 <code>OPENAI_API_KEY</code>；README 另列用 Claude 訂閱的做法，<code>pip install -U "pageindex[claude]"</code>，模型名稱前加 <code>claude-code/</code>。本機版針對文字型 PDF，掃描檔要用它的雲端服務。README 裡的索引成本、準確度與 FinanceBench 98.7% 都是作者自報</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="7-簡報影片與圖表">7. 簡報、影片與圖表</h2>
-<p>這幾個都是讓 coding agent 寫程式碼產出視覺成品：簡報是 React 元件，影片是逐幀渲染的網頁，圖是單檔 HTML。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/open-slide/open-slide">open-slide/open-slide</a>（官網 <a href="https://open-slide.dev">open-slide.dev</a>）</td>
-<td>給 coding agent 用的網頁簡報框架：每頁是 1920×1080 的 React 元件，可匯出靜態 HTML、PDF 與可編輯的 PPTX。內建 Claude Code skill，可以在 dev server 點元素留言，再用 <code>/apply-comments</code> 讓 agent 照留言改</td>
-<td>9,083★，最後 push 2026-10-08，MIT；<code>@open-slide/core</code> 2.0.1（2026-09-27）</td>
-<td>原本在 <code>1weiho/open-slide</code>，已轉到 open-slide 組織。PPTX 是把頁面轉成原生文字方塊、形狀與圖片，版面不保證跟瀏覽器一模一樣。CLI 與 core 套件的原始碼沒有 postinstall，也查不到分析或遙測程式碼；會連 npm registry 檢查新版（沒找到關閉選項），svgl 與 Google Fonts 是 dev server 的代理路由，看路由設計應該是用到 logo、字型挑選時才連。dev server 沒加 <code>--host</code> 時，啟動畫面會提示 "use --host to expose"，預設只在本機（依 Vite 的預設行為推得）。SECURITY.md 還是 GitHub 範本，沒有漏洞通報管道。跟 Marp 這類 Markdown 投影片是兩條路線</td>
-</tr>
-<tr>
-<td><a href="https://github.com/remotion-dev/remotion">remotion-dev/remotion</a>（給 agent 的說明：<a href="https://www.remotion.dev/docs/ai/coding-agents">Prompting videos with coding agents</a>）</td>
-<td>用 React 寫影片，一幀一幀渲染。官方原文 "Remotion works well with coding agents such as Claude Code, Codex, Kimi Code and OpenCode."</td>
-<td>62,483★，最後 push 2026-10-08；自訂的 Remotion License，GitHub 顯示 NOASSERTION</td>
-<td>不是 OSI 開源授權。依 2026-10-08 的 LICENSE.md：個人、3 人以下的營利組織、非營利組織可以免費用（含商用），其他公司要買 Company License；LICENSE 也預告 5.0 版授權會小幅調整</td>
-</tr>
-<tr>
-<td><a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a></td>
-<td>把 HTML、CSS、媒體與可逐幀定位的動畫渲染成結果固定的 MP4，README 原文 "Write HTML. Render video. Built for agents."</td>
-<td>58,931★，最後 push 2026-10-08，Apache-2.0</td>
-<td>需要 Node.js 22 以上與 FFmpeg。README 寫沒有按次渲染費，也沒有商用門檻。版本更新很快（2026-10-08 已是 v0.8.141）</td>
-</tr>
-<tr>
-<td><a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a></td>
-<td>把想理解、規劃或分享的東西做成可互動的單檔 HTML 圖：架構圖、流程圖、時序圖、資料流等，可匯出 PNG</td>
-<td>79,661★，最後 push 2026-10-08，MIT</td>
-<td>以 skill 安裝（<code>npx skills add tt-a1i/archify -g</code>），這條指令不鎖版本，照第 1 節第 4 步自己處理。產出的 HTML 寄給別人，對方不用裝任何東西就能開。會定期抓一份固定的版本清單來提醒更新，README 寫伺服器收不到版本、專案資料與提示內容，設 <code>ARCHIFY_UPDATE_CHECK_DISABLED=1</code> 可關。觸發時機可能跟第 5 節的畫圖類 skill 重疊，挑一個裝</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="8-本機語音轉錄與本機模型">8. 本機語音轉錄與本機模型</h2>
-<p>錄音、訪談這類資料不想送上雲端時，可以全程在自己電腦處理。README 寫「完全離線」不代表沒有遙測，下表的網路行為是讀原始碼確認的，第一次用建議先斷網試。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">網路行為與注意事項</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/kaixxx/noScribe">kaixxx/noScribe</a>（官網 <a href="https://noscribe.de">noscribe.de</a>）</td>
-<td>訪談逐字稿，README 原文 "It runs completely locally on your computer"</td>
-<td>2,190★，最後 push 2026-10-06，GPL-3.0</td>
-<td>程式碼裡看到的網路請求只有連 GitHub 查有沒有新版，把 <code>config.yml</code> 的 <code>check_for_update</code> 改成 false 就關掉了（README 沒寫，看程式碼得知）。第一次使用會不會另外下載模型沒查</td>
-</tr>
-<tr>
-<td><a href="https://github.com/chidiwilliams/buzz">chidiwilliams/buzz</a></td>
-<td>一般用途的語音轉文字桌面 App，支援 Vulkan，內顯也能加速</td>
-<td>21,882★，最後 push 2026-10-02，MIT</td>
-<td>預設送使用統計到 PostHog：每次啟動送出版本、語系、作業系統與 CPU 架構，附一組隨機安裝編號；程式碼裡只看到這一個事件，不含錄音內容。只能用環境變數 <code>BUZZ_DISABLE_TELEMETRY</code> 關（設任何值都會停用），設定畫面沒有開關，README 也沒提，寫在官方文件的 Preferences 頁。啟動時另外會查新版，1.4.5 起可用 <code>BUZZ_DISABLE_UPDATE_CHECK</code> 關。Windows 安裝檔沒有簽章</td>
-</tr>
-<tr>
-<td><a href="https://github.com/Zackriya-Solutions/meetily">Zackriya-Solutions/meetily</a></td>
-<td>會議記錄：本機轉錄，再產生摘要</td>
-<td>31,534★，最後 push 2026-09-15，MIT</td>
-<td>使用統計預設關閉，要自己到設定開。摘要可以選 Ollama（本機），也可以接 Claude、Groq、OpenRouter、OpenAI 等雲端服務；README 寫 "No data ever leaves your computer"，但摘要選了雲端模型，逐字稿就會送到那家。另有付費 PRO 版</td>
-</tr>
-<tr>
-<td><a href="https://github.com/thewh1teagle/vibe">thewh1teagle/vibe</a></td>
-<td>離線轉錄桌面 App，也能接 Ollama 做摘要</td>
-<td>7,719★，最後 push 2026-10-06，MIT</td>
-<td>README 寫 "no data ever leaves your device"，但使用統計（Aptabase）預設開啟，官方發行版建置時有放入統計金鑰，所以下載的安裝檔預設會送（依原始碼與建置設定推得，沒有實裝驗證），設定的隱私頁可以關。送的內容有隨機安裝編號、App 與作業系統版本、檔案副檔名、音檔長度，失敗時含完整錯誤訊息</td>
-</tr>
-<tr>
-<td><a href="https://github.com/WEIFENG2333/VideoCaptioner">WEIFENG2333/VideoCaptioner</a></td>
-<td>影片字幕：語音辨識、翻譯、上字幕</td>
-<td>16,185★，最後 push 2026-09-12，GPL-3.0</td>
-<td>免設定就能用的免費辨識引擎 <code>bijian</code>、<code>jianying</code>，看原始碼是把音訊上傳到 Bilibili 必剪與字節跳動剪映的雲端服務，README 沒有這項提醒。私人錄音可以考慮 README 列的 <code>faster-whisper</code> 或 <code>whisper-cpp</code> 引擎，但這兩個是否全程在本機，沒有追程式碼確認，第一次用請先斷網試</td>
-</tr>
-</tbody>
-</table></div>
-<p>noScribe 與 VideoCaptioner 是 GPL-3.0：自己安裝使用沒有影響；要散布含它們程式碼的專案，就要依 GPL 釋出原始碼。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">項目</th>
-<th class="col-w">用途</th>
-<th class="col-w">維護狀態（2026-10-08 查證）</th>
-<th class="col-w">備註</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/ollama/ollama">ollama/ollama</a></td>
-<td>本機跑開源模型的命令列工具與 API 服務</td>
-<td>182,567★，最後 push 2026-10-08，MIT；最新 v0.40.1（2026-10-07）</td>
-<td>預設在 <code>127.0.0.1:11434</code> 提供 API，方便讓腳本或其他程式串接。GGUF 模型主要由內建的 llama.cpp 引擎執行；Apple Silicon 上另有 MLX 引擎，跑 safetensors 格式的模型</td>
-</tr>
-<tr>
-<td><a href="https://lmstudio.ai">LM Studio</a>（閉源）</td>
-<td>有圖形介面的本機模型 App，可以直接搜尋、下載 Hugging Face 上的模型</td>
-<td>閉源，沒有 repo 數據；使用條款版本日期 2026-08-23</td>
-<td>在 Mac、Windows、Linux 上用 llama.cpp 執行，Apple Silicon 另支援 MLX。MoE 模型可以在進階載入設定把專家權重放到 CPU（2025-08 的 v0.3.23 加入，選項名 "Force Model Expert Weights onto CPU"），顯示卡記憶體不夠時有用。官方 2025-07 宣布個人與工作使用都免費；現行條款寫部分功能可能收費</td>
-</tr>
-</tbody>
-</table></div>
-<p>兩個可以並用：Ollama 給程式串接，LM Studio 拿來試新模型、調載入設定。</p>
-<h2 id="9-看起來很熱門但我們不推薦的">9. 看起來很熱門，但我們不推薦的</h2>
-<ul>
-<li><strong>一鍵裝進十幾個 AI 工具設定目錄的合集</strong>：這類 repo（例如 <code>affaan-m/ECC</code>、<code>msitarzewski/agency-agents</code>）的共通模式是安裝腳本會同時寫入 <code>.claude</code>／<code>.codex</code>／<code>.cursor</code>／<code>.gemini</code> 等一整排工具的設定目錄，還帶有會自動執行的 hooks，甚至要求裝一個「自動更新」的常駐程式。內容量大到不可能真的逐條審查完，等於直接違背第 1 節「先讀完再裝」的基本原則；「一次信任、持續自動更新、跨十幾個工具寫入」這種架構本身就是不必要的攻擊面，即使沒查到具體的惡意行為也一樣。這兩者的星數成長速度相對於功能範疇明顯偏快，值得對星數本身保持懷疑。</li>
-<li><strong>系統提示詞洩漏合集</strong>——網路上流傳的一批 repo，內容是透過技術手段從其他商業 AI 產品「萃取」出來的系統提示詞。這類內容通常不是原廠授權公開的，維護者自己的授權條款只涵蓋他們的彙編排版工作，不代表洩漏內容本身可以自由使用；多數被萃取的產品服務條款也明文禁止這種萃取與散布。公開推薦這類資源等於間接為「洩漏他人系統提示詞」背書，有著作權與服務條款的灰色地帶風險，所以這裡不列名稱、不附連結。</li>
-</ul>
 <h2 id="資料來源">資料來源</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -720,39 +131,14 @@
 <tbody>
 <tr>
 <td>[1]</td>
-<td>Six Million (Suspected) Fake Stars on GitHub（arXiv 2412.13459，ICSE '26）</td>
+<td>Six Million (Suspected) Fake Stars on GitHub（arXiv 2412.13459）</td>
 <td><a href="https://arxiv.org/abs/2412.13459">https://arxiv.org/abs/2412.13459</a></td>
-</tr>
-<tr>
-<td>[2]</td>
-<td>Reducing cost and improving performance with Claude Platform（Anthropic 部落格，2026-09-08，介紹 <code>/claude-api prompt-audit</code>）</td>
-<td><a href="https://claude.com/blog/reducing-cost-and-improving-performance-with-claude-platform">https://claude.com/blog/reducing-cost-and-improving-performance-with-claude-platform</a></td>
-</tr>
-<tr>
-<td>[3]</td>
-<td>Mods overview（Claude Code 官方文件，2026-10-08 查證，當時版本 v2.1.294）</td>
-<td><a href="https://code.claude.com/docs/en/plugins/mods/overview">https://code.claude.com/docs/en/plugins/mods/overview</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>stars／最後 push 日期除另有標註外，均為 2026-09-19 用 GitHub API（<code>gh api repos/&lt;owner&gt;/&lt;repo&gt;</code>）即時查證的快照。2026-09-25 補入的 OpenSpec、Orca、skill-of-skills 三列，stars 與最後 push 用 <a href="https://ungh.cc">ungh.cc</a> 的公開 GitHub 查詢 API（<code>/repos/&lt;owner&gt;/&lt;repo&gt;</code>）查，並跟 shields.io 的星數徽章交叉比對；license 對照 repo 裡的 LICENSE 檔。2026-10-03 補入的 ai-system-design 1 項，stars、最後 push 與建立日期用 <a href="https://api.github.com/repos/amitshekhariitbhu/ai-system-design">GitHub 公開 API</a> 即時查證；license 對照 repo 裡的 LICENSE 檔，內容與限制對照 README 原文及其中的連結。2026-10-08 補入的各列與第 7、8 節，stars、最後 push 與建立日期用 GitHub API（<code>gh api repos/&lt;owner&gt;/&lt;repo&gt;</code>）即時查證，license 對照 repo 裡的 LICENSE 檔；功能說明對照 README 原文；網路行為、hook 與遙測另外讀了 repo 裡的程式碼確認，README 沒寫、只從程式碼得知的地方會註明；Claude Code Mods 與 You should know 對照官方文件與 changelog；LM Studio 對照官方文件、部落格與使用條款頁。2026-10-24 補入的 obsidian-skills、security-audit-skill、trufflehog、PageIndex 四列，stars、最後 push 用 GitHub API 即時查證，license 對照 repo 裡的 LICENSE 檔，功能說明對照 README（security-audit-skill 與 obsidian-skills 另讀了 SKILL.md）；四項都沒有實跑。</p>
 <p>延伸：<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>｜<a href="mcp.html">MCP 入門與實戰</a>｜<a href="skill-build.html">把教材做成 SKILL</a></p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:fresh1">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://github.com/keyuchen21/agentic-engineering-handbook">https://github.com/keyuchen21/agentic-engineering-handbook</a>&#160;<a class="footnote-backref" href="#fnref:fresh1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh2">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://github.com/keyuchen21/agentic-engineering-handbook">https://github.com/keyuchen21/agentic-engineering-handbook</a>&#160;<a class="footnote-backref" href="#fnref:fresh2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh3">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://github.com/keyuchen21/agentic-engineering-handbook">https://github.com/keyuchen21/agentic-engineering-handbook</a>&#160;<a class="footnote-backref" href="#fnref:fresh3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
 </article>
-<nav class="pager"><a class="prev" href="mcp.html">← MCP 入門與實戰</a><a class="next" href="harness.html">把 AI 代理的工作環境設計得可靠 →</a></nav>
+<nav class="pager"><a class="prev" href="mcp.html">← MCP 入門與實戰</a><a class="next" href="claude-codex.html">Claude Code + Codex 協作 →</a></nav>
 <footer class="foot">
 <p>這是個人整理筆記，不是官方文件；工具與方案變動很快，請以官方最新說明為準。</p>
 <p><a href="../pages/about.html">關於這個網站</a>　·　<a href="https://github.com/wayhong0928/ai-agent-notes">GitHub</a></p>
@@ -760,34 +146,24 @@
 </main>
 <aside class="toc" id="toc"><h2>本頁目錄</h2><div class="toc-body">
 <ul>
-<li><a href="#1-怎麼用這份清單">1. 怎麼用這份清單</a></li>
-<li><a href="#2-官方文件與-harness-文章">2. 官方文件與 harness 文章</a></li>
-<li><a href="#3-官方-skill-與-plugin">3. 官方 Skill 與 Plugin</a></li>
-<li><a href="#4-mcp">4. MCP</a><ul>
-<li><a href="#網頁搜尋與爬取">網頁搜尋與爬取</a></li>
+<li><a href="#1-星數不是品質保證">1. 星數不是品質保證</a></li>
+<li><a href="#2-安裝前的四個步驟">2. 安裝前的四個步驟</a></li>
+<li><a href="#3-審查時踩過的坑">3. 審查時踩過的坑</a><ul>
+<li><a href="#掃描器的分數不能直接當答案">掃描器的分數不能直接當答案</a></li>
+<li><a href="#寫完全離線不代表不會送資料出去">寫「完全離線」不代表不會送資料出去</a></li>
+<li><a href="#同類的工具只裝一個">同類的工具只裝一個</a></li>
+<li><a href="#裝的時候順手改了你的設定">裝的時候順手改了你的設定</a></li>
+<li><a href="#審查過的東西會變">審查過的東西會變</a></li>
 </ul>
 </li>
-<li><a href="#5-社群-skill-與-plugin">5. 社群 Skill 與 Plugin</a><ul>
-<li><a href="#一般用途">一般用途</a></li>
-<li><a href="#整套開發工作流">整套開發工作流</a></li>
-<li><a href="#前端設計">前端設計</a></li>
-<li><a href="#省-token">省 token</a></li>
-<li><a href="#程式碼庫知識圖譜">程式碼庫知識圖譜</a></li>
-<li><a href="#學術研究工作流">學術研究工作流</a></li>
-<li><a href="#資安">資安</a></li>
-<li><a href="#畫圖類-skill-審查筆記">畫圖類 skill 審查筆記</a></li>
-</ul>
-</li>
-<li><a href="#6-學習資源">6. 學習資源</a></li>
-<li><a href="#7-簡報影片與圖表">7. 簡報、影片與圖表</a></li>
-<li><a href="#8-本機語音轉錄與本機模型">8. 本機語音轉錄與本機模型</a></li>
-<li><a href="#9-看起來很熱門但我們不推薦的">9. 看起來很熱門，但我們不推薦的</a></li>
+<li><a href="#4-看起來很熱門但我們不推薦的">4. 看起來很熱門，但我們不推薦的</a></li>
+<li><a href="#5-值得讀的官方文章">5. 值得讀的官方文章</a></li>
 <li><a href="#資料來源">資料來源</a></li>
 </ul>
 </div>
 </aside>
 </div>
 <script src="../assets/site.js"></script>
-<script>(function(){var m={"1":"1-怎麼用這份清單","2-harness":"2-官方文件與-harness-文章","3-skill-plugin":"3-官方-skill-與-plugin","_1":"網頁搜尋與爬取","5-skill-plugin":"5-社群-skill-與-plugin","_2":"一般用途","_3":"整套開發工作流","_4":"前端設計","token":"省-token","_5":"程式碼庫知識圖譜","_6":"學術研究工作流","skill":"畫圖類-skill-審查筆記","6":"6-學習資源","7":"7-簡報影片與圖表","8":"8-本機語音轉錄與本機模型","9":"9-看起來很熱門但我們不推薦的","_7":"資料來源"};function f(){var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]&&!document.getElementById(h)){var n=m[h];history.replaceState(null,"","#"+encodeURIComponent(n));var g=function(){var e=document.getElementById(n);if(e)e.scrollIntoView();};document.readyState==="complete"?g():addEventListener("load",g);}}f();addEventListener("hashchange",f);})();</script>
+<script>(function(){var m={"1":"2-安裝前的四個步驟","2-harness":"5-值得讀的官方文章","9":"4-看起來很熱門但我們不推薦的","_7":"資料來源","1-怎麼用這份清單":"2-安裝前的四個步驟","2-官方文件與-harness-文章":"5-值得讀的官方文章","9-看起來很熱門但我們不推薦的":"4-看起來很熱門但我們不推薦的"};function f(){var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]&&!document.getElementById(h)){var n=m[h];history.replaceState(null,"","#"+encodeURIComponent(n));var g=function(){var e=document.getElementById(n);if(e)e.scrollIntoView();};document.readyState==="complete"?g():addEventListener("load",g);}}f();addEventListener("hashchange",f);})();</script>
 </body>
 </html>

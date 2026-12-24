@@ -1,62 +1,14 @@
 [
  {
-  "slug": "tools-compare",
-  "title": "AI 介面比較總表",
-  "desc": "Claude Code、Claude Chat、Claude Desktop、Codex、ChatGPT Desktop 一張表看懂",
-  "section": "先搞懂工具"
- },
- {
-  "slug": "free-tier",
-  "title": "免付費區",
-  "desc": "不付錢也做得到的 AI 輔助工作流程",
-  "section": "先搞懂工具"
- },
- {
-  "slug": "paid-tier",
-  "title": "付費區",
-  "desc": "需要 Pro 以上或 Claude Code／Codex 才能做到的功能",
-  "section": "先搞懂工具"
- },
- {
-  "slug": "projects",
-  "title": "Projects 功能",
-  "desc": "舊版知識庫、新版 beta、Claude Code 本機專案，三種「Projects」分清楚",
-  "section": "先搞懂工具"
- },
- {
   "slug": "agent-basics",
   "title": "AI Agent 怎麼運作",
-  "desc": "代理迴圈、工具呼叫與上下文",
+  "desc": "代理迴圈、上下文視窗，以及為什麼動手前要先 commit",
   "section": "AI Agent 原理"
  },
  {
   "slug": "extensions",
   "title": "SKILL、Plugin、MCP 與 Subagent",
-  "desc": "四種擴充機制各自解決什麼問題",
-  "section": "AI Agent 原理"
- },
- {
-  "slug": "mods",
-  "title": "Mods：在 Claude Code 裡加自己的功能",
-  "desc": "事件、hook 與 mods API 怎麼運作，以 TODO 側欄當實例",
-  "section": "AI Agent 原理"
- },
- {
-  "slug": "subagent",
-  "title": "Subagent 入門與實戰",
-  "desc": "frontmatter 全欄位、background／isolation: worktree 實際行為、SendMessage 續問、多代理成本",
-  "section": "AI Agent 原理"
- },
- {
-  "slug": "mcp",
-  "title": "MCP 入門與實戰",
-  "desc": "五分鐘裝好第一個、scope／OAuth 怎麼選、Windows 踩坑實錄",
-  "section": "AI Agent 原理"
- },
- {
-  "slug": "tools-catalog",
-  "title": "好用工具清單",
-  "desc": "精選審查過的官方文章、skill、plugin、MCP 與學習資源",
+  "desc": "六種擴充機制各自解決什麼問題、常見誤用",
   "section": "AI Agent 原理"
  },
  {
@@ -66,9 +18,21 @@
   "section": "AI Agent 原理"
  },
  {
+  "slug": "mcp",
+  "title": "MCP 入門與實戰",
+  "desc": "MCP 是什麼、scope 怎麼選、安裝前看什麼、Windows 踩坑實錄",
+  "section": "AI Agent 原理"
+ },
+ {
+  "slug": "tools-catalog",
+  "title": "裝第三方工具前怎麼看",
+  "desc": "審查 SKILL、plugin、MCP 的步驟，和實際踩過的坑",
+  "section": "AI Agent 原理"
+ },
+ {
   "slug": "claude-codex",
   "title": "Claude Code + Codex 協作",
-  "desc": "官方 plugin、直接呼叫 CLI、Cowork 的現況",
+  "desc": "為什麼要兩個 agent 分工、怎麼分、踩過的坑",
   "section": "實戰協作"
  },
  {
@@ -80,13 +44,7 @@
  {
   "slug": "claude-code-obsidian",
   "title": "Claude Code 接上 Obsidian",
-  "desc": "四條路徑、官方 CLI 與 MCP 的取捨",
-  "section": "實戰協作"
- },
- {
-  "slug": "claude-code-cowork",
-  "title": "Claude Code + Cowork 並用",
-  "desc": "帳號現況判斷、檔案交接工作流程、Dispatch 現況",
+  "desc": "直接開 vault 資料夾，再用官方 CLI 補改名和搬檔",
   "section": "實戰協作"
  },
  {
@@ -110,49 +68,25 @@
  {
   "slug": "official-config",
   "title": "Claude Code 設定總覽",
-  "desc": "CLAUDE.md、rules、settings、權限怎麼寫",
-  "section": "官方建議設定"
- },
- {
-  "slug": "hooks-subagents",
-  "title": "Hooks 與 Subagent 設定",
-  "desc": "自動化檢查與子代理定義",
-  "section": "官方建議設定"
+  "desc": "CLAUDE.md 放在哪、怎麼寫，沒照做時怎麼查",
+  "section": "設定與隔離"
  },
  {
   "slug": "session-handoff",
   "title": "跨 session 接力：session_log",
   "desc": "讓下一個對話接得上進度",
-  "section": "官方建議設定"
- },
- {
-  "slug": "checkpoints-rewind",
-  "title": "Checkpoints 與 /rewind：哪些能復原、哪些不能",
-  "desc": "退回改壞的檔案與對話，以及要靠 Git 的情況",
-  "section": "官方建議設定"
- },
- {
-  "slug": "commands-cheatsheet",
-  "title": "新手指令速查",
-  "desc": "依工作情境分組的斜線指令，含 /model、/effort、/compact",
-  "section": "官方建議設定"
+  "section": "設定與隔離"
  },
  {
   "slug": "wsl2-isolation",
   "title": "WSL2 當隔離環境",
   "desc": "WSL2 跟 Windows 的邊界、實驗用 distro、備份與還原",
-  "section": "隔離與沙箱"
- },
- {
-  "slug": "agent-sandbox",
-  "title": "Coding agent 沙箱：Claude Code 與 Codex",
-  "desc": "/sandbox 與 Codex 沙箱怎麼裝、各層擋什麼、裝完怎麼確認",
-  "section": "隔離與沙箱"
+  "section": "設定與隔離"
  },
  {
   "slug": "about",
   "title": "關於這個網站",
-  "desc": "定位、查證原則與更新紀錄",
+  "desc": "定位與更新紀錄",
   "section": "關於"
  }
 ]

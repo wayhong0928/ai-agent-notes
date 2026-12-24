@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SKILL、Plugin、MCP 與 Subagent｜AI Agent 筆記</title>
-<meta name="description" content="四種擴充機制各自解決什麼問題">
+<meta name="description" content="六種擴充機制各自解決什麼問題、常見誤用">
 <link rel="canonical" href="https://wayhong0928.github.io/ai-agent-notes/pages/extensions.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128218;</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -17,117 +17,92 @@
 <a class="brand" href="../index.html"><span class="brand-mark">◈</span><span class="brand-text">AI Agent</span></a>
 <div class="navsearch"><input type="search" id="navfilter" placeholder="篩選頁面…" aria-label="篩選頁面"></div>
 <a class="navread" href="../reading.html">閱讀追蹤</a>
-<div class="navsec"><h2>先搞懂工具</h2><ul>
-<li><a href="../pages/tools-compare.html" data-title="AI 介面比較總表" data-slug="tools-compare" data-updated="1791384637">AI 介面比較總表</a></li>
-<li><a href="../pages/free-tier.html" data-title="免付費區" data-slug="free-tier" data-updated="1791616480">免付費區</a></li>
-<li><a href="../pages/paid-tier.html" data-title="付費區" data-slug="paid-tier" data-updated="1791622926">付費區</a></li>
-<li><a href="../pages/projects.html" data-title="Projects 功能" data-slug="projects" data-updated="1791265294">Projects 功能</a></li>
-</ul></div>
 <div class="navsec"><h2>AI Agent 原理</h2><ul>
-<li><a href="../pages/agent-basics.html" data-title="AI Agent 怎麼運作" data-slug="agent-basics" data-updated="1792214180">AI Agent 怎麼運作</a></li>
-<li class="active"><a href="../pages/extensions.html" data-title="SKILL、Plugin、MCP 與 Subagent" data-slug="extensions" data-updated="1792809640">SKILL、Plugin、MCP 與 Subagent</a></li>
-<li><a href="../pages/mods.html" data-title="Mods：在 Claude Code 裡加自己的功能" data-slug="mods" data-updated="1792809640">Mods：在 Claude Code 裡加自己的功能</a></li>
-<li><a href="../pages/subagent.html" data-title="Subagent 入門與實戰" data-slug="subagent" data-updated="1792809640">Subagent 入門與實戰</a></li>
-<li><a href="../pages/mcp.html" data-title="MCP 入門與實戰" data-slug="mcp" data-updated="1792809640">MCP 入門與實戰</a></li>
-<li><a href="../pages/tools-catalog.html" data-title="好用工具清單" data-slug="tools-catalog" data-updated="1792820195">好用工具清單</a></li>
-<li><a href="../pages/harness.html" data-title="把 AI 代理的工作環境設計得可靠" data-slug="harness" data-updated="1792214180">把 AI 代理的工作環境設計得可靠</a></li>
+<li><a href="../pages/agent-basics.html" data-title="AI Agent 怎麼運作" data-slug="agent-basics" data-updated="1798081472">AI Agent 怎麼運作</a></li>
+<li class="active"><a href="../pages/extensions.html" data-title="SKILL、Plugin、MCP 與 Subagent" data-slug="extensions" data-updated="1798081472">SKILL、Plugin、MCP 與 Subagent</a></li>
+<li><a href="../pages/harness.html" data-title="把 AI 代理的工作環境設計得可靠" data-slug="harness" data-updated="1798081472">把 AI 代理的工作環境設計得可靠</a></li>
+<li><a href="../pages/mcp.html" data-title="MCP 入門與實戰" data-slug="mcp" data-updated="1798081472">MCP 入門與實戰</a></li>
+<li><a href="../pages/tools-catalog.html" data-title="裝第三方工具前怎麼看" data-slug="tools-catalog" data-updated="1798081472">裝第三方工具前怎麼看</a></li>
 </ul></div>
 <div class="navsec"><h2>實戰協作</h2><ul>
-<li><a href="../pages/claude-codex.html" data-title="Claude Code + Codex 協作" data-slug="claude-codex" data-updated="1791265294">Claude Code + Codex 協作</a></li>
-<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1798077112">把教材做成 SKILL</a></li>
-<li><a href="../pages/claude-code-obsidian.html" data-title="Claude Code 接上 Obsidian" data-slug="claude-code-obsidian" data-updated="1791352825">Claude Code 接上 Obsidian</a></li>
-<li><a href="../pages/claude-code-cowork.html" data-title="Claude Code + Cowork 並用" data-slug="claude-code-cowork" data-updated="1791352825">Claude Code + Cowork 並用</a></li>
+<li><a href="../pages/claude-codex.html" data-title="Claude Code + Codex 協作" data-slug="claude-codex" data-updated="1798081472">Claude Code + Codex 協作</a></li>
+<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1798081472">把教材做成 SKILL</a></li>
+<li><a href="../pages/claude-code-obsidian.html" data-title="Claude Code 接上 Obsidian" data-slug="claude-code-obsidian" data-updated="1798081472">Claude Code 接上 Obsidian</a></li>
 </ul></div>
 <div class="navsec"><h2>軟體開發流程 SDLC</h2><ul>
-<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1798077112">SDLC 與流程模型</a></li>
-<li><a href="../pages/dev-practices.html" data-title="開發實踐：TDD、BDD、DDD 與 SDD" data-slug="dev-practices" data-updated="1789655763">開發實踐：TDD、BDD、DDD 與 SDD</a></li>
-<li><a href="../pages/sdlc-ai-agent.html" data-title="AI 代理時代的 SDLC" data-slug="sdlc-ai-agent" data-updated="1790340239">AI 代理時代的 SDLC</a></li>
+<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1798081472">SDLC 與流程模型</a></li>
+<li><a href="../pages/dev-practices.html" data-title="開發實踐：TDD、BDD、DDD 與 SDD" data-slug="dev-practices" data-updated="1798081472">開發實踐：TDD、BDD、DDD 與 SDD</a></li>
+<li><a href="../pages/sdlc-ai-agent.html" data-title="AI 代理時代的 SDLC" data-slug="sdlc-ai-agent" data-updated="1798081472">AI 代理時代的 SDLC</a></li>
 </ul></div>
-<div class="navsec"><h2>官方建議設定</h2><ul>
-<li><a href="../pages/official-config.html" data-title="Claude Code 設定總覽" data-slug="official-config" data-updated="1792820195">Claude Code 設定總覽</a></li>
-<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1798077112">Hooks 與 Subagent 設定</a></li>
-<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1798077112">跨 session 接力：session_log</a></li>
-<li><a href="../pages/checkpoints-rewind.html" data-title="Checkpoints 與 /rewind：哪些能復原、哪些不能" data-slug="checkpoints-rewind" data-updated="1792820195">Checkpoints 與 /rewind：哪些能復原、哪些不能</a></li>
-<li><a href="../pages/commands-cheatsheet.html" data-title="新手指令速查" data-slug="commands-cheatsheet" data-updated="1792820195">新手指令速查</a></li>
-</ul></div>
-<div class="navsec"><h2>隔離與沙箱</h2><ul>
-<li><a href="../pages/wsl2-isolation.html" data-title="WSL2 當隔離環境" data-slug="wsl2-isolation" data-updated="1791632038">WSL2 當隔離環境</a></li>
-<li><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1798077112">Coding agent 沙箱：Claude Code 與 Codex</a></li>
+<div class="navsec"><h2>設定與隔離</h2><ul>
+<li><a href="../pages/official-config.html" data-title="Claude Code 設定總覽" data-slug="official-config" data-updated="1798081472">Claude Code 設定總覽</a></li>
+<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1798081472">跨 session 接力：session_log</a></li>
+<li><a href="../pages/wsl2-isolation.html" data-title="WSL2 當隔離環境" data-slug="wsl2-isolation" data-updated="1798081472">WSL2 當隔離環境</a></li>
 </ul></div>
 <div class="navsec"><h2>關於</h2><ul>
-<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1798077112">關於這個網站</a></li>
+<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1798081472">關於這個網站</a></li>
 </ul></div>
 </nav>
 <div class="wrap">
 <main id="main">
 <p class="crumb"><a href="../index.html">首頁</a> ／ AI Agent 原理</p>
 <div class="admonition warning"><p class="admonition-title">這個站已停止定期更新</p><p>方案、版本、指令和設定可能已經改了，照著做之前先看官方文件。</p></div>
-<article class="doc" data-updated="1792809640">
+<article class="doc" data-updated="1798081472">
 <h1>SKILL、Plugin、MCP 與 Subagent</h1>
-<p class='lede'>四種擴充機制各自解決什麼問題</p>
+<p class='lede'>六種擴充機制各自解決什麼問題、常見誤用</p>
 <blockquote>
-<p>查證日期：2026-10-19（SKILL 在 Claude Code 的細節）；其餘 2026-10-05。方案與功能變動快，請以官方最新說明為準。</p>
+<p>查證日期：2026-12-24。</p>
 </blockquote>
-<p>看懂<a href="agent-basics.html">代理迴圈</a>之後，下一個常見的卡點是：SKILL、Plugin、MCP、Subagent、Hooks，這幾個詞經常混著用，但它們解決的問題完全不同。這頁先用一張精簡的支援矩陣對照六種擴充機制，再逐一給解決什麼問題、最小範例跟常見誤用，最後給一份「該用哪一種」的決策清單。</p>
-<h2 id="一六種機制支援矩陣">一、六種機制支援矩陣</h2>
-<p>「✅」代表官方文件明確查證到支援；「⚠️」代表有限制、有條件，或官方文件本身說法不一致；「❌」代表官方文件裡沒有查到對應機制，不是本站主觀認定不支援。Claude.ai 一欄把 Chat（一般對話）與 Cowork（本機或雲端 VM 裡的知識工作代理）合併標示，因為官方文件裡這兩者能碰到的機制常常不一樣，差異細節與完整來源標記在下方「一之二」逐項說明。</p>
+<p>看懂<a href="agent-basics.html">代理迴圈</a>之後，下一個常見的卡點是 SKILL、Plugin、MCP、Subagent、Hooks 這幾個詞經常混著用，但它們解決的問題完全不同。這頁先用一張表對照六種擴充機制，再逐一講用途跟常見誤用，最後給一份「該用哪一種」的決策清單。設定範例以 Claude Code 為準，Codex 也有對應的六種機制，放的位置和寫法不同。</p>
+<h2 id="一六種機制各解決什麼問題">一、六種機制各解決什麼問題</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
 <th class="col-w">機制</th>
-<th class="col-w" style="text-align: center;">Claude Code</th>
-<th style="text-align: center;">Codex</th>
-<th class="col-w" style="text-align: center;">Claude.ai（Chat／Cowork）</th>
+<th class="col-w">解決什麼</th>
+<th class="col-w">什麼時候載入</th>
+<th class="col-w">放在哪（Claude Code）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CLAUDE.md／AGENTS.md</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">⚠️近似機制</td>
+<td>讓代理每次啟動都知道專案的事實與規矩，不用每次重講</td>
+<td>啟動時整份載入，全程留著</td>
+<td>專案根目錄，或 <code>~/.claude/</code></td>
 </tr>
 <tr>
 <td>SKILL</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">✅需開code exec</td>
+<td>把會重複用到的程序、檢查清單變成隨需載入的知識</td>
+<td>判斷相關，或你手動叫用時</td>
+<td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td>
 </tr>
 <tr>
 <td>MCP</td>
-<td style="text-align: center;">✅本機＋遠端</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">⚠️僅遠端</td>
+<td>讓代理連上外部工具與資料，例如文獻庫、資料庫、雲端硬碟</td>
+<td>要用某個工具時才載入細節</td>
+<td><code>.mcp.json</code>，或 <code>~/.claude.json</code></td>
 </tr>
 <tr>
 <td>Subagent</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">⚠️僅Cowork</td>
+<td>把一件事交給另一個獨立的對話去做，只收回摘要</td>
+<td>委派時另開一份上下文</td>
+<td><code>.claude/agents/</code></td>
 </tr>
 <tr>
 <td>Plugin</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">⚠️部分元件僅Cowork<sup id="fnref:fresh1"><a class="footnote-ref" href="#fn:fresh1">1</a></sup></td>
+<td>把上面幾種打包，方便安裝和分享</td>
+<td>安裝後在啟動時載入元件</td>
+<td>自己的資料夾，內含 <code>.claude-plugin/plugin.json</code></td>
 </tr>
 <tr>
 <td>Hooks</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;">⚠️僅Cowork執行</td>
+<td>在固定時間點一定會執行的檢查或動作</td>
+<td>事件發生時</td>
+<td><code>.claude/settings.json</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="一之二每種機制解決什麼問題什麼時候載入放在哪裡">一之二、每種機制解決什麼問題、什麼時候載入、放在哪裡</h2>
-<ul>
-<li><strong>CLAUDE.md／AGENTS.md</strong>：解決「讓代理每次啟動都知道專案的事實與規矩，不用每次重講一遍」；啟動時整份載入，全程留在上下文裡；放在專案根目錄或 <code>~/.claude/</code>（Claude Code），<code>~/.codex/</code>＋專案路徑逐層（Codex）。Claude Code 讀 <code>CLAUDE.md</code>[1]（v2.1.277 起，2026-09-18，專案完全沒有 CLAUDE.md 時也會直接讀 AGENTS.md；有 CLAUDE.md 就跟以前一樣不讀，細節見<a href="official-config.html">Claude Code 設定總覽</a>[25]）；Codex 讀 <code>AGENTS.md</code>，逐層合併，越接近目前目錄優先權越高[2]；Claude.ai 沒有 CLAUDE.md 這個檔案機制，但 Projects 的 Project instructions 用途類似：都能讓一組指示套用到之後每一次對話，只是載入方式與作用範圍不同（Project instructions 是整個 Project 的設定，不是依檔案路徑逐層載入）；Cowork 另有跨 session 的 Global instructions，跟針對單一本機資料夾的 Folder instructions[15][16]。</li>
-<li><strong>SKILL</strong>：解決「把一套會重複用到的程序、檢查清單變成隨需載入的知識，不佔用平時的上下文」；只有 Claude 判斷相關、或使用者手動叫用時才載入完整內容；放在 <code>.claude/skills/&lt;name&gt;/SKILL.md</code>（專案或個人層）。Claude Code 支援[3]；Codex 遵循「open agent skills standard」[4]；Claude.ai 需另外開啟 code execution[5]。</li>
-<li><strong>MCP</strong>：解決「讓代理連上外部工具與資料（文獻庫、資料庫、雲端硬碟），不必自己捏造答案」；設定好之後，工具定義預設延後載入，代理實際要用某個工具時才載入細節[1]；放在 <code>.mcp.json</code>（專案層）／<code>~/.claude.json</code>（使用者層，Claude Code），<code>codex mcp</code> 管理（Codex）。Claude Code 支援本機＋遠端[6]；Codex「continues to support external MCP servers」[7]；Claude.ai 僅遠端 connector，Free 帳號限 1 個自訂連接[8]。</li>
-<li><strong>Subagent</strong>：解決「需要一個獨立、乾淨的視角處理某件事，不污染主線對話的上下文」；主線判斷該任務適合委派時，另開一個獨立上下文執行；放在 <code>.claude/agents/&lt;name&gt;.md</code>（Claude Code），<code>~/.codex/agents/</code> 或 <code>.codex/agents/</code> 的 TOML 檔（Codex）。Claude Code 支援[9]；Codex 支援[10]；Claude.ai 分開看：Cowork 官方公開有 sub-agent coordination，會把複雜工作拆成小任務、平行協調多個工作流；一般 Chat／Projects 查無使用者可自訂的通用 subagent 介面（Research 功能內部用 lead agent 加 subagents，但那是內部架構，不是使用者自己能設定的機制）[16][17][22]。</li>
-<li><strong>Plugin</strong>：解決「把 SKILL、Subagent、Hooks、MCP 設定打包成一個可安裝、可分享、可版控的單位」；安裝後在啟動時載入其中的元件；<code>.claude-plugin/plugin.json</code> 可省略（官方寫 manifest 是選用的），其餘元件目錄放在 plugin 根目錄（Claude Code）<sup id="fnref:fresh2"><a class="footnote-ref" href="#fn:fresh2">2</a></sup>，Codex／ChatGPT 共用「Plugins 目錄」發佈機制[11]。Claude Code 支援[11]；Codex 側的 skill 可打包成 plugin 發佈[4]；Claude.ai 官方文件目前說法已一致：<sup id="fnref:fresh3"><a class="footnote-ref" href="#fn:fresh3">3</a></sup>較新的 Help Center 文章說付費方案（Pro／Max／Team／Enterprise）可以在 Web Chat、Claude Desktop 的 Chat 分頁、Cowork 安裝並使用 plugin；官方 Cowork 開發文件現在也寫，安裝的 plugin 存在帳號裡，其中的 skills 與 connectors 在 Chat 也能用。<sup id="fnref:fresh4"><a class="footnote-ref" href="#fn:fresh4">4</a></sup>不過 plugin 裡包的 subagent 跟 hooks 只在 Cowork 執行，Chat 裡會顯示成灰階[17][18][19][20]。另外官方寫，含本機 MCP server 的 plugin 只能透過桌面版運作<sup id="fnref:fresh7"><a class="footnote-ref" href="#fn:fresh7">7</a></sup>。</li>
-<li><strong>Hooks</strong>：解決「把『一定要做到』的檢查變成機制強制執行，而不是寫在說明檔裡靠模型自己記得」；對應事件觸發時（例如編輯檔案前、session 結束時）自動執行；放在 <code>settings.json</code> 的 <code>hooks</code> 欄位（Claude Code），<code>hooks.json</code> 或 <code>config.toml</code> 的 <code>[hooks]</code>（Codex）。Claude Code 支援[12]；Codex「Hooks are an extensibility framework for Codex」[13]；Claude.ai 分開看：Cowork 可以執行 plugin 裡包的 hooks；一般 Chat 不執行，畫面上會顯示成灰階。Enterprise 另有一套「inference hooks」，是組織端把推論內容送去自己的端點做核准／拒絕政策判斷的合規機制，跟這裡講的生命週期 hooks 不是同一件事，一句話帶過即可[17][21]。</li>
-</ul>
 <figure class="diagram">
 <svg class="dg-wide" viewBox="0 0 700 312" role="img" aria-labelledby="dgex-w">
 <title id="dgex-w">Claude Code 裡六種機制生效的時間點。啟動時：CLAUDE.md 整份載入並全程留在上下文，Plugin 在啟動時載入其中的元件。用到時才載入：SKILL 在判斷相關或手動叫用時載入完整內容，MCP 要用某個工具時才載入細節，Subagent 在委派時另開獨立上下文。事件觸發時：Hooks 在編輯檔案前、session 結束時這類事件發生時自動執行。</title>
@@ -185,285 +160,51 @@
 <text class="dg-s" x="41" y="526">編輯檔案前、session 結束時</text>
 <text class="dg-s" x="41" y="542">這類事件發生就自動執行</text>
 </svg>
-<figcaption>Claude Code 裡六種機制生效的時間點，依上面逐項說明整理[1][3][9][11][12]。</figcaption>
+<figcaption>Claude Code 裡六種機制生效的時間點，依上表整理。</figcaption>
 </figure>
 
-<div class="admonition warning">
-<p class="admonition-title">2026-09-16 起：Chat／Cowork 的界線正在消失（Pro／Max 分階段推出中）</p>
-<p>上表把 Claude.ai 分成 Chat 與 Cowork 兩欄，是依官方文件目前的寫法整理的。但官方已公告兩者正在合併成同一個體驗：Pro／Max 帳號分階段收到（同方案帳號時間點也不同），收到之後不再有獨立 Cowork 模式可切換，上表裡「⚠️ 只在 Cowork 執行、Chat 裡顯示灰階」這類限制對這些帳號會失效，變成同一個對話視窗、能力視需要自動啟用。Free 官方說「即將推出」但目前尚未開始。Team 與 Enterprise 依 2026-10-05 更新的管理員說明頁，目前維持 chat 與 Cowork 分開<sup id="fnref:fresh8"><a class="footnote-ref" href="#fn:fresh8">8</a></sup>，Enterprise 變動前會提前至少 30 天通知。這些帳號適用的仍是上表原本的區分。查證來源與時程細節見 <a href="tools-compare.html">tools-compare.md</a> 開頭的說明 [23][24]。</p>
-</div>
-<h2 id="二每種機制的最小範例與常見誤用">二、每種機制的最小範例與常見誤用</h2>
+<h2 id="二每種機制的用途與常見誤用">二、每種機制的用途與常見誤用</h2>
 <h3 id="claudemdagentsmd專案事實與紅線">CLAUDE.md／AGENTS.md：專案事實與紅線</h3>
-<p>官方定義的分工是：「把 CLAUDE.md 當成你原本會重複解釋的內容寫下來」[1]。放事實，不是放程序；一旦某一段變成一套步驟而不是一條事實，就該搬進 SKILL。</p>
-<p>一個研究專案的骨架（<code>AGENTS.md</code> 換成 <code>CLAUDE.md</code> 一樣適用）：</p>
-<pre><code class="language-markdown"># 專案：資料分析報告
-
-## 這個資料夾是什麼
-- `data/raw/` 原始資料，禁止修改
-- `data/clean/` 清理後的資料
-- `scripts/` 分析腳本
-
-## 絕對不要做的事
-- 不要修改 `data/raw/` 底下的任何檔案
-- 不要生成任何沒有依據的統計數字，算不出來就說算不出來
-</code></pre>
-<p><strong>常見誤用</strong>：把「Claude 讀程式碼就能自己推得出的東西」也寫進去，或者把一套多步驟的檢查流程整段塞進 CLAUDE.md。官方的判斷標準很直接：拿掉這一行，模型會不會因此犯錯？答不出來的行，就是灌水，該刪或該搬進 SKILL[14]。</p>
+<p>這份說明檔放事實，例如哪個資料夾放原始資料、哪些檔案禁止修改。某一段變成一套步驟，就該搬進 SKILL。</p>
+<p><strong>常見誤用</strong>：把代理讀程式碼就能推得出的東西也寫進去。檔案越長，重要的規則越容易被忽略。怎麼取捨見 <a href="official-config.html">Claude Code 設定總覽</a>。</p>
 <h3 id="skill隨需載入的程序">SKILL：隨需載入的程序</h3>
-<p>一個 SKILL 就是一個資料夾裡的 <code>SKILL.md</code>，YAML frontmatter 必須從檔案第一行開始：</p>
+<p>一個 SKILL 就是一個資料夾裡的 <code>SKILL.md</code>，開頭用 <code>---</code> 圍起來的設定必須從檔案第一行開始：</p>
 <pre><code class="language-yaml">---
 name: check-broken-links
 description: 掃描專案裡所有 Markdown 連結，找出指向不存在檔案的失效連結。
   當使用者要求「檢查連結」「找失效連結」時使用。
 ---
 
-# 檢查失效連結
-
 對指定的目錄執行以下步驟：
 1. 搜尋所有 .md 檔案裡的連結語法
 2. 逐一比對連結目標是否存在
 3. 輸出表格：檔名、行號、連結文字、目標路徑、是否存在
 </code></pre>
-<p>呼叫方式預設來自資料夾名稱；frontmatter 有設 <code>name</code> 時，<code>/</code> 選單顯示與輸入的指令改用 <code>name</code>，資料夾名稱也一樣能叫用：<sup id="fnref:fresh5"><a class="footnote-ref" href="#fn:fresh5">5</a></sup>存在 <code>.claude/skills/check-broken-links/SKILL.md</code>，就用 <code>/check-broken-links</code> 叫用，或讓 Claude 依 <code>description</code> 自己判斷要不要用[3]。</p>
-<p><strong>常見誤用</strong>：把 <code>description</code> 寫得太籠統（例如只寫「檢查文件」），代理判斷不出什麼時候該用；或者把整份參考資料塞進 <code>SKILL.md</code> 本體，官方建議本體控制在 500 行以內，細節另外放進 <code>reference.md</code> 用連結引用，需要時才載入[3]。</p>
-<h4 id="skill-在-claude-code-的細節">SKILL 在 Claude Code 的細節</h4>
-<p><strong>放在哪，哪些 session 會載入</strong>[3]：</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">位置</th>
-<th class="col-w">路徑</th>
-<th class="col-w">誰會載入</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Personal</td>
-<td><code>~/.claude/skills/&lt;skill-name&gt;/SKILL.md</code></td>
-<td>這台電腦上你的所有專案，但 Cowork 和雲端 session 不載入</td>
-</tr>
-<tr>
-<td>Project</td>
-<td><code>.claude/skills/&lt;skill-name&gt;/SKILL.md</code></td>
-<td>這個 repo 的 session，commit 進去團隊也拿得到</td>
-</tr>
-<tr>
-<td>Nested</td>
-<td><code>&lt;subdir&gt;/.claude/skills/&lt;skill-name&gt;/SKILL.md</code></td>
-<td>從 <code>&lt;subdir&gt;</code> 或更下層啟動的 session；從上層啟動的話，Claude 處理那裡的檔案時才載入</td>
-</tr>
-<tr>
-<td>Additional directory</td>
-<td>用 <code>--add-dir</code> 加進來的目錄裡的 <code>.claude/skills/&lt;skill-name&gt;/SKILL.md</code></td>
-<td>那個 session</td>
-</tr>
-<tr>
-<td>Plugin</td>
-<td><code>&lt;plugin&gt;/skills/&lt;skill-name&gt;/SKILL.md</code></td>
-<td>啟用該 plugin 的地方，名稱變成 <code>/plugin-name:skill-name</code></td>
-</tr>
-<tr>
-<td>claude.ai 帳號</td>
-<td>你的 claude.ai 帳號啟用的 skill</td>
-<td>Cowork、雲端 session，以及用這個帳號登入的終端機 session</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>同名時誰贏</strong>：組織部署的 enterprise skill 勝過 personal，personal 勝過 project。例如 <code>~/.claude/skills/</code> 和專案的 <code>.claude/skills/</code> 都有 <code>deploy</code>，<code>/deploy</code> 跑的是 personal 那份。skill 跟 <code>.claude/commands/</code> 裡的檔案同名時，skill 勝；plugin 的 skill 有命名空間，兩邊都會載入[3]。</li>
-<li><strong>從子目錄啟動</strong>：Claude Code 會讀啟動目錄和它往上一直到 repo 根目錄的每個 <code>.claude/skills/</code>，所以從 <code>packages/frontend/</code> 啟動也拿得到根目錄的 skill。啟動目錄底下的 <code>.claude/skills/</code> 啟動時不載入，要等 Claude 第一次讀或改那個子目錄的檔案才載入，之後整個 session 都能用[3]。</li>
-<li><strong>改了不用重開</strong>：在 <code>~/.claude/skills/</code>、專案的 <code>.claude/skills/</code>，或 <code>--add-dir</code> 目錄裡的 <code>.claude/skills/</code> 新增、修改、刪除 skill，目前的 session 就會套用。session 開始時還不存在的最上層 skills 資料夾，要跑 <code>/reload-skills</code> 才讀得到[3]。</li>
-<li><strong>custom command 已併入 skill</strong>：<code>.claude/commands/deploy.md</code> 和 <code>.claude/skills/deploy/SKILL.md</code> 都會建立 <code>/deploy</code>，用起來一樣，舊的 command 檔照常能用。command 檔支援同樣的 frontmatter，<code>name</code> 和 <code>paths</code> 除外；新寫的官方建議用 skill，因為 skill 才能放附屬檔[3]。</li>
-</ul>
-<p><strong>誰能叫用</strong>：預設你和 Claude 都能叫用任何 skill[3]。兩個欄位可以收緊：</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">frontmatter</th>
-<th>你能叫用</th>
-<th class="col-w">Claude 能叫用</th>
-<th class="col-w">什麼時候進 context</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>（預設）</td>
-<td>能</td>
-<td>能</td>
-<td>說明一直在 context，叫用時載入全文</td>
-</tr>
-<tr>
-<td><code>disable-model-invocation: true</code></td>
-<td>能</td>
-<td>不會自己叫用</td>
-<td>說明不在 context，叫用時載入全文</td>
-</tr>
-<tr>
-<td><code>user-invocable: false</code></td>
-<td>不能</td>
-<td>能</td>
-<td>說明一直在 context，叫用時載入全文</td>
-</tr>
-</tbody>
-</table></div>
-<p>有副作用、想自己決定時機的流程（例如 <code>/commit</code>、<code>/deploy</code>）用 <code>disable-model-invocation: true</code>；不適合當指令的背景知識用 <code>user-invocable: false</code>[3]。要直接執行 skill，把名字放在訊息開頭，例如 <code>/deploy staging</code>；名字寫在一般文字後面，只代表允許 Claude 用它，不會直接執行[3]。</p>
-<p><strong>常用欄位</strong>（全部選填）[3]：</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">欄位</th>
-<th class="col-w">作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>description</code></td>
-<td>skill 做什麼、什麼時候用，Claude 靠它決定要不要套用。沒寫就拿內文第一個非空白行。跟 <code>when_to_use</code> 合計在 skill 清單裡只留 1,536 字元，最重要的用途放前面</td>
-</tr>
-<tr>
-<td><code>when_to_use</code></td>
-<td>補充什麼時候該叫用，例如觸發語句或範例請求，接在 <code>description</code> 後面，也算進 1,536 字元</td>
-</tr>
-<tr>
-<td><code>argument-hint</code></td>
-<td>自動完成時提示要給什麼參數，例如 <code>[issue-number]</code></td>
-</tr>
-<tr>
-<td><code>arguments</code></td>
-<td>具名參數，在內文用 <code>$name</code> 代入；整串參數用 <code>$ARGUMENTS</code>。帶了參數、內文卻沒有任何位置接，Claude Code 會在內文最後補一行 <code>ARGUMENTS: &lt;你輸入的內容&gt;</code></td>
-</tr>
-<tr>
-<td><code>allowed-tools</code></td>
-<td>叫用這個 skill 的那一回合，列出的工具不用問就能用，你送出下一則訊息就失效</td>
-</tr>
-<tr>
-<td><code>disallowed-tools</code></td>
-<td>這個 skill 作用期間，從可用工具裡拿掉的工具</td>
-</tr>
-<tr>
-<td><code>model</code>、<code>effort</code></td>
-<td>這個 skill 作用時改用的模型和 effort；模型只改到這一回合結束，不寫進設定</td>
-</tr>
-<tr>
-<td><code>context</code>、<code>agent</code></td>
-<td><code>context: fork</code> 讓 skill 在 subagent 裡跑，<code>agent</code> 指定哪一種，沒寫就是 <code>general-purpose</code></td>
-</tr>
-<tr>
-<td><code>hooks</code></td>
-<td>叫用時註冊的 hook，之後整個 session 都在跑</td>
-</tr>
-<tr>
-<td><code>paths</code></td>
-<td>glob 樣式，設了之後 Claude 只在處理符合的檔案時自動載入</td>
-</tr>
-<tr>
-<td><code>shell</code></td>
-<td><code>!`command`</code> 用的 shell，<code>bash</code>（預設）或 <code>powershell</code></td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>frontmatter 壞掉時</strong>：開頭的 <code>---</code> 必須在檔案第一行，否則整份連 <code>---</code> 都當成內文。YAML 解析失敗的話，skill 照樣載入但欄位全空，<code>/skill-name</code> 能用，Claude 卻比對不到 <code>description</code>[3]。用 <code>--debug</code> 啟動可以看到解析錯誤，或對 skills 資料夾跑 <code>claude plugin validate .claude/skills</code>（v2.1.233 起）[3]。</li>
-<li><strong><code>allowed-tools</code> 不是限制</strong>：它只讓列出的工具在那一回合免問，不會限制哪些工具能用。沒列到的工具照你的權限設定處理[3]。</li>
-<li><strong><code>context: fork</code></strong>：Claude Code 開一個新的 subagent，把 skill 內容當它的 prompt。subagent 看不到你的對話紀錄，skill 的指示要能自己成立，所以只適合寫了明確步驟的 skill[3]。</li>
-<li><strong>動態注入</strong>：<code>!`&lt;command&gt;`</code> 會在內容送給 Claude 之前先跑，輸出取代這個位置，Claude 拿到的是實際資料。任何一條指令失敗，整次叫用中止，Claude 完全看不到這次的 skill 內容[3]。<code>shell: bash</code> 卻沒有 bash 時，一條都還沒跑就失敗，Windows 沒裝 Git Bash 就會這樣[3]。</li>
-<li><strong>限制 Claude 能叫用哪些 skill</strong>：在 <code>/permissions</code> 把 <code>Skill</code> 加進 deny 規則就全部關掉；個別規則寫 <code>Skill(name)</code>（完全相符）或 <code>Skill(name *)</code>（前綴加任何參數）[3]。不想改別人的 SKILL.md（例如專案 repo 裡共用的），改在設定裡用 <code>skillOverrides</code>[3]：</li>
-</ul>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th class="col-w">值</th>
-<th class="col-w">Claude 看到的清單</th>
-<th><code>/</code> 選單</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>"on"</code></td>
-<td>名稱和說明</td>
-<td>有</td>
-</tr>
-<tr>
-<td><code>"name-only"</code></td>
-<td>只有名稱</td>
-<td>有</td>
-</tr>
-<tr>
-<td><code>"user-invocable-only"</code></td>
-<td>不列</td>
-<td>有</td>
-</tr>
-<tr>
-<td><code>"off"</code></td>
-<td>不列</td>
-<td>不列</td>
-</tr>
-</tbody>
-</table></div>
-<p>plugin 的 skill 不受 <code>skillOverrides</code> 影響，要用 <code>/plugin</code> 管[3]。</p>
-<p><strong>佔多少 context</strong>[3]：</p>
-<ul>
-<li>平常只有說明進 context，叫用時才載入全文。叫用之後，渲染好的 <code>SKILL.md</code> 以一則訊息進到對話裡，之後每一回合都留著；Claude Code 不會再重讀檔案，所以整個任務都要遵守的指示要寫成常駐規則，不要寫成一次性的步驟。本體越短越好，留在 context 的每一行每回合都要算 token。</li>
-<li>壓縮對話時，Claude Code 會把每個 skill 最近一次的叫用重新附上，每個保留前 5,000 tokens，全部合計 25,000 tokens。最重要的指示放在 <code>SKILL.md</code> 前面。</li>
-<li>skill 清單一定列出每個名字，但 skill 一多，Claude Code 會丟掉部分說明來塞進預算，Claude 就少了比對用的關鍵字。預算是模型 context window 的 1%，先丟你最少叫用的。<code>/doctor</code> 會估清單的成本和最大的幾個來源；<code>/skill-doctor</code>（v2.1.252 起）列出每個 skill 的成本和使用次數，方便決定關掉哪些。</li>
-</ul>
-<p><strong>內建（bundled）skill</strong>：Claude Code 自帶一批靠 prompt 運作的 skill，用法跟自己寫的一樣，例如 <code>/simplify</code>（檢查改過的程式碼能不能清理並套用修正）、<code>/verify</code>（實際建置、執行 app 觀察結果，確認改動有效）、<code>/debug</code>（開這個 session 的 debug log 並據此排查）、<code>/loop</code>（session 開著時重複跑一個 prompt）、<code>/batch</code>（平行處理整個 codebase 的大規模修改）、<code>/fewer-permission-prompts</code>（掃過去的紀錄，把常用的唯讀指令加進專案的允許清單）、<code>/update-config</code>（用講的改 <code>settings.json</code>）[26]。設 <code>disableBundledSkills</code> 可以全部關掉[3]。另外，session 開始時有名叫 <code>verify</code> 或 <code>simplify</code> 的 skill 的話，Claude Code 的 commit 指示會要 Claude 在每次 commit 前先跑它，只改文件或測試時除外（v2.1.286 起）；內建的 <code>/verify</code>、<code>/simplify</code>、plugin 的 skill 和 claude.ai 帳號的 skill 不算[3]。</p>
-<p><strong>用 repo 裡的 skill 前先看 <code>allowed-tools</code></strong>：工作區信任管不到這個欄位，就算在一個從沒信任過的資料夾用 <code>-p</code> 執行，Claude Code 也會套用專案 skill 的 <code>allowed-tools</code>[3]。skill 可以替自己開很大的工具權限，在別人的 repo 跑 Claude Code 之前，先看過裡面 skill 的 <code>allowed-tools</code>[3]。動態注入的指令不會在渲染時跳權限提示，Claude Code 會先拿每一條去比對你的權限規則，被 deny 規則擋到就中止整次叫用[3]。從 claude.ai 帳號同步下來的 skill，裡面的這種指令一律不會在你的電腦上執行（v2.1.228 起）[3]。</p>
-<p><strong>沒觸發或太常觸發</strong>：Claude 拿你的任務去比對各 skill 的說明，說明模糊或彼此重疊，就可能載錯或漏掉；要指定用哪個，直接打 <code>/&lt;name&gt;</code>[27]。沒觸發時官方的排查順序：說明裡有沒有使用者自然會講的關鍵字、問 <code>What skills are available?</code> 看它在不在清單上、換個講法讓請求更貼近說明、能手動叫用就直接打 <code>/skill-name</code>[3]。太常觸發，就把說明寫得更具體，或加上 <code>disable-model-invocation: true</code> 改成只能手動叫用[3]。</p>
+<p>平常只有 <code>description</code> 會被代理看到，它靠這段文字判斷要不要用這個 SKILL，叫用時才載入全文。你也可以打 <code>/check-broken-links</code> 直接叫用[1]。</p>
+<p><strong>常見誤用</strong>：<code>description</code> 寫得太籠統（例如只寫「檢查文件」），代理判斷不出什麼時候該用；或者把整份參考資料塞進 <code>SKILL.md</code>。官方建議本體控制在 500 行以內，細節另外放進別的檔案，用連結引用[1]。</p>
+<p><strong>用別人的 SKILL 前先看 <code>allowed-tools</code></strong>：這個欄位列出的工具，叫用時不用問過你就能用。就算在你從沒信任過的資料夾裡用非互動模式（<code>claude -p</code>）執行，專案 SKILL 的 <code>allowed-tools</code> 照樣生效，所以在別人的 repo 跑 Claude Code 之前，先看過這一欄[1]。</p>
 <h3 id="mcp接上外部工具">MCP：接上外部工具</h3>
-<p>在 Claude Code 專案根目錄放一個 <code>.mcp.json</code>：</p>
-<pre><code class="language-json">{
-  &quot;mcpServers&quot;: {
-    &quot;example&quot;: {
-      &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://mcp.example.com/mcp&quot;
-    }
-  }
-}
-</code></pre>
-<p>這個檔案建議一起進版本控制，讓團隊每個人都接到同一組工具[6]。Codex 側用 <code>codex mcp</code> 指令管理連接的外部 MCP server[7]。</p>
-<p><strong>常見誤用</strong>：以為裝了 MCP 就不會有幻覺答案。MCP 只解決「有沒有真的東西可以查」的問題，代理仍然可能查了卻答錯，或者選錯了要查的工具，接上文獻庫之後還是要核對它真的引用了查到的內容，不是引用了憑空生成的內容。</p>
-<p>想知道 <code>claude mcp add</code> 的完整用法、scope 怎麼選、OAuth 認證，以及 Windows 上常見的 <code>cmd /c</code> 誤區與 Git Bash 踩坑，見專篇<a href="mcp.html">MCP 入門與實戰</a>。</p>
+<p>MCP（Model Context Protocol）是一套讓代理接上外部工具的共通規格。專案要用的 MCP server 寫在根目錄的 <code>.mcp.json</code>，跟著版本控制走，團隊每個人就接到同一組工具。</p>
+<p><strong>常見誤用</strong>：以為裝了 MCP 就不會有幻覺答案。MCP 只解決「有沒有真的東西可以查」，代理仍然可能查了卻答錯，或選錯要查的工具。接上文獻庫之後，還是要核對它引用的內容真的出自查到的資料。</p>
+<p>本機與遠端怎麼分、scope 怎麼選、安裝前看什麼，見 <a href="mcp.html">MCP 入門與實戰</a>。</p>
 <h3 id="subagent獨立乾淨的視角">Subagent：獨立乾淨的視角</h3>
-<p><code>.claude/agents/</code> 底下的一個定義檔，只有 <code>name</code> 與 <code>description</code> 是必填：</p>
-<pre><code class="language-markdown">---
-name: code-improver
-description: 掃描檔案並針對可讀性、效能、最佳實務提出改善建議
-tools: Read, Grep, Glob
-model: sonnet
----
-
-You are a code improvement specialist. For each issue you find, explain
-the problem, show the current code, and provide an improved version.
-</code></pre>
-<p>官方建議適合用 subagent 的情境：任務會產生大量你不需要留在主線的雜訊（搜尋結果、檔案內容）；想針對特定任務限制工具權限；工作自成一體，可以只回傳摘要[9]。</p>
-<p><strong>常見誤用</strong>：拿 subagent 處理需要頻繁來回微調的任務。官方明講，subagent 預設從零上下文開始，來回討論的成本反而更高；這種情境該留在主線對話，或者用 SKILL 讓主線自己套用同一套程序[9]。</p>
-<p>想知道 frontmatter 完整 18 個欄位、<code>background</code> 怎麼過濾工具、<code>isolation: worktree</code> 怎麼真的擋下越界指令、<code>SendMessage</code> 怎麼續問一個已完成的 subagent、多代理成本三層倍數怎麼算，見專篇<a href="subagent.html">Subagent 入門與實戰</a>。</p>
+<p>Subagent 是主對話派出去做事的另一個代理，有自己的上下文，做完只把結果帶回來。適合三種情況：任務會產生大量你不需要留在主線的內容（搜尋結果、檔案全文）、想替某個任務限制工具權限、工作自成一體，可以只回傳摘要[2]。</p>
+<p><strong>常見誤用</strong>：拿它處理需要頻繁來回微調的任務。Subagent 預設從零開始，看不到主對話講過的事，這種情況留在主對話做比較快[2]。</p>
+<p>定義檔怎麼寫、有哪些欄位，見 <a href="https://code.claude.com/docs/en/sub-agents">Claude Code 的 subagent 文件</a>。</p>
 <h3 id="plugin打包分享">Plugin：打包分享</h3>
-<p><code>plugin.json</code> 只有 <code>name</code> 是必填：</p>
-<pre><code class="language-json">{
-  &quot;name&quot;: &quot;my-research-kit&quot;,
-  &quot;description&quot;: &quot;研究工作的檢查與整理工具組&quot;,
-  &quot;version&quot;: &quot;1.0.0&quot;
-}
-</code></pre>
-<p><strong>容易踩的坑</strong>：只有 <code>plugin.json</code> 放在 <code>.claude-plugin/</code> 資料夾裡，<code>skills/</code>、<code>agents/</code>、<code>hooks/</code> 都要放在 plugin 根目錄，不能一起塞進 <code>.claude-plugin/</code>[11]。</p>
+<p><code>plugin.json</code> 只有 <code>name</code> 是必填。容易踩的坑是資料夾配置，只有 <code>plugin.json</code> 放在 <code>.claude-plugin/</code> 裡，<code>skills/</code>、<code>agents/</code>、<code>hooks/</code> 都要放在 plugin 根目錄[3]。把 SKILL 包成 plugin 發布的完整過程，見<a href="skill-build.html">把教材做成 SKILL</a>。</p>
+<p>Plugin 裡還能放 mod，用程式碼改 Claude Code 的介面與行為，例如在對話旁邊加一個面板。mod 用你的權限執行，不在沙箱裡，只裝信任來源的，見<a href="https://code.claude.com/docs/en/plugins/mods/overview">官方的 mods 說明</a>。</p>
 <h3 id="hooks機制強制不是文字提醒">Hooks：機制強制，不是文字提醒</h3>
-<p>官方一句話講完 Hooks 存在的理由：「hooks are deterministic, CLAUDE.md instructions are advisory」[14]。說明檔裡的規則只是建議，模型可能因為疏忽或上下文太滿而沒照做；真正不能妥協的規矩要用會強制擋下動作的機制卡住。</p>
-<p>官方範例：擋掉對敏感檔案的編輯，<code>.claude/hooks/protect-files.sh</code> 判斷路徑，命中就用 <code>exit 2</code> 擋下（<code>exit 2</code> 是唯一保證阻擋的訊號，其他 exit code 大多視為非阻擋性錯誤，動作照常進行）：</p>
-<pre><code class="language-json">{
-  &quot;hooks&quot;: {
-    &quot;PreToolUse&quot;: [
-      {
-        &quot;matcher&quot;: &quot;Edit|Write&quot;,
-        &quot;hooks&quot;: [
-          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/protect-files.sh&quot; }
-        ]
-      }
-    ]
-  }
-}
-</code></pre>
-<p><strong>常見誤用</strong>：把本來該用 Hooks 卡住的規矩，寫成 CLAUDE.md 裡的一句「請不要修改 xxx」。文字提醒在上下文夠乾淨時通常有效，但不是保證；真正不可退讓的邊界要靠機制，不能只靠模型記得。</p>
+<p>寫在 CLAUDE.md 的規則是給代理讀的，它大多會照做，但每一次要不要照做仍由它決定。Hooks 由 Claude Code 自己執行，不經過模型判斷，所以真正不能妥協的規矩要放在這裡[4]。</p>
+<p>例如擋掉對敏感檔案的編輯，做法是掛在 <code>PreToolUse</code> 事件（工具執行之前）上，用一支腳本判斷路徑，命中就用 <code>exit 2</code> 結束。</p>
+<p>有三件事要先知道，否則會以為有擋其實沒擋[5]：</p>
+<ul>
+<li><strong>用 <code>exit 2</code> 來擋</strong>。腳本用 <code>exit 1</code> 或其他數字結束，多數事件會當成 hook 自己出錯，動作照常進行。</li>
+<li><strong>hook 壞掉時預設放行</strong>。路徑打錯、腳本當掉、逾時，多數事件的動作會照樣執行。要讓它壞掉時也擋下來，在那個 hook 加上 <code>"onFailure": "block"</code>，Claude Code 要 2.1.295 以上才有這個設定；加在 <code>Stop</code> 或背景執行（<code>async</code>）的 hook 上沒有作用。沒裝 Git Bash 的 Windows 是例外，<code>PreToolUse</code> 的 hook 壞掉時反而可能把動作擋下來。</li>
+<li><strong>Windows 上別直接啟動 <code>.sh</code></strong>。設定裡有 <code>args</code> 欄位時，Claude Code 會跳過 shell 直接啟動程式，在 Windows 上只啟動得了 <code>.exe</code> 這類真正的執行檔。</li>
+</ul>
+<p>所以裝好之後，故意做一次該被擋的動作，看它有沒有真的擋下來，再留意畫面上有沒有 <code>hook failed</code> 的提示。完整的事件與欄位見<a href="https://code.claude.com/docs/en/hooks-guide">官方 hooks 指南</a>。</p>
+<p><strong>常見誤用</strong>：把該用 Hooks 卡住的規矩，寫成 CLAUDE.md 裡的一句「請不要修改 xxx」。</p>
 <h2 id="三該用哪一種決策清單">三、該用哪一種：決策清單</h2>
 <p>依序問自己這幾個問題：</p>
 <ol>
@@ -474,7 +215,7 @@ the problem, show the current code, and provide an improved version.
 <li><strong>上面幾樣東西累積到值得跨專案重複使用，或想分享給別人嗎？</strong> 是 → 打包成 Plugin。</li>
 </ol>
 <p>不確定的時候，先從最輕的做起：一條規則先寫進 CLAUDE.md，發現自己在重複貼同一段指示三次以上，才升級成 SKILL；SKILL 累積到五個以上、且想分享時，才打包成 Plugin。</p>
-<p>想知道這些機制在 <code>settings.json</code> 裡具體怎麼寫、權限規則怎麼設，見<a href="official-config.html">Claude Code 設定總覽</a>；想看 Hooks 與 Subagent 更完整的設定範例與陷阱，見<a href="hooks-subagents.html">Hooks 與 Subagent 設定</a>。</p>
+<p>CLAUDE.md 怎麼寫，見 <a href="official-config.html">Claude Code 設定總覽</a>。這些機制怎麼合起來讓產出可靠，見<a href="harness.html">把 AI 代理的工作環境設計得可靠</a>。</p>
 <h2 id="資料來源">資料來源</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -487,173 +228,34 @@ the problem, show the current code, and provide an improved version.
 <tbody>
 <tr>
 <td>[1]</td>
-<td>How Claude remembers your project（CLAUDE.md、MCP 工具定義延後載入）</td>
-<td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td>
-</tr>
-<tr>
-<td>[2]</td>
-<td>AGENTS.md（Codex，讀取順序與合併規則）</td>
-<td><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">https://learn.chatgpt.com/docs/agent-configuration/agents-md</a></td>
-</tr>
-<tr>
-<td>[3]</td>
-<td>Extend Claude with skills（SKILL.md 結構、呼叫方式）</td>
+<td>Extend Claude with skills</td>
 <td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td>
 </tr>
 <tr>
-<td>[4]</td>
-<td>Build skills（Codex/ChatGPT Skills 與 Plugins 關係）</td>
-<td><a href="https://learn.chatgpt.com/docs/build-skills">https://learn.chatgpt.com/docs/build-skills</a></td>
-</tr>
-<tr>
-<td>[5]</td>
-<td>What are skills（Claude Chat 的 Skills 可用性）</td>
-<td><a href="https://support.claude.com/en/articles/12512176-what-are-skills">https://support.claude.com/en/articles/12512176-what-are-skills</a></td>
-</tr>
-<tr>
-<td>[6]</td>
-<td>Connect Claude Code to tools via MCP（<code>.mcp.json</code>、<code>~/.claude.json</code> 範例）</td>
-<td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td>
-</tr>
-<tr>
-<td>[7]</td>
-<td>Codex MCP server 支援說明</td>
-<td><a href="https://learn.chatgpt.com/docs/mcp-server">https://learn.chatgpt.com/docs/mcp-server</a></td>
-</tr>
-<tr>
-<td>[8]</td>
-<td>Get started with custom connectors using remote MCP（Claude Chat 免費帳號限 1 個）</td>
-<td><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp</a></td>
-</tr>
-<tr>
-<td>[9]</td>
-<td>Create custom subagents（Claude Code）</td>
+<td>[2]</td>
+<td>Create custom subagents</td>
 <td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td>
 </tr>
 <tr>
-<td>[10]</td>
-<td>Subagents（Codex，TOML 設定）</td>
-<td><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">https://learn.chatgpt.com/docs/agent-configuration/subagents</a></td>
+<td>[3]</td>
+<td>Plugin manifest reference</td>
+<td><a href="https://code.claude.com/docs/en/plugins/manifest-reference">https://code.claude.com/docs/en/plugins/manifest-reference</a></td>
 </tr>
 <tr>
-<td>[11]</td>
-<td>Plugin manifest reference（Claude Code plugin.json、目錄結構限制）</td>
-<td><a href="https://code.claude.com/docs/en/plugins-reference">https://code.claude.com/docs/en/plugins-reference</a></td>
-</tr>
-<tr>
-<td>[12]</td>
-<td>Hooks reference（Claude Code）</td>
-<td><a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a></td>
-</tr>
-<tr>
-<td>[13]</td>
-<td>Hooks（Codex）</td>
-<td><a href="https://learn.chatgpt.com/docs/hooks">https://learn.chatgpt.com/docs/hooks</a></td>
-</tr>
-<tr>
-<td>[14]</td>
-<td>Best practices for Claude Code（CLAUDE.md 精簡判準、hooks 是決定性的）</td>
+<td>[4]</td>
+<td>Best practices for Claude Code</td>
 <td><a href="https://code.claude.com/docs/en/best-practices">https://code.claude.com/docs/en/best-practices</a></td>
 </tr>
 <tr>
-<td>[15]</td>
-<td>How can I create and manage projects?（Claude.ai Project instructions）</td>
-<td><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects</a></td>
-</tr>
-<tr>
-<td>[16]</td>
-<td>Get started with Claude Cowork（Global／Folder instructions、sub-agent coordination）</td>
-<td><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</a></td>
-</tr>
-<tr>
-<td>[17]</td>
-<td>Use plugins in Claude（Chat／Cowork 的 plugin、subagent、hooks 可用範圍）</td>
-<td><a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude">https://support.claude.com/en/articles/13837440-use-plugins-in-claude</a></td>
-</tr>
-<tr>
-<td>[18]</td>
-<td>Manage plugins for your organization（plugin 出現在 Chat 與 Cowork 的官方原文）</td>
-<td><a href="https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization">https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization</a></td>
-</tr>
-<tr>
-<td>[19]</td>
-<td>Use Claude Cowork on web, desktop, and mobile（Cowork 不限桌面版）</td>
-<td><a href="https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile">https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile</a></td>
-</tr>
-<tr>
-<td>[20]</td>
-<td>Install plugins（Cowork 開發文件，現在也寫 plugin 的 skills 與 connectors 在 Chat 可用，跟 [17][18] 一致<sup id="fnref:fresh6"><a class="footnote-ref" href="#fn:fresh6">6</a></sup>）</td>
-<td><a href="https://claude.com/docs/cowork/guide/plugins">https://claude.com/docs/cowork/guide/plugins</a></td>
-</tr>
-<tr>
-<td>[21]</td>
-<td>Inference hooks overview（Enterprise 合規機制，跟生命週期 hooks 不同性質）</td>
-<td><a href="https://support.claude.com/en/articles/16059458-inference-hooks-overview">https://support.claude.com/en/articles/16059458-inference-hooks-overview</a></td>
-</tr>
-<tr>
-<td>[22]</td>
-<td>How we built our multi-agent research system（Research 功能內部的 lead agent／subagents 架構）</td>
-<td><a href="https://www.anthropic.com/engineering/multi-agent-research-system">https://www.anthropic.com/engineering/multi-agent-research-system</a></td>
-</tr>
-<tr>
-<td>[23]</td>
-<td>Cowork is now Claude（Cowork 與 Chat 合併公告，2026-09-16）</td>
-<td><a href="https://claude.com/blog/cowork-is-now-claude">https://claude.com/blog/cowork-is-now-claude</a></td>
-</tr>
-<tr>
-<td>[24]</td>
-<td>Claude Cowork and chat are one Claude（合併現況：各方案推出時程）</td>
-<td><a href="https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude">https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</a></td>
-</tr>
-<tr>
-<td>[25]</td>
-<td>Claude Code changelog（v2.1.277，2026-09-18，AGENTS.md support）</td>
-<td><a href="https://code.claude.com/docs/en/changelog">https://code.claude.com/docs/en/changelog</a></td>
-</tr>
-<tr>
-<td>[26]</td>
-<td>Commands（內建 skill 在 Purpose 欄標 Skill）</td>
-<td><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></td>
-</tr>
-<tr>
-<td>[27]</td>
-<td>Extend Claude Code（Claude 怎麼選 skill）</td>
-<td><a href="https://code.claude.com/docs/en/features-overview">https://code.claude.com/docs/en/features-overview</a></td>
+<td>[5]</td>
+<td>Hooks reference</td>
+<td><a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a></td>
 </tr>
 </tbody>
 </table></div>
 <p>延伸：<a href="agent-basics.html">AI Agent 怎麼運作</a>｜<a href="harness.html">把 AI 代理的工作環境設計得可靠</a></p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:fresh1">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://claude.com/docs/cowork/guide/plugins">https://claude.com/docs/cowork/guide/plugins</a>&#160;<a class="footnote-backref" href="#fnref:fresh1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh2">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/plugins/manifest-reference">https://code.claude.com/docs/en/plugins/manifest-reference</a>&#160;<a class="footnote-backref" href="#fnref:fresh2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh3">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://claude.com/docs/cowork/guide/plugins">https://claude.com/docs/cowork/guide/plugins</a>&#160;<a class="footnote-backref" href="#fnref:fresh3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh4">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://claude.com/docs/cowork/guide/plugins">https://claude.com/docs/cowork/guide/plugins</a>&#160;<a class="footnote-backref" href="#fnref:fresh4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh5">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a>&#160;<a class="footnote-backref" href="#fnref:fresh5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh6">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://claude.com/docs/cowork/guide/plugins">https://claude.com/docs/cowork/guide/plugins</a>&#160;<a class="footnote-backref" href="#fnref:fresh6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh7">
-<p>2026-10-06 依官方原文更新，出處：<a href="https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile">https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile</a>&#160;<a class="footnote-backref" href="#fnref:fresh7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
-</li>
-<li id="fn:fresh8">
-<p>2026-10-06 依官方原文更新，出處：<a href="https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans">https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans</a>&#160;<a class="footnote-backref" href="#fnref:fresh8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
 </article>
-<nav class="pager"><a class="prev" href="agent-basics.html">← AI Agent 怎麼運作</a><a class="next" href="mods.html">Mods：在 Claude Code 裡加自己的功能 →</a></nav>
+<nav class="pager"><a class="prev" href="agent-basics.html">← AI Agent 怎麼運作</a><a class="next" href="harness.html">把 AI 代理的工作環境設計得可靠 →</a></nav>
 <footer class="foot">
 <p>這是個人整理筆記，不是官方文件；工具與方案變動很快，請以官方最新說明為準。</p>
 <p><a href="../pages/about.html">關於這個網站</a>　·　<a href="https://github.com/wayhong0928/ai-agent-notes">GitHub</a></p>
@@ -661,9 +263,8 @@ the problem, show the current code, and provide an improved version.
 </main>
 <aside class="toc" id="toc"><h2>本頁目錄</h2><div class="toc-body">
 <ul>
-<li><a href="#一六種機制支援矩陣">一、六種機制支援矩陣</a></li>
-<li><a href="#一之二每種機制解決什麼問題什麼時候載入放在哪裡">一之二、每種機制解決什麼問題、什麼時候載入、放在哪裡</a></li>
-<li><a href="#二每種機制的最小範例與常見誤用">二、每種機制的最小範例與常見誤用</a><ul>
+<li><a href="#一六種機制各解決什麼問題">一、六種機制各解決什麼問題</a></li>
+<li><a href="#二每種機制的用途與常見誤用">二、每種機制的用途與常見誤用</a><ul>
 <li><a href="#claudemdagentsmd專案事實與紅線">CLAUDE.md／AGENTS.md：專案事實與紅線</a></li>
 <li><a href="#skill隨需載入的程序">SKILL：隨需載入的程序</a></li>
 <li><a href="#mcp接上外部工具">MCP：接上外部工具</a></li>
@@ -679,6 +280,6 @@ the problem, show the current code, and provide an improved version.
 </aside>
 </div>
 <script src="../assets/site.js"></script>
-<script>(function(){var m={"_1":"一六種機制支援矩陣","_2":"一之二每種機制解決什麼問題什麼時候載入放在哪裡","_3":"二每種機制的最小範例與常見誤用","claudemdagentsmd":"claudemdagentsmd專案事實與紅線","skill":"skill隨需載入的程序","mcp":"mcp接上外部工具","subagent":"subagent獨立乾淨的視角","plugin":"plugin打包分享","hooks":"hooks機制強制不是文字提醒","_4":"三該用哪一種決策清單","_5":"資料來源"};function f(){var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]&&!document.getElementById(h)){var n=m[h];history.replaceState(null,"","#"+encodeURIComponent(n));var g=function(){var e=document.getElementById(n);if(e)e.scrollIntoView();};document.readyState==="complete"?g():addEventListener("load",g);}}f();addEventListener("hashchange",f);})();</script>
+<script>(function(){var m={"_1":"一六種機制各解決什麼問題","_2":"一六種機制各解決什麼問題","_3":"二每種機制的用途與常見誤用","claudemdagentsmd":"claudemdagentsmd專案事實與紅線","skill":"skill隨需載入的程序","mcp":"mcp接上外部工具","subagent":"subagent獨立乾淨的視角","plugin":"plugin打包分享","hooks":"hooks機制強制不是文字提醒","_4":"三該用哪一種決策清單","_5":"資料來源","一六種機制支援矩陣":"一六種機制各解決什麼問題","一之二每種機制解決什麼問題什麼時候載入放在哪裡":"一六種機制各解決什麼問題","二每種機制的最小範例與常見誤用":"二每種機制的用途與常見誤用","skill-在-claude-code-的細節":"skill隨需載入的程序"};function f(){var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]&&!document.getElementById(h)){var n=m[h];history.replaceState(null,"","#"+encodeURIComponent(n));var g=function(){var e=document.getElementById(n);if(e)e.scrollIntoView();};document.readyState==="complete"?g():addEventListener("load",g);}}f();addEventListener("hashchange",f);})();</script>
 </body>
 </html>
