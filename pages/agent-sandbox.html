@@ -34,39 +34,48 @@
 </ul></div>
 <div class="navsec"><h2>實戰協作</h2><ul>
 <li><a href="../pages/claude-codex.html" data-title="Claude Code + Codex 協作" data-slug="claude-codex" data-updated="1791265294">Claude Code + Codex 協作</a></li>
-<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1792809640">把教材做成 SKILL</a></li>
+<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1798077112">把教材做成 SKILL</a></li>
 <li><a href="../pages/claude-code-obsidian.html" data-title="Claude Code 接上 Obsidian" data-slug="claude-code-obsidian" data-updated="1791352825">Claude Code 接上 Obsidian</a></li>
 <li><a href="../pages/claude-code-cowork.html" data-title="Claude Code + Cowork 並用" data-slug="claude-code-cowork" data-updated="1791352825">Claude Code + Cowork 並用</a></li>
 </ul></div>
 <div class="navsec"><h2>軟體開發流程 SDLC</h2><ul>
-<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1789655763">SDLC 與流程模型</a></li>
+<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1798077112">SDLC 與流程模型</a></li>
 <li><a href="../pages/dev-practices.html" data-title="開發實踐：TDD、BDD、DDD 與 SDD" data-slug="dev-practices" data-updated="1789655763">開發實踐：TDD、BDD、DDD 與 SDD</a></li>
 <li><a href="../pages/sdlc-ai-agent.html" data-title="AI 代理時代的 SDLC" data-slug="sdlc-ai-agent" data-updated="1790340239">AI 代理時代的 SDLC</a></li>
 </ul></div>
 <div class="navsec"><h2>官方建議設定</h2><ul>
 <li><a href="../pages/official-config.html" data-title="Claude Code 設定總覽" data-slug="official-config" data-updated="1792820195">Claude Code 設定總覽</a></li>
-<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1792809640">Hooks 與 Subagent 設定</a></li>
-<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1789618549">跨 session 接力：session_log</a></li>
+<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1798077112">Hooks 與 Subagent 設定</a></li>
+<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1798077112">跨 session 接力：session_log</a></li>
 <li><a href="../pages/checkpoints-rewind.html" data-title="Checkpoints 與 /rewind：哪些能復原、哪些不能" data-slug="checkpoints-rewind" data-updated="1792820195">Checkpoints 與 /rewind：哪些能復原、哪些不能</a></li>
 <li><a href="../pages/commands-cheatsheet.html" data-title="新手指令速查" data-slug="commands-cheatsheet" data-updated="1792820195">新手指令速查</a></li>
 </ul></div>
 <div class="navsec"><h2>隔離與沙箱</h2><ul>
 <li><a href="../pages/wsl2-isolation.html" data-title="WSL2 當隔離環境" data-slug="wsl2-isolation" data-updated="1791632038">WSL2 當隔離環境</a></li>
-<li class="active"><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1792214180">Coding agent 沙箱：Claude Code 與 Codex</a></li>
+<li class="active"><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1798077112">Coding agent 沙箱：Claude Code 與 Codex</a></li>
 </ul></div>
 <div class="navsec"><h2>關於</h2><ul>
-<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1793758751">關於這個網站</a></li>
+<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1798077112">關於這個網站</a></li>
 </ul></div>
 </nav>
 <div class="wrap">
 <main id="main">
 <p class="crumb"><a href="../index.html">首頁</a> ／ 隔離與沙箱</p>
-<article class="doc" data-updated="1792214180">
+<div class="admonition warning"><p class="admonition-title">這個站已停止定期更新</p><p>方案、版本、指令和設定可能已經改了，照著做之前先看官方文件。</p></div>
+<article class="doc" data-updated="1798077112">
 <h1>Coding agent 沙箱：Claude Code 與 Codex</h1>
 <p class='lede'>/sandbox 與 Codex 沙箱怎麼裝、各層擋什麼、裝完怎麼確認</p>
 <blockquote>
 <p>查證日期：2026-10-10。WSL、Claude Code、Codex 的文件都改得很快，請以官方最新說明為準。本頁沒有實測任何沙箱行為：寫「預期」的地方都出自官方文件，沒有官方句子撐的地方標「推論」。</p>
 </blockquote>
+<div class="admonition warning">
+<p class="admonition-title">2026-12-24：先看這三點再往下讀</p>
+<ul>
+<li>官方文件現在明寫，Bash 沙箱不是安全邊界，能左右 Claude 執行哪些指令的人繞得過它，例如透過惡意 repo（<a href="https://code.claude.com/docs/en/sandboxing">Sandboxing</a>）。要跑不信任的 repo，放進容器或虛擬機。</li>
+<li>指令在沙箱裡失敗後，Claude 可以改到沙箱外重跑。用 auto 模式、<code>bypassPermissions</code> 或符合 allow 規則時，它可能不問你就這麼做。要關掉這個出口，設 <code>sandbox.allowUnsandboxedCommands: false</code>。</li>
+<li>這頁其他細節停在 2026 年 10 月，和現行文件已有出入，設定前以官方文件為準。</li>
+</ul>
+</div>
 <p><a href="wsl2-isolation.html">上一頁</a>把 WSL2 調成一個實驗場。這頁講 agent 自己的沙箱：Claude Code 的 <code>/sandbox</code> 和 Codex 的 sandbox mode。兩者在 WSL2 裡都靠 bubblewrap 做隔離，但擋的東西不完全一樣。最後把 WSL2 和 agent 沙箱疊起來，逐項看每一層擋什麼、不擋什麼。</p>
 <p>Claude Code 的 permission rules 與 permission modes 怎麼寫，見<a href="official-config.html">Claude Code 設定總覽</a>第四節；Codex 三種 sandbox mode 的基本定義，見<a href="agent-basics.html">AI Agent 怎麼運作</a>第三節。這頁不重講。</p>
 <style>

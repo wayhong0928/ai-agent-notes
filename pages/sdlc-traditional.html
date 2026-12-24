@@ -34,34 +34,35 @@
 </ul></div>
 <div class="navsec"><h2>實戰協作</h2><ul>
 <li><a href="../pages/claude-codex.html" data-title="Claude Code + Codex 協作" data-slug="claude-codex" data-updated="1791265294">Claude Code + Codex 協作</a></li>
-<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1792809640">把教材做成 SKILL</a></li>
+<li><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1798077112">把教材做成 SKILL</a></li>
 <li><a href="../pages/claude-code-obsidian.html" data-title="Claude Code 接上 Obsidian" data-slug="claude-code-obsidian" data-updated="1791352825">Claude Code 接上 Obsidian</a></li>
 <li><a href="../pages/claude-code-cowork.html" data-title="Claude Code + Cowork 並用" data-slug="claude-code-cowork" data-updated="1791352825">Claude Code + Cowork 並用</a></li>
 </ul></div>
 <div class="navsec"><h2>軟體開發流程 SDLC</h2><ul>
-<li class="active"><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1789655763">SDLC 與流程模型</a></li>
+<li class="active"><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1798077112">SDLC 與流程模型</a></li>
 <li><a href="../pages/dev-practices.html" data-title="開發實踐：TDD、BDD、DDD 與 SDD" data-slug="dev-practices" data-updated="1789655763">開發實踐：TDD、BDD、DDD 與 SDD</a></li>
 <li><a href="../pages/sdlc-ai-agent.html" data-title="AI 代理時代的 SDLC" data-slug="sdlc-ai-agent" data-updated="1790340239">AI 代理時代的 SDLC</a></li>
 </ul></div>
 <div class="navsec"><h2>官方建議設定</h2><ul>
 <li><a href="../pages/official-config.html" data-title="Claude Code 設定總覽" data-slug="official-config" data-updated="1792820195">Claude Code 設定總覽</a></li>
-<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1792809640">Hooks 與 Subagent 設定</a></li>
-<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1789618549">跨 session 接力：session_log</a></li>
+<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1798077112">Hooks 與 Subagent 設定</a></li>
+<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1798077112">跨 session 接力：session_log</a></li>
 <li><a href="../pages/checkpoints-rewind.html" data-title="Checkpoints 與 /rewind：哪些能復原、哪些不能" data-slug="checkpoints-rewind" data-updated="1792820195">Checkpoints 與 /rewind：哪些能復原、哪些不能</a></li>
 <li><a href="../pages/commands-cheatsheet.html" data-title="新手指令速查" data-slug="commands-cheatsheet" data-updated="1792820195">新手指令速查</a></li>
 </ul></div>
 <div class="navsec"><h2>隔離與沙箱</h2><ul>
 <li><a href="../pages/wsl2-isolation.html" data-title="WSL2 當隔離環境" data-slug="wsl2-isolation" data-updated="1791632038">WSL2 當隔離環境</a></li>
-<li><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1792214180">Coding agent 沙箱：Claude Code 與 Codex</a></li>
+<li><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1798077112">Coding agent 沙箱：Claude Code 與 Codex</a></li>
 </ul></div>
 <div class="navsec"><h2>關於</h2><ul>
-<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1793758751">關於這個網站</a></li>
+<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1798077112">關於這個網站</a></li>
 </ul></div>
 </nav>
 <div class="wrap">
 <main id="main">
 <p class="crumb"><a href="../index.html">首頁</a> ／ 軟體開發流程 SDLC</p>
-<article class="doc" data-updated="1789655763">
+<div class="admonition warning"><p class="admonition-title">這個站已停止定期更新</p><p>方案、版本、指令和設定可能已經改了，照著做之前先看官方文件。</p></div>
+<article class="doc" data-updated="1798077112">
 <h1>SDLC 與流程模型</h1>
 <p class='lede'>瀑布式、V 模型、螺旋模型、敏捷式各階段在做什麼</p>
 <blockquote>
@@ -136,7 +137,7 @@
 <p>整理者觀察（以下適用場合與缺點沒有單一出處，是整理者歸納）：這種做法適合需求一開始就能講清楚、之後基本不會變的專案，例如某些政府採購案、硬體結合軟體的專案（改需求的成本極高，甚至涉及實體零件）；缺點是一旦晚期才發現需求理解錯了，回頭修改的代價非常大。</p>
 <div class="admonition note">
 <p class="admonition-title">Royce 1970 年的論文常被誤讀</p>
-<p>瀑布式常被追溯到 Winston Royce 1970 年的論文，但論文本身沒有主張純單向的流程。畫出單向流程圖（Figure 2）之後，Royce 緊接著寫這種實作方式「risky and invites failure」（有風險、容易失敗，印刷頁 329）。下一頁的兩張圖是一組對照：Figure 3 的圖說用「希望」的語氣說反覆互動只侷限在相鄰步驟（Hopefully, the iterative interaction between the various phases is confined to successive steps），Figure 4 的圖說隨即指出實際上做不到（Unfortunately, for the process illustrated, the design iterations are never confined to the successive steps）。論文後段五項修正建議的第三項，標題直接寫「STEP 3: DO IT TWICE」（印刷頁 334），建議先用模擬或試作版做過一次，再做正式交付的版本。來源：Royce, W. W. (1970). Managing the Development of Large Software Systems. <em>Proceedings, IEEE WESCON</em>, 1–9；引文見重印版印刷頁 329、330、334，全文 328–338（<a href="https://cse.msu.edu/~cse435/Homework/HW3/royce1970.pdf">原始 PDF</a>，密西根州立大學課程網站公開重印版）。</p>
+<p>瀑布式常被追溯到 Winston Royce 1970 年的論文，但論文本身沒有主張純單向的流程。畫出單向流程圖（Figure 2）之後，Royce 緊接著寫這種實作方式「risky and invites failure」（有風險、容易失敗，印刷頁 329）。下一頁的兩張圖是一組對照：Figure 3 的圖說用「希望」的語氣說反覆互動只侷限在相鄰步驟（Hopefully, the iterative interaction between the various phases is confined to successive steps），Figure 4 的圖說隨即指出實際上做不到（Unfortunately, for the process illustrated, the design iterations are never confined to the successive steps）。論文後段五項修正建議的第三項，標題直接寫「STEP 3: DO IT TWICE」（印刷頁 334），建議先用模擬或試作版做過一次，再做正式交付的版本。來源：Royce, W. W. (1970). Managing the Development of Large Software Systems. <em>Proceedings, IEEE WESCON</em>, 1–9；引文見重印版印刷頁 329、330、334，全文 328–338（<a href="https://www.praxisframework.org/files/royce1970.pdf">原始 PDF</a>，praxisframework.org 提供的重印版）。</p>
 </div>
 <h3 id="22-v-模型">2.2 V 模型</h3>
 <p>國際軟體測試資格認證委員會（ISTQB）的官方詞彙表把 V 模型定義為：「循序式的軟體開發生命週期模型，描述從商業需求規格到交付的各個主要開發階段，與從驗收測試到元件測試的各個測試層級之間，一對一的對應關係」（原文：A sequential software development lifecycle model describing a one-for-one relationship between major phases of software development from business requirements specification to delivery, and corresponding test levels from acceptance testing to component testing）[1]。同一機構的 Foundation Level 教材也把 V 模型與瀑布式並列，當成「循序式開發模型」的兩個例子[1]。</p>
@@ -372,7 +373,7 @@
 <tr>
 <td>—</td>
 <td>Royce 1970 論文原文（含頁碼）</td>
-<td>Royce, W. W. (1970). <em>Proceedings, IEEE WESCON</em>, 1–9；重印版印刷頁 328–338，引文見 329、330、334 頁，原始 PDF：<a href="https://cse.msu.edu/~cse435/Homework/HW3/royce1970.pdf">https://cse.msu.edu/~cse435/Homework/HW3/royce1970.pdf</a></td>
+<td>Royce, W. W. (1970). <em>Proceedings, IEEE WESCON</em>, 1–9；重印版印刷頁 328–338，引文見 329、330、334 頁，原始 PDF：<a href="https://www.praxisframework.org/files/royce1970.pdf">https://www.praxisframework.org/files/royce1970.pdf</a></td>
 </tr>
 <tr>
 <td>[1]</td>

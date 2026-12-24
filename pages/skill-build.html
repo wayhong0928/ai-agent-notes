@@ -34,41 +34,48 @@
 </ul></div>
 <div class="navsec"><h2>實戰協作</h2><ul>
 <li><a href="../pages/claude-codex.html" data-title="Claude Code + Codex 協作" data-slug="claude-codex" data-updated="1791265294">Claude Code + Codex 協作</a></li>
-<li class="active"><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1792809640">把教材做成 SKILL</a></li>
+<li class="active"><a href="../pages/skill-build.html" data-title="把教材做成 SKILL" data-slug="skill-build" data-updated="1798077112">把教材做成 SKILL</a></li>
 <li><a href="../pages/claude-code-obsidian.html" data-title="Claude Code 接上 Obsidian" data-slug="claude-code-obsidian" data-updated="1791352825">Claude Code 接上 Obsidian</a></li>
 <li><a href="../pages/claude-code-cowork.html" data-title="Claude Code + Cowork 並用" data-slug="claude-code-cowork" data-updated="1791352825">Claude Code + Cowork 並用</a></li>
 </ul></div>
 <div class="navsec"><h2>軟體開發流程 SDLC</h2><ul>
-<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1789655763">SDLC 與流程模型</a></li>
+<li><a href="../pages/sdlc-traditional.html" data-title="SDLC 與流程模型" data-slug="sdlc-traditional" data-updated="1798077112">SDLC 與流程模型</a></li>
 <li><a href="../pages/dev-practices.html" data-title="開發實踐：TDD、BDD、DDD 與 SDD" data-slug="dev-practices" data-updated="1789655763">開發實踐：TDD、BDD、DDD 與 SDD</a></li>
 <li><a href="../pages/sdlc-ai-agent.html" data-title="AI 代理時代的 SDLC" data-slug="sdlc-ai-agent" data-updated="1790340239">AI 代理時代的 SDLC</a></li>
 </ul></div>
 <div class="navsec"><h2>官方建議設定</h2><ul>
 <li><a href="../pages/official-config.html" data-title="Claude Code 設定總覽" data-slug="official-config" data-updated="1792820195">Claude Code 設定總覽</a></li>
-<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1792809640">Hooks 與 Subagent 設定</a></li>
-<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1789618549">跨 session 接力：session_log</a></li>
+<li><a href="../pages/hooks-subagents.html" data-title="Hooks 與 Subagent 設定" data-slug="hooks-subagents" data-updated="1798077112">Hooks 與 Subagent 設定</a></li>
+<li><a href="../pages/session-handoff.html" data-title="跨 session 接力：session_log" data-slug="session-handoff" data-updated="1798077112">跨 session 接力：session_log</a></li>
 <li><a href="../pages/checkpoints-rewind.html" data-title="Checkpoints 與 /rewind：哪些能復原、哪些不能" data-slug="checkpoints-rewind" data-updated="1792820195">Checkpoints 與 /rewind：哪些能復原、哪些不能</a></li>
 <li><a href="../pages/commands-cheatsheet.html" data-title="新手指令速查" data-slug="commands-cheatsheet" data-updated="1792820195">新手指令速查</a></li>
 </ul></div>
 <div class="navsec"><h2>隔離與沙箱</h2><ul>
 <li><a href="../pages/wsl2-isolation.html" data-title="WSL2 當隔離環境" data-slug="wsl2-isolation" data-updated="1791632038">WSL2 當隔離環境</a></li>
-<li><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1792214180">Coding agent 沙箱：Claude Code 與 Codex</a></li>
+<li><a href="../pages/agent-sandbox.html" data-title="Coding agent 沙箱：Claude Code 與 Codex" data-slug="agent-sandbox" data-updated="1798077112">Coding agent 沙箱：Claude Code 與 Codex</a></li>
 </ul></div>
 <div class="navsec"><h2>關於</h2><ul>
-<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1793758751">關於這個網站</a></li>
+<li><a href="../pages/about.html" data-title="關於這個網站" data-slug="about" data-updated="1798077112">關於這個網站</a></li>
 </ul></div>
 </nav>
 <div class="wrap">
 <main id="main">
 <p class="crumb"><a href="../index.html">首頁</a> ／ 實戰協作</p>
-<article class="doc" data-updated="1792809640">
+<div class="admonition warning"><p class="admonition-title">這個站已停止定期更新</p><p>方案、版本、指令和設定可能已經改了，照著做之前先看官方文件。</p></div>
+<article class="doc" data-updated="1798077112">
 <h1>把教材做成 SKILL</h1>
 <p class='lede'>安裝版與手動版的實作紀錄</p>
 <blockquote>
-<p>查證日期：2026-10-19（claude.ai 上傳的欄位限制、官方評測做法、validate 與 /skill-doctor）；其餘 2026-10-05。方案與功能變動快，請以官方最新說明為準。</p>
+<p>查證日期：2026-12-24（claude.ai 上傳的欄位限制）；2026-10-19（官方評測做法、validate 與 /skill-doctor）；其餘 2026-10-05。方案與功能變動快，請以官方最新說明為準。</p>
 </blockquote>
 <p>這一頁記錄一次真實發生的改造：把一批教材，從「使用者自己複製貼上的提示詞」，變成能用 <code>/plugin install</code> 裝進 Claude Code 的 SKILL。前半段是故事，包含一次規則被實務經驗糾正的真實教訓，都沒有美化；後半段是一套任何人都能照抄的步驟。</p>
 <p>案例背景是一組給資管碩士論文寫作用的 SKILL，公開在 <a href="https://github.com/wayhong0928/mis-thesis-skills">wayhong0928/mis-thesis-skills</a>（MIT 授權）。<strong>這個案例只是拿來示範方法，不是本頁的重點</strong>：不寫論文的讀者，可以直接跳到第十一節「一套可以照抄的步驟」，把「研究問題稽核」換成你自己領域裡任何一套「你已經整理好、會重複套用的判準或檢查清單」，例如程式碼 review checklist、客服應答準則、教學備課流程，都適用同一套方法。中間幾節講的架構決策、SKILL 互相分工的設計、evaluation 怎麼跑、規則被使用者糾正的過程，都是可以直接搬過去的通用經驗，跟「這是不是論文」無關。</p>
+<div class="admonition note">
+<p class="admonition-title">2026-12-24 的後續：三個 SKILL 剩兩個</p>
+<p>這一頁寫的是 2026 年 10 月以前的過程，當時做了三個 SKILL。thesis-toolkit 0.7.0 拿掉了其中的學術寫作品質稽核。我們把它重寫一版，和一段提示詞各改同樣的 6 份虛構稿件，兩邊平均都剩 0.47 處問題，SKILL 的花費卻是提示詞的將近五倍（<a href="https://github.com/wayhong0928/mis-thesis-skills/blob/main/plugins/thesis-toolkit/CHANGELOG.md">變更紀錄</a>）。
+第七節只比「有 SKILL」和「什麼都沒裝」，所以看不出這件事。你要做自己的 SKILL 時，多比一組寫得好的提示詞，贏不了它就不用做成 SKILL。
+研究問題稽核的行為也改了：現在先直接說題目能不能做，再講最多四件要處理的事；使用者沒有方向時，直接改用研究方向收斂。第四、五、八節寫的是當時的版本。</p>
+</div>
 <hr />
 <h2 id="一起點為什麼要做這件事">一、起點：為什麼要做這件事</h2>
 <p>同一類任務連續貼第三次同樣的提示詞，就該包成 SKILL，這是很多 AI 代理工具教學都會提到的一條經驗法則。<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>也介紹過 SKILL 與 Plugin 這兩個機制的基本結構。但這些都只是「講」，真正能裝的東西是零。</p>
@@ -83,14 +90,15 @@
 └── references/
     ├── gap-and-innovation.md
     ├── question-forms.md
-    └── audit-checklist.md
+    ├── audit-checklist.md
+    └── full-report.md
 </code></pre>
 <p><strong>觸發機制的關鍵是 <code>description</code></strong>，而且運作方式是分層展開的（progressive disclosure）：對話一開始，Claude 只會先讀進所有已安裝 SKILL 的 <code>name</code> 與 <code>description</code> 這種輕量摘要，不會整份 <code>SKILL.md</code> 都先塞進脈絡；只有判斷目前任務跟某個 <code>description</code> 描述的情境相符，才會把那份 <code>SKILL.md</code> 的完整內容展開讀進來；再往下，<code>SKILL.md</code> 裡如果指到 <code>references/</code> 底下的補充檔案，也是等真的需要引用時才展開讀取。這也是這次幾個 SKILL 都能把完整的判準表、例句庫、檢查清單整份放進 <code>references/</code> 的原因：平常這些內容完全不佔用對話的脈絡空間，只有真的用到的那一份才會被讀進來。</p>
 <p><code>description</code> 寫得好不好，直接決定 Claude 會不會在對的時機自動叫用這個 SKILL、會不會在不該用的時候誤觸發。這也是後面第七節要專門跑評測的原因之一。</p>
 <h3 id="22-plugin把多個-skill-包起來變成可安裝可分享的單位">2.2 Plugin：把多個 SKILL 包起來，變成可安裝、可分享的單位</h3>
-<p>一個 SKILL 是本機資料夾，不透過任何機制也能用（Claude.ai 可以直接把資料夾包成 zip 上傳、Codex 可以用 <code>$skill-installer</code> 或直接放進它掃描的路徑，見第九節）。但若要在 Claude Code 裡提供可安裝、可版本化、可持續更新的發布體驗，通常會再包一層 plugin，也就是一個 <code>.claude-plugin/plugin.json</code> 加上放在根目錄的 <code>skills/</code>（欄位與資料夾配置見<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>）。這裡只需要記住一件事：<strong>一個 plugin 底下可以放不只一個 SKILL</strong>，這次的案例就是同一個 plugin（<code>thesis-toolkit</code>）底下放了 <code>research-direction-finding</code>、<code>research-question-audit</code> 與 <code>academic-writing-discipline</code> 三個 SKILL 資料夾。</p>
+<p>一個 SKILL 是本機資料夾，不透過任何機制也能用（Claude.ai 可以直接把資料夾包成 zip 上傳、Codex 可以用 <code>$skill-installer</code> 或直接放進它掃描的路徑，見第九節）。但若要在 Claude Code 裡提供可安裝、可版本化、可持續更新的發布體驗，通常會再包一層 plugin，也就是一個 <code>.claude-plugin/plugin.json</code> 加上放在根目錄的 <code>skills/</code>（欄位與資料夾配置見<a href="extensions.html">SKILL、Plugin、MCP 與 Subagent</a>）。這裡只需要記住一件事：<strong>一個 plugin 底下可以放不只一個 SKILL</strong>，這次的案例就是同一個 plugin（<code>thesis-toolkit</code>）底下放了 <code>research-direction-finding</code>、<code>research-question-audit</code> 與 <code>academic-writing-discipline</code> 三個 SKILL 資料夾（最後一個 0.7.0 起已移除）。</p>
 <p><strong>要讓別人透過 <code>/plugin install</code> 裝得到，還需要再包一層：marketplace。</strong> Marketplace 是由 <code>.claude-plugin/marketplace.json</code> 定義的 plugin 目錄，裡面列出這個 marketplace 收錄哪些 plugin、各自的原始碼在哪裡。它不一定要是獨立的 repo，<code>marketplace.json</code> 裡每個 plugin 的 <code>source</code> 欄位可以用 <code>./plugins/&lt;plugin名稱&gt;</code> 這種相對路徑，直接指向同一個 repo 底下的資料夾。使用者的安裝流程分兩步：先把 marketplace 加進自己的 Claude Code（<code>/plugin marketplace add &lt;repo擁有者&gt;/&lt;marketplace repo&gt;</code>），再從這個 marketplace 裡挑要裝的 plugin（<code>/plugin install &lt;plugin名稱&gt;@&lt;marketplace名稱&gt;</code>）。</p>
-<p>這次實際的案例，就是同一個 repo 同時當 marketplace 也裝 plugin：repo 根目錄的 <code>.claude-plugin/marketplace.json</code> 用相對路徑指向同一個 repo 裡的 <code>plugins/thesis-toolkit</code>，這個 plugin 底下的 <code>skills/</code> 子目錄放了三個 SKILL 資料夾。層層往下：<strong>marketplace 裝 plugin，plugin 裝 SKILL，SKILL 裝判準與參考資料</strong>，但 marketplace 跟 plugin 這兩層可以共用同一個 repo，不必分開兩個 repo 維護。</p>
+<p>這次實際的案例，就是同一個 repo 同時當 marketplace 也裝 plugin：repo 根目錄的 <code>.claude-plugin/marketplace.json</code> 用相對路徑指向同一個 repo 裡的 <code>plugins/thesis-toolkit</code>，這個 plugin 底下的 <code>skills/</code> 子目錄放了各個 SKILL 的資料夾。層層往下：<strong>marketplace 裝 plugin，plugin 裝 SKILL，SKILL 裝判準與參考資料</strong>，但 marketplace 跟 plugin 這兩層可以共用同一個 repo，不必分開兩個 repo 維護。</p>
 <hr />
 <h2 id="三架構決策先做一個階段不做全流程">三、架構決策：先做一個階段，不做全流程</h2>
 <p>想清楚這兩個概念之後，第一個要決定的不是內容，是形狀。派了一個規劃用的 agent，讀過既有教材、查過 Claude Code 的 plugin marketplace 官方格式，回來給了兩個決定：</p>
@@ -107,7 +115,7 @@
 <h2 id="四skill-一研究方向收斂怎麼做出來的">四、SKILL 一：研究方向收斂怎麼做出來的</h2>
 <p>先講清楚一件事：這其實是<strong>第三個</strong>做出來的 SKILL，時間上排在最後。放在三個 SKILL 的最前面講，是因為它在研究流程上排最前面：一個人要先有方向，才輪得到題目被稽核，才輪得到文字被修。後面兩節按實際建置的時間順序講，讀者不要誤以為建置順序也是這樣。</p>
 <p>這個 SKILL 管的是「完全沒有方向、或只有一個模糊領域興趣的人，怎麼收斂出一個具體到能寫成一句話的研究想法」。它跟研究問題稽核（下一節）刻意設計成互補：稽核是「你已經有想法，我來挑毛病」；收斂是「你還沒有想法，我陪你找」。兩者管的階段不一樣，也刻意不重疊。</p>
-<p><strong>這個定位不是憑空想出來的，是研究問題稽核 SKILL 自己留下的接口。</strong> 研究問題稽核的前置檢查段落（<code>research-question-audit/SKILL.md</code> 第 1 節）早就明文寫著：如果使用者連一個模糊方向都沒有，就告訴他「建議先用收斂漏斗（領域 → 主題 → 子題 → 題目 → 研究問題，五層逐步收斂）自己收斂出一個初步方向，帶著具體想法回來，我再幫你稽核」，然後停止，不勉強往下跑判準。這段話指名了方法（收斂漏斗），卻沒有給工具。第三個 SKILL 做的事，就是把這個被指名但沒被實作的方法，做成真正能用的工具。兩個 SKILL 的邊界因此是天然對上的，不需要事後協調。</p>
+<p><strong>這個定位不是憑空想出來的，是研究問題稽核 SKILL 自己留下的接口。</strong> 研究問題稽核的前置檢查段落（<code>research-question-audit/SKILL.md</code> 第 1 節）當時就明文寫著：如果使用者連一個模糊方向都沒有，就告訴他「建議先用收斂漏斗（領域 → 主題 → 子題 → 題目 → 研究問題，五層逐步收斂）自己收斂出一個初步方向，帶著具體想法回來，我再幫你稽核」，然後停止，不勉強往下跑判準。這段話指名了方法（收斂漏斗），卻沒有給工具。第三個 SKILL 做的事，就是把這個被指名但沒被實作的方法，做成真正能用的工具。兩個 SKILL 的邊界因此是天然對上的，不需要事後協調。</p>
 <div class="admonition tip">
 <p class="admonition-title">這段的教訓</p>
 <p>一個設計良好的 SKILL，會在它拒絕服務的地方，留下下一個 SKILL 該長什麼樣的規格。研究問題稽核沒有含糊帶過「我不管這個」，而是具體寫出了替代方案的形狀（五層漏斗），這讓後續要不要做、做成什麼樣，幾乎不用重新設計。</p>
@@ -124,7 +132,7 @@
 <p class="admonition-title">這段的教訓</p>
 <p>動手改一份設定檔之前，先確認它在這套流程裡是輸入還是輸出。改在輸出物上，不只不會生效，下一次建置還會把這份修改整個抹掉。而且「我已經把它寫進去了」這種以動作為準的自我驗收完全看不出這個問題，要改成以產出物為準：去看該產生的檔案是不是真的出現，而不是看自己有沒有寫入成功。</p>
 </div>
-<p>這個 SKILL 的評測案例包含一個邊界測試：使用者已經有一句話研究想法時，SKILL 應該拒絕越界，把人交棒給研究問題稽核，而不是繼續往下引導。<strong>這組評測已經跑完</strong>（詳見第七節），結果是：使用者的一句話研究想法確實沒有被誤拉進從零收斂的流程，但實際命中這個邊界的，是 Claude Code 在三個 SKILL 同時可用時自動路由到研究問題稽核，而不是研究方向收斂自己開口說「這已超出我的範圍，交給另一個 SKILL」。效果一樣，但發生的機制跟原本設計的不完全一樣，這個落差記錄在第七節。</p>
+<p>這個 SKILL 的評測案例包含一個邊界測試：使用者已經有一句話研究想法時，SKILL 應該拒絕越界，把人交棒給研究問題稽核，而不是繼續往下引導。<strong>這組評測已經跑完</strong>（詳見第七節），結果是：使用者的一句話研究想法確實沒有被誤拉進從零收斂的流程，但實際命中這個邊界的，是 Claude Code 在三個 SKILL 同時可用時自動路由到研究問題稽核，而不是研究方向收斂自己開口說「這已超出我的範圍，交給另一個 SKILL」。效果一樣，但發生的機制跟原本設計的不完全一樣。</p>
 <hr />
 <h2 id="五skill-二研究問題稽核怎麼做出來的">五、SKILL 二：研究問題稽核怎麼做出來的</h2>
 <p>第一個做的 SKILL，管的是「這個研究問題站不站得住腳」，跟文字寫得好不好無關。</p>
@@ -137,7 +145,7 @@
 <p>第二個做的 SKILL，管的是「這段文字寫得對不對、像不像人寫的、論證撐不撐得住」，跟研究設計邏輯無關，兩者刻意分工、互不重疊。</p>
 <p><strong>素材來源</strong>：一份完整的中文學術寫作紀律頁面，涵蓋因果動詞紀律、句子的構句原則、台灣學術用語對照表、APA 7 中文化格式、連接詞與標點慣例、去 AI 感的十二個特徵。這一頁本來就整理得夠完整，是這次提煉起來最直接的素材。</p>
 <p><strong>提煉過程</strong>：把原本頁面裡的替換表、grep 自檢指令、正反例整理成一個「單輪結構化輸出」的判準庫：使用者貼一段文字進來，一次跑完全部判準，輸出一份標明嚴重程度、原句、問題、改法的清單，不追問、不分多輪。</p>
-<p><strong>中途的一次規則修正</strong>：草稿寫進 SKILL 的第一版，把「橫斷面研究不能寫因果」的規則照搬，而且搬得比原意更死，「影響」跟「導致」一樣被列進了同一張禁用詞清單。使用者看過草稿後指出這是錯的：問卷調查在同時符合三個條件時（理論文獻支持因果方向、用迴歸或路徑分析明確區分自變數與依變數、模型中控制了背景變數），寫「具有顯著正向影響」是可以接受、甚至是安全專業的慣例寫法，不該一律判定不通過。真正該抓的問題，是<strong>同一句話或同一節裡因果語言與相關語言前後矛盾</strong>，而不是「用了『影響』這個詞」本身。這個修正同時套用回原始教材與 SKILL 本身，兩邊的判準現在是一致的。</p>
+<p><strong>中途的一次規則修正</strong>：草稿寫進 SKILL 的第一版，把「橫斷面研究不能寫因果」的規則照搬，而且搬得比原意更死，「影響」跟「導致」一樣被列進了同一張禁用詞清單。使用者看過草稿後指出這是錯的：問卷調查在同時符合三個條件時（理論文獻支持因果方向、用迴歸或路徑分析明確區分自變數與依變數、模型中控制了背景變數），寫「具有顯著正向影響」是可以接受、甚至是安全專業的慣例寫法，不該一律判定不通過。真正該抓的問題，是<strong>同一句話或同一節裡因果語言與相關語言前後矛盾</strong>，而不是「用了『影響』這個詞」本身。這個修正當時同時套用回原始教材與 SKILL 本身。</p>
 <div class="admonition warning">
 <p class="admonition-title">這段的教訓</p>
 <p>先寫死一條規則，再被使用者的實務經驗糾正，這件事會反覆發生，不是寫錯一次就永遠不會再錯。規則寫得越死、越像非黑即白的禁用詞清單，越容易忽略「有條件允許」這種真實世界常見的中間狀態。</p>
@@ -145,7 +153,7 @@
 <p><strong>評測後補的一個輸出格式缺口</strong>：見下一節。</p>
 <hr />
 <h2 id="七用-skill-creator-做評測誠實面對差異不大">七、用 skill-creator 做評測：誠實面對「差異不大」</h2>
-<p>兩個 SKILL 都寫完規則，不代表真的有用。使用者提醒了一件容易被忽略的事：<strong>要檢查的不只是「觸發時機準不準」（該用的時候有沒有自動叫用），還有「用了之後輸出品質真的比較好嗎」</strong>。這兩件事都不能靠感覺判斷。</p>
+<p>規則寫完，不代表真的有用。使用者提醒了一件容易被忽略的事：<strong>要檢查的不只是「觸發時機準不準」（該用的時候有沒有自動叫用），還有「用了之後輸出品質真的比較好嗎」</strong>。這兩件事都不能靠感覺判斷。</p>
 <p>於是叫用了 Anthropic 官方的 <code>skill-creator</code> plugin，對三個 SKILL 各自跑過完整的評測流程：設計一組測試案例、平行跑「有 SKILL」跟「沒有 SKILL 的基準版」兩條線做比較、用可量化的判準逐項打分、最後產出一份 benchmark 報告。研究方向收斂在前兩輪評測時還不存在，是後補的第三輪，5 個測試案例整體結果為正向（有 SKILL 那組的判準通過率平均比沒有 SKILL 高出三成左右），其中差距最大的一題是「使用者答不出方向該不該繼續追問」：有 SKILL 引導時正確判斷該停下來送去讀文獻，沒有引導時則是換個問法繼續追問，這正好是 SKILL 補上使用者自己想不到的判準的典型例子。</p>
 <p>評測結果誠實得有點意外：Sonnet 5 本身對這類任務的基礎能力並不弱，SKILL 帶來的差異化價值，<strong>不是「解鎖一個模型原本做不到的能力」，而是保證判準的完整覆蓋、把用詞固定在同一套判準庫裡、讓輸出格式一致到可以規模化比較</strong>。換句話說，SKILL 的價值更接近「品管流程」，不是「能力升級」。</p>
 <p>評測過程也真的在學術寫作品質稽核那個 SKILL 上抓到一個產品缺口：報告只列出診斷出來的問題清單，漏了一項使用者實際會需要的輸出，也就是<strong>把診斷出來的問題整合成一句可以直接拿去用的完整修改句</strong>。單看問題清單，使用者還是得自己動手把好幾條建議兜成一句話；補上這個輸出項之後，才算真正把「知道哪裡錯」跟「怎麼改」接起來。</p>
@@ -161,7 +169,7 @@
 <p>於是加了第二階段：報告結尾主動邀請使用者「要不要一項一項帶你想清楚」，使用者同意後才切換成引導模式，依邏輯先後排序待處理項目，一次只問一項，避免同一個問題來回問超過兩次導致卡死，答不出來就先記下待查證，往下一項走。這個設計刻意跟第一階段的「一次跑完全部判準」分開，不混在一起，是因為兩者的節奏根本不一樣：稽核要快、要一次看到全貌；引導要慢、要一次只處理一件事。</p>
 <hr />
 <h2 id="九最終產出怎麼安裝">九、最終產出：怎麼安裝</h2>
-<p>完成的東西是一個 repo，<a href="https://github.com/wayhong0928/mis-thesis-skills">wayhong0928/mis-thesis-skills</a>（MIT 授權，公開），同時身兼 marketplace 跟 plugin 容器：根目錄的 <code>.claude-plugin/marketplace.json</code> 用相對路徑指向同一個 repo 裡的 <code>plugins/thesis-toolkit</code>，plugin 底下有三個 SKILL：研究方向收斂、研究問題稽核，跟學術寫作品質稽核。三個 SKILL 可以先後套用在同一份草稿上，互不重疊。</p>
+<p>完成的東西是一個 repo，<a href="https://github.com/wayhong0928/mis-thesis-skills">wayhong0928/mis-thesis-skills</a>（MIT 授權，公開），同時身兼 marketplace 跟 plugin 容器：根目錄的 <code>.claude-plugin/marketplace.json</code> 用相對路徑指向同一個 repo 裡的 <code>plugins/thesis-toolkit</code>，plugin 底下現在有兩個 SKILL：研究方向收斂和研究問題稽核。</p>
 <p>不同介面的安裝方式不一樣，因為不是每個介面都支援 plugin marketplace 這套格式：</p>
 <div class="tablewrap"><table>
 <thead>
@@ -181,7 +189,7 @@
 </tr>
 <tr>
 <td><strong>Claude.ai 網頁版</strong></td>
-<td>付費方案（Pro、Max、Team、Enterprise）可在 Customize → Plugins 直接安裝 plugin，也可以用 Add marketplace 加入 GitHub repository 或 git URL；步驟見下方。只想裝單一 SKILL、不想動用 marketplace 時，仍可在 Customize → Skills 上傳單一資料夾包的 zip。要注意 Claude.ai 的 <code>description</code> 欄位上限只有 200 字元，比 Claude Code 短，同一份 SKILL 搬過去可能要把 description 重寫得更精簡</td>
+<td>付費方案（Pro、Max、Team、Enterprise）可在 Customize → Plugins 直接安裝 plugin，也可以用 Add marketplace 加入 GitHub repository 或 git URL；步驟見下方。只想裝單一 SKILL、不想動用 marketplace 時，仍可在 Customize → Skills 上傳單一資料夾包的 zip。上傳時 <code>description</code> 最多 1,024 字元、<code>name</code> 最多 64 字元[6]</td>
 </tr>
 <tr>
 <td><strong>OpenAI Codex</strong></td>
@@ -203,7 +211,7 @@
 <p>第二行，安裝這個 marketplace 裡面實際的 plugin：</p>
 <pre><code>/plugin install thesis-toolkit@mis-thesis-skills
 </code></pre>
-<p><code>thesis-toolkit@mis-thesis-skills</code> 這個寫法讀作「安裝 <code>mis-thesis-skills</code> 這個 marketplace 裡名叫 <code>thesis-toolkit</code> 的 plugin」。一個 marketplace 底下可能放不只一個 plugin，所以要指名裝哪一個，不能只寫 marketplace 名稱。兩行都成功後，開一個新對話，三個 SKILL（研究方向收斂、研究問題稽核、學術寫作品質稽核）就會依你貼的內容自動被叫用，不用再手動切換或啟用。</p>
+<p><code>thesis-toolkit@mis-thesis-skills</code> 這個寫法讀作「安裝 <code>mis-thesis-skills</code> 這個 marketplace 裡名叫 <code>thesis-toolkit</code> 的 plugin」。一個 marketplace 底下可能放不只一個 plugin，所以要指名裝哪一個，不能只寫 marketplace 名稱。兩行都成功後，開一個新對話，兩個 SKILL（研究方向收斂、研究問題稽核）就會依你貼的內容自動被叫用，不用再手動切換或啟用。</p>
 <p><strong>方法二：互動選單（滑鼠點選，不用背指令）</strong></p>
 <p>在對話框只打 <code>/plugin</code>（後面不接任何字），會跳出一個分頁式介面，用 Tab 或 Shift+Tab 在分頁間切換，分頁名稱是 <strong>Discover</strong>（瀏覽可裝的 plugin）、<strong>Installed</strong>（已裝清單）、<strong>Marketplaces</strong>（管理 marketplace 來源）、<strong>Errors</strong>、<strong>Stats</strong>。操作順序：</p>
 <ol>
@@ -230,13 +238,13 @@ https://github.com/wayhong0928/mis-thesis-skills
 <li>選 <strong>Add from a repository</strong>，欄位填入 <code>wayhong0928/mis-thesis-skills</code>（GitHub repository 或 git URL 都接受）。</li>
 <li>加入後回到 Plugins 分頁點 <strong>Browse plugins</strong>，找到 <code>thesis-toolkit</code> 裝上去。</li>
 </ol>
-<p>只想裝單一 SKILL、不想管 marketplace 時，另一條路是把單個 SKILL 資料夾包成 zip，在 Customize → Skills 手動上傳；這條路才需要注意 200 字元的 <code>description</code> 上限。</p>
+<p>只想裝單一 SKILL、不想管 marketplace 時，另一條路是把單個 SKILL 資料夾包成 zip，在 Customize → Skills 手動上傳；<code>description</code> 最多 1,024 字元。</p>
 <p>這條路的 frontmatter 也比 Claude Code 窄。Claude Code 接受它文件裡列的所有欄位，但上傳到 claude.ai、走 Skills API，或用 anthropics/skills 的 <code>package_skill.py</code> 打包時，只能用 Agent Skills 規格裡的 <code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code>、<code>metadata</code>、<code>allowed-tools</code>[1]。多放了規格不允許的欄位，打包或上傳會直接報錯失敗，不會略過那個欄位[1]。動態注入這類只有 Claude Code 才有的內文功能，在 claude.ai 對話和 API 裡也不會作用[1]。</p>
 <hr />
 <h2 id="十沒有-claude-codecodex也沒有付費方案的讀者手動版怎麼用">十、沒有 Claude Code／Codex、也沒有付費方案的讀者：手動版怎麼用</h2>
-<p>三個 SKILL 都公開在 <a href="https://github.com/wayhong0928/mis-thesis-skills">wayhong0928/mis-thesis-skills</a>，<code>plugins/thesis-toolkit/skills/&lt;skill名稱&gt;/</code> 底下。但不是每個人都有 Claude Code、Cowork 或付費的 Claude.ai／Codex 帳號。如果你只有免費額度的 ChatGPT、Gemini，或 Claude.ai 網頁版的免費對話（裝不了 plugin），一樣可以用這三個 SKILL 的判準，只是要自己動手貼，不能靠 <code>/plugin install</code> 或網頁版的 Add marketplace。</p>
+<p>兩個 SKILL 都公開在 <a href="https://github.com/wayhong0928/mis-thesis-skills">wayhong0928/mis-thesis-skills</a>，<code>plugins/thesis-toolkit/skills/&lt;skill名稱&gt;/</code> 底下。但不是每個人都有 Claude Code、Cowork 或付費的 Claude.ai／Codex 帳號。如果你只有免費額度的 ChatGPT、Gemini，或 Claude.ai 網頁版的免費對話（裝不了 plugin），一樣可以用它們的判準。只想直接用的話，論文指南有兩段<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html#skill-lite">濃縮好的提示詞</a>，複製就能貼。下面講的是怎麼把任何一個 SKILL 完整貼給對話式 AI。</p>
 <h3 id="為什麼不能直接把-skillmd-整份貼過去就好">為什麼不能直接把 SKILL.md 整份貼過去就好</h3>
-<p>第二節解釋過，SKILL 的運作靠 progressive disclosure：<code>SKILL.md</code> 本身只是骨架，正文提到「詳見 <code>references/xxx.md</code>」的地方，是 Claude Code 在真的需要時才把那份檔案的內容展開讀進來。手動貼給一個沒有這層機制的對話工具時，這個展開動作不會自動發生，AI 只會看到「詳見 references/xxx.md」這句話，卻拿不到那份檔案的實際內容，等於叫它去查一張它手上沒有的表。三個 SKILL 裡最依賴 <code>references/</code> 的判準（研究缺口的五種定義、六種壞題目的判準、因果動詞的完整規則），沒有這份展開，正文的檢查點會變成空殼。</p>
+<p>第二節解釋過，SKILL 的運作靠 progressive disclosure：<code>SKILL.md</code> 本身只是骨架，正文提到「詳見 <code>references/xxx.md</code>」的地方，是 Claude Code 在真的需要時才把那份檔案的內容展開讀進來。手動貼給一個沒有這層機制的對話工具時，這個展開動作不會自動發生，AI 只會看到「詳見 references/xxx.md」這句話，卻拿不到那份檔案的實際內容，等於叫它去查一張它手上沒有的表。最依賴 <code>references/</code> 的判準（例如研究缺口的五種定義、六種壞題目的判準），沒有這份展開，正文的檢查點會變成空殼。</p>
 <h3 id="判斷哪些-references-非貼不可">判斷哪些 references 非貼不可</h3>
 <p>不是每份 <code>references/</code> 檔案都同等重要。判斷標準是：<strong>拿掉這份檔案，正文的判準還能不能被具體執行</strong>。能執行的可以先省，效果打折但堪用；不能執行的一定要貼，否則對應的檢查點直接失效。</p>
 <div class="tablewrap"><table>
@@ -255,13 +263,8 @@ https://github.com/wayhong0928/mis-thesis-skills
 </tr>
 <tr>
 <td>研究問題稽核</td>
-<td><code>gap-and-innovation.md</code>、<code>question-forms.md</code>、<code>audit-checklist.md</code>（三份分別對應檢查點 A、E、C+D+G），建議整組一起貼</td>
-<td>無，三份都是必要展開</td>
-</tr>
-<tr>
-<td>學術寫作品質稽核</td>
-<td><code>sentence-and-causal.md</code>、<code>taiwan-usage-apa.md</code>、<code>ai-flavor-and-common-errors.md</code><sup id="fnref:fresh4"><a class="footnote-ref" href="#fn:fresh4">4</a></sup>（分別對應因果動詞、用語格式、去 AI 感三大判準）</td>
-<td><code>chapter-structure.md</code>（只在稽核緒論或方法章草稿時才用得到）、<code>grep-checks.sh</code>（本機批次檢查用，貼給對話式 AI 沒有意義）</td>
+<td><code>gap-and-innovation.md</code>、<code>question-forms.md</code>、<code>audit-checklist.md</code>（三份分別對應檢查點 A、E、C+D+F+G），建議整組一起貼</td>
+<td><code>full-report.md</code>（只有要逐項報告或質詢清單時才用）</td>
 </tr>
 </tbody>
 </table></div>
@@ -272,7 +275,7 @@ https://github.com/wayhong0928/mis-thesis-skills
 <li>依上表把 SKILL.md 正文與判斷為必要的 references 全文貼進去，每一份前面加一行「以下是 <code>xxx.md</code> 的內容」方便 AI 分辨來源。</li>
 <li>最後加一句<strong>「請完全按照上面的規則跑，不要用你自己的判斷取代規則裡寫的判準，也不要省略任何一個檢查點」</strong>。這句話是必要的：沒有 SKILL 機制強制觸發時，AI 有時會混用自己既有的知識回答，反而稀釋掉判準的一致性。</li>
 </ol>
-<p>以研究問題稽核為例，起手式長這樣（其餘兩個 SKILL 依樣造句）：</p>
+<p>以研究問題稽核為例，起手式長這樣（另一個 SKILL 依樣造句）：</p>
 <pre><code>你現在要扮演「研究問題稽核」的角色。以下依序貼給你四份文件：
 ① 完整的稽核流程與輸出格式規範
 ② 五種研究缺口的判準與例句
@@ -316,7 +319,7 @@ https://github.com/wayhong0928/mis-thesis-skills
 <h3 id="5-正反例與紅線標注">5. 正反例與紅線標注</h3>
 <p>容易被誤解的規則，配一組具體的例子：什麼情況該判不通過，什麼情況其實是例外、可以放行。規則用講的容易顯得抽象，配上例子才真正可執行，這也是最容易被漏掉、但最值得花時間補的一步。</p>
 <h3 id="6-用真實評測驗證不要只憑直覺">6. 用真實評測驗證，不要只憑直覺</h3>
-<p>寫完不代表有用。找一組測試案例，實際比較「有這個 SKILL」跟「沒有這個 SKILL」的輸出差在哪裡，用可量化的方式打分，不要只憑感覺覺得「應該有幫助」。如果評測結果顯示差異不大，誠實面對這個結果，去想 SKILL 真正的價值在哪裡（通常是一致性與覆蓋率，而不是能力升級），而不是硬凹一個好看的結論。</p>
+<p>寫完不代表有用。找一組測試案例，實際比較「有這個 SKILL」跟「沒有這個 SKILL」的輸出差在哪裡，用可量化的方式打分，不要只憑感覺覺得「應該有幫助」。再加一組「沒有 SKILL，但提示詞寫得好」：這組就夠好的話，不用做成 SKILL。如果評測結果顯示差異不大，誠實面對這個結果，去想 SKILL 真正的價值在哪裡（通常是一致性與覆蓋率，而不是能力升級），而不是硬凹一個好看的結論。</p>
 <p>官方文件也把「有沒有觸發」和「觸發之後有沒有用」分開看。看到 skill 被觸發，只代表 Claude 找到它，不代表它照你的意思做了；要分別量 Claude 在該用的 prompt 上有沒有叫用，以及叫用之後的輸出符不符合預期[1]。官方建議的做法是收集幾個實際會遇到的 prompt，每個都在新的 session 裡跑兩次，一次開著 skill、一次關掉，再比較結果；<code>skill-creator</code> plugin 可以在 Claude Code 裡自動跑這套比較[1]。</p>
 <p>評測之前，先確認 frontmatter 沒寫壞。YAML 解析失敗時 skill 照樣載入，但欄位全空，Claude 比對不到 <code>description</code>，看起來就像「沒觸發」[1]。對 skills 資料夾跑一次 <code>claude plugin validate</code>，例如 <code>claude plugin validate .claude/skills</code>（v2.1.233 起），就能找出解析失敗的 <code>SKILL.md</code>[1]。裝了一陣子之後，再用 <code>/skill-doctor</code>（v2.1.252 起）看每個 skill 每回合佔多少 context、多常被用到，決定哪些該關[1]。</p>
 <h3 id="7-分層發布">7. 分層發布</h3>
@@ -327,12 +330,12 @@ https://github.com/wayhong0928/mis-thesis-skills
 <li>起點是一條很多教學都提過的經驗法則：連續貼第三次同樣的提示詞，就該包成 SKILL。這次是親自示範一次完整的過程，案例雖然取材自論文寫作，方法本身跟領域無關。</li>
 <li>SKILL 是資料夾＋<code>SKILL.md</code>，靠 <code>description</code> 決定觸發時機，用 progressive disclosure 分層展開內容，平常不佔用對話脈絡；Plugin 是把多個 SKILL 包起來、在 Claude Code 裡可安裝可分享的單位（Claude.ai 直接上傳 zip、Codex 直接放進掃描路徑則不需要 Plugin 這層）；Marketplace 是由 <code>.claude-plugin/marketplace.json</code> 定義的 plugin 目錄，可以獨立成一個 repo，也可以跟它收錄的 plugin 放在同一個 repo，要先加 marketplace 再裝 plugin。</li>
 <li>架構決策先做窄後做寬：單一階段起步，用 plugin marketplace 格式，未來加階段只是加資料夾，不用重新設計。</li>
-<li>三個 SKILL 的分工清楚：一個管還沒有方向的人怎麼收出一個方向，一個管研究設計邏輯站不站得住腳，一個管文字與格式品質，互不重疊，也各自從不同的來源提煉。</li>
+<li>當時三個 SKILL 分工清楚：一個管還沒有方向的人怎麼收出一個方向，一個管研究設計邏輯站不站得住腳，一個管文字與格式品質（0.7.0 起已移除），各自從不同的來源提煉。</li>
 <li>一個設計良好的 SKILL，會在它拒絕服務的地方留下下一個 SKILL 該長什麼樣的規格：研究問題稽核指名了收斂漏斗這個方法卻沒給工具，第三個 SKILL 補的正是那個工具。</li>
 <li>同一個目標下的不同起點，未必都該走同一條流程：延伸老師計畫這條起步策略本質是可行性判斷，不是興趣判斷，刻意跳過收斂漏斗直接交棒稽核，比硬塞進主流程划算。</li>
 <li>規則寫得太死一樣會出錯：因果動詞規則被使用者的實務經驗糾正，教訓是規則要留有條件允許的空間，不是非黑即白的禁用詞清單。</li>
 <li>動手改一份設定檔之前先確認它是輸入還是輸出：手動改建置產出物不但不生效，下次建置還會被整個覆寫，要用產出物本身（html 檔案是否真的出現）驗收，不能只看自己有沒有寫入成功。</li>
-<li>評測不能省，而且要誠實面對「差異不大」這種結果：SKILL 的價值常常是一致性與覆蓋率，不是能力升級；評測也真的抓到一個輸出格式的缺口並修好。三個 SKILL 目前都已完成評測。</li>
+<li>評測不能省，而且要誠實面對「差異不大」這種結果：SKILL 的價值常常是一致性與覆蓋率，不是能力升級；評測也真的抓到一個輸出格式的缺口並修好。三個 SKILL 當時都做過評測，後來加上和提示詞的比較，才決定拿掉一個。</li>
 <li>結構化檢查清單本身也可能變成新的盲點：一次評測抓到判準本身把稽核者的注意力鎖進清單規定要查的點，反而錯過清單沒設計到的更深層問題：沒有清單的基準版靠一般批判性閱讀，反而抓到了清單版漏掉的核心破綻。清單保證覆蓋率，不保證沒有盲區，這兩者不能混為一談。</li>
 <li>稽核報告只列問題清單還不夠，主動邀請、同意才進入的逐項引導模式，是把「知道有問題」帶到「解決問題」的關鍵一步。</li>
 <li>同一份 SKILL 在不同介面能不能裝、怎麼裝不一樣，動手包裝前先確認目標介面支不支援 plugin marketplace 格式；Codex 走的是 <code>.agents/skills</code> 這條完全不同的路徑，有自己的 <code>$skill-installer</code> 安裝指令。</li>
@@ -352,13 +355,13 @@ https://github.com/wayhong0928/mis-thesis-skills
 <tbody>
 <tr>
 <td>[1]</td>
-<td>Extend Claude with skills（SKILL.md 結構、放置位置）<sup id="fnref:fresh5"><a class="footnote-ref" href="#fn:fresh5">5</a></sup></td>
+<td>Extend Claude with skills（SKILL.md 結構、放置位置）<sup id="fnref:fresh5"><a class="footnote-ref" href="#fn:fresh5">4</a></sup></td>
 <td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td>
 </tr>
 <tr>
 <td>[2]</td>
 <td>Plugin manifest reference（plugin.json、目錄結構限制）</td>
-<td><a href="https://code.claude.com/docs/en/plugins/manifest-reference">https://code.claude.com/docs/en/plugins/manifest-reference</a><sup id="fnref:fresh6"><a class="footnote-ref" href="#fn:fresh6">6</a></sup></td>
+<td><a href="https://code.claude.com/docs/en/plugins/manifest-reference">https://code.claude.com/docs/en/plugins/manifest-reference</a><sup id="fnref:fresh6"><a class="footnote-ref" href="#fn:fresh6">5</a></sup></td>
 </tr>
 <tr>
 <td>[3]</td>
@@ -377,13 +380,13 @@ https://github.com/wayhong0928/mis-thesis-skills
 </tr>
 <tr>
 <td>[6]</td>
-<td>How to create custom skills（Claude.ai 的 <code>description</code> 200 字元上限）</td>
+<td>How to create custom skills（<code>description</code> 上限 1,024 字元，2026-12-24 查）</td>
 <td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></td>
 </tr>
 <tr>
 <td>[7]</td>
 <td>Create a marketplace（marketplace 可與 plugin 同一個 repo，相對路徑 <code>source</code>）</td>
-<td><a href="https://code.claude.com/docs/en/plugins/create-marketplace">https://code.claude.com/docs/en/plugins/create-marketplace</a><sup id="fnref:fresh7"><a class="footnote-ref" href="#fn:fresh7">7</a></sup></td>
+<td><a href="https://code.claude.com/docs/en/plugins/create-marketplace">https://code.claude.com/docs/en/plugins/create-marketplace</a><sup id="fnref:fresh7"><a class="footnote-ref" href="#fn:fresh7">6</a></sup></td>
 </tr>
 </tbody>
 </table></div>
@@ -400,17 +403,14 @@ https://github.com/wayhong0928/mis-thesis-skills
 <li id="fn:fresh3">
 <p>2026-10-05 依官方原文更新，出處：<a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude">https://support.claude.com/en/articles/13837440-use-plugins-in-claude</a>&#160;<a class="footnote-backref" href="#fnref:fresh3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
-<li id="fn:fresh4">
-<p>2026-10-05 依 thesis-toolkit 的 CHANGELOG 更新，出處：<a href="https://github.com/wayhong0928/mis-thesis-skills/blob/main/plugins/thesis-toolkit/CHANGELOG.md">https://github.com/wayhong0928/mis-thesis-skills/blob/main/plugins/thesis-toolkit/CHANGELOG.md</a>&#160;<a class="footnote-backref" href="#fnref:fresh4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
-</li>
 <li id="fn:fresh5">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a>&#160;<a class="footnote-backref" href="#fnref:fresh5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a>&#160;<a class="footnote-backref" href="#fnref:fresh5" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:fresh6">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/plugins/manifest-reference">https://code.claude.com/docs/en/plugins/manifest-reference</a>&#160;<a class="footnote-backref" href="#fnref:fresh6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/plugins/manifest-reference">https://code.claude.com/docs/en/plugins/manifest-reference</a>&#160;<a class="footnote-backref" href="#fnref:fresh6" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:fresh7">
-<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/plugins/create-marketplace">https://code.claude.com/docs/en/plugins/create-marketplace</a>&#160;<a class="footnote-backref" href="#fnref:fresh7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>2026-10-05 依官方原文更新，出處：<a href="https://code.claude.com/docs/en/plugins/create-marketplace">https://code.claude.com/docs/en/plugins/create-marketplace</a>&#160;<a class="footnote-backref" href="#fnref:fresh7" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
