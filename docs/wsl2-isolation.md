@@ -2,7 +2,7 @@
 
 > 查證日期：2026-10-10。WSL、Claude Code、Codex 的文件都改得很快，請以官方最新說明為準。本頁沒有實測任何隔離行為：寫「預期」的地方都出自官方文件，沒有官方句子撐的地方標「推論」。
 
-想讓 Claude Code 或 Codex 放手做事，又怕它動到主機，很多人的第一個念頭是「丟進 WSL2 就好」。這頁先說明 WSL2 預設並沒有把 Linux 和 Windows 隔開，再把一個獨立的實驗 distro 調成比較封閉的狀態，最後講備份與還原。agent 自己的沙箱（Claude Code 的 `/sandbox`、Codex 的 sandbox mode）放在下一頁[Coding agent 沙箱](agent-sandbox.md)；還不確定自己需要哪幾層，可以先用那頁的[選擇器](agent-sandbox.md#一先選要疊幾層)。
+想讓 Claude Code 或 Codex 放手做事，又怕它動到主機，很多人的第一個念頭是「丟進 WSL2 就好」。這頁先說明 WSL2 預設並沒有把 Linux 和 Windows 隔開，再把一個獨立的實驗 distro 調成比較封閉的狀態，最後講備份與還原。agent 自己的沙箱（Claude Code 的 `/sandbox`、Codex 的 sandbox mode）是另外一層，見 [Claude Code](https://code.claude.com/docs/en/sandboxing) 和 [Codex](https://learn.chatgpt.com/docs/sandboxing) 的官方說明。兩層擋的東西不同，這頁擋的是通往 Windows 的路，agent 的沙箱擋的是 distro 裡面的寫入和網路連線。
 
 ## 一、WSL2 是什麼
 
@@ -10,7 +10,7 @@ WSL（Windows Subsystem for Linux）讓你在 Windows 上直接跑 Linux 發行�
 
 家用版可以用。Microsoft FAQ 原文：「WSL 2 is available on all Desktop SKUs where WSL is available, including Windows 10 Home and Windows 11 Home.」WSL2 需要兩個 Windows 功能：「Virtual Machine Platform」（Hyper-V 的子集）和「Windows Subsystem for Linux」[3]。
 
-下一頁的兩個 agent 沙箱都只支援 WSL2，不支援 WSL1（出處見該頁），所以本頁一律以 WSL2 為準。
+在 Windows 上要用 Claude Code 的沙箱，也得跑在 WSL2 裡[13]，所以本頁一律以 WSL2 為準。
 
 ## 二、WSL2 跟 Windows 的邊界在哪
 
@@ -70,7 +70,7 @@ wsl -l -v
 
 ### 步驟 1：從乾淨的 distro 複製一份
 
-`wsl --export` 匯出的是整個 distro 的快照[8]，`wsl --import` 再把它匯入成一個新名字的 distro[8]。以下假設你的 `Ubuntu` 是剛裝好的乾淨狀態，要匯入的新 distro 叫 `agent-lab`。Microsoft 的範例會先建好要存放 distro 的資料夾[9]：
+`wsl --export` 匯出的是整個 distro 的快照[8]，`wsl --import` 再把它匯入成一個新名字的 distro[8]。以下假設你的 `Ubuntu` 是剛裝好的乾淨狀態，要匯入的新 distro 叫 `agent-lab`。Microsoft 的範例會先建好要存放 distro 的資料夾[9]。本頁的路徑都用 D 槽當例子，沒有 D 槽就換成你有的磁碟，例如 `C:\wsl`：
 
 ```powershell
 mkdir D:\wsl\base
@@ -96,7 +96,7 @@ usermod -aG sudo xiaoming
 
 ### 步驟 3：用產生器寫 `wsl.conf`
 
-勾選你要關掉的通道，下方會即時產生 `/etc/wsl.conf` 的內容和對應的代價。目前還是 root 的話，用 `nano /etc/wsl.conf` 之類的編輯器打開。檔案裡原本就有內容的話（例如 `[boot]` 段），保留原有段落，只新增或修改產生器列出的這幾段；整份覆蓋可能把 systemd 之類的設定一起拿掉，下一頁的 `sudo systemctl reload apparmor` 就可能失敗（推論）。
+勾選你要關掉的通道，下方會即時產生 `/etc/wsl.conf` 的內容和對應的代價。目前還是 root 的話，用 `nano /etc/wsl.conf` 之類的編輯器打開。檔案裡原本就有內容的話（例如 `[boot]` 段），保留原有段落，只新增或修改產生器列出的這幾段；整份覆蓋可能把 systemd 之類的設定一起拿掉（推論）。
 
 <style>
 .wsx-panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; margin: 1.2rem 0 1.6rem; }
@@ -210,7 +210,7 @@ wsl -d agent-lab
 | `notepad.exe` | 啟動不了 Windows 程式 | interop 關掉會擋下啟動 Windows 程式[4] |
 
 !!! danger "這一層擋得住意外，擋不住有 root 權限的程式"
-    `/etc/wsl.conf` 是 distro 裡的一個檔案，Microsoft 也寫明關掉自動掛載後仍可手動掛載[4]。能用 root 權限的程式就能把它改回去或自己掛載（推論）。所以這一層只能讓 agent 預設碰不到 Windows，還要配合下一頁的 agent 沙箱一起用。
+    `/etc/wsl.conf` 是 distro 裡的一個檔案，Microsoft 也寫明關掉自動掛載後仍可手動掛載[4]。能用 root 權限的程式就能把它改回去或自己掛載（推論）。所以這一層只能讓 agent 預設碰不到 Windows，還要配合 agent 自己的沙箱一起用。官方也提醒，Claude Code 的 Bash 沙箱不算安全邊界，能決定 Claude 跑什麼指令的人就繞得過它，例如你讓它打開一個惡意的 repo[13]。兩層都是在減少意外，來路不明的程式碼不要靠它們擋。
 
 ## 五、備份與還原
 
@@ -262,7 +262,7 @@ Microsoft、Anthropic、OpenAI 三方文件的方向一致：給 agent 用的專
 - [ ] `whoami`、`ls /mnt/c`、`notepad.exe` 三個檢查都符合預期
 - [ ] 把調好的 `agent-lab` 匯出一份備份
 - [ ] 專案放在 `agent-lab` 的家目錄底下，不放 `/mnt/c`
-- [ ] 接著到[下一頁](agent-sandbox.md)裝 agent 的沙箱
+- [ ] 照[官方說明](https://code.claude.com/docs/en/sandboxing)打開 agent 自己的沙箱
 
 <script>
 (function () {
@@ -305,15 +305,6 @@ Microsoft、Anthropic、OpenAI 三方文件的方向一致：給 agent 用的專
 })();
 </script>
 
-## 本頁重點回顧
-
-- WSL2 用一台代管的虛擬機跑 Linux，所有 distro 共用這台虛擬機；家用版也能用。
-- 預設的 WSL2 會把 C 槽掛在 `/mnt/c`、允許從 Linux 啟動 Windows 程式、把 Windows 的 PATH 併進來，這些通道都要自己關。
-- 關的方法是在實驗 distro 的 `/etc/wsl.conf` 設 `[automount] enabled=false` 與 `[interop] enabled=false`、`appendWindowsPath=false`；`.wslconfig` 是全域設定，會影響所有 distro。
-- 有 root 權限的程式改得回這些設定，所以這一層要跟 agent 的沙箱一起用。
-- 用 `wsl --export`／`wsl --import` 備份與還原；`wsl --unregister` 會永久刪除。
-- 給 agent 的專案放在 Linux 檔案系統，速度比較快，也配合得上關掉自動掛載的設定。
-
 ## 資料來源
 
 | 標記 | 來源 | URL |
@@ -330,5 +321,6 @@ Microsoft、Anthropic、OpenAI 三方文件的方向一致：給 agent 用的專
 | [10] | Claude Code Troubleshooting（WSL 跨檔案系統搜尋結果變少） | <https://code.claude.com/docs/en/troubleshooting> |
 | [11] | Codex：WSL（`/mnt/c` 較慢、放 Linux 家目錄） | <https://learn.chatgpt.com/docs/windows/wsl> |
 | [12] | Claude Code Troubleshoot installation（WSL2 登入貼登入碼、`appendWindowsPath` 的提醒） | <https://code.claude.com/docs/en/troubleshoot-install> |
+| [13] | Claude Code：Bash sandboxing（支援平台、沙箱不算安全邊界的警告，2026-12-24 查） | <https://code.claude.com/docs/en/sandboxing> |
 
-延伸：[Coding agent 沙箱：Claude Code 與 Codex](agent-sandbox.md)｜[Claude Code 設定總覽](official-config.md)｜[AI Agent 怎麼運作](agent-basics.md)
+延伸：[Claude Code 設定總覽](official-config.md)｜[AI Agent 怎麼運作](agent-basics.md)

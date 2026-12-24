@@ -1,6 +1,6 @@
 # 把 AI 代理的工作環境設計得可靠
 
-> 查證日期：2026-10-05。方案與功能變動快，請以官方最新說明為準。
+> 查證日期：2026-10-05。方案與功能變動快，請以官方最新說明為準。官方的 Best practices 後來整篇改寫，本頁引用它的句子取自 2026 年 9 月的版本，現在的頁面上找不到原句。
 
 前兩頁講的是[代理怎麼運作](agent-basics.md)跟[各種擴充機制解決什麼問題](extensions.md)。這頁講的是另一件事：當你把一個資料夾交給 Claude Code 或 Codex 這類代理型工具之後，怎麼把它的工作環境設計得讓人放心，什麼工作該交給誰、產出怎麼驗、說明檔為什麼不能越寫越長。這些道理來自官方對自己「harness」的說明，不是特定工具的操作手冊。
 
@@ -21,7 +21,7 @@
     | Memory | https://code.claude.com/docs/en/memory | CLAUDE.md 與 MEMORY.md 上限 |
     | Skills | https://code.claude.com/docs/en/skills | progressive disclosure |
     | Hooks guide | https://code.claude.com/docs/en/hooks-guide | hook 限制、Stop hook 驗收範例 |
-    | A Harness for Every Task | https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code | 動態 workflow |
+    | A Harness for Every Task | https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/ | 動態 workflow |
     | Effective harnesses for long-running agents | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents | 長跑任務結構 |
     | Effective context engineering | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | context 經濟學 |
     | Building effective agents | https://www.anthropic.com/engineering/building-effective-agents | 複雜度判準 |

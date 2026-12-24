@@ -21,47 +21,49 @@ REPO_URL = "https://github.com/wayhong0928/ai-agent-notes"
 
 # (檔名, 標題, 一句話說明)
 NAV = [
-    ("先搞懂工具", [
-        ("tools-compare", "AI 介面比較總表", "Claude Code、Claude Chat、Claude Desktop、Codex、ChatGPT Desktop 一張表看懂"),
-        ("free-tier", "免付費區", "不付錢也做得到的 AI 輔助工作流程"),
-        ("paid-tier", "付費區", "需要 Pro 以上或 Claude Code／Codex 才能做到的功能"),
-        ("projects", "Projects 功能", "舊版知識庫、新版 beta、Claude Code 本機專案，三種「Projects」分清楚"),
-    ]),
     ("AI Agent 原理", [
-        ("agent-basics", "AI Agent 怎麼運作", "代理迴圈、工具呼叫與上下文"),
-        ("extensions", "SKILL、Plugin、MCP 與 Subagent", "四種擴充機制各自解決什麼問題"),
-        ("mods", "Mods：在 Claude Code 裡加自己的功能", "事件、hook 與 mods API 怎麼運作，以 TODO 側欄當實例"),
-        ("subagent", "Subagent 入門與實戰", "frontmatter 全欄位、background／isolation: worktree 實際行為、SendMessage 續問、多代理成本"),
-        ("mcp", "MCP 入門與實戰", "五分鐘裝好第一個、scope／OAuth 怎麼選、Windows 踩坑實錄"),
-        ("tools-catalog", "好用工具清單", "精選審查過的官方文章、skill、plugin、MCP 與學習資源"),
+        ("agent-basics", "AI Agent 怎麼運作", "代理迴圈、上下文視窗，以及為什麼動手前要先 commit"),
+        ("extensions", "SKILL、Plugin、MCP 與 Subagent", "六種擴充機制各自解決什麼問題、常見誤用"),
         ("harness", "把 AI 代理的工作環境設計得可靠", "官方 harness 原則、驗證分級、多代理成本"),
+        ("mcp", "MCP 入門與實戰", "MCP 是什麼、scope 怎麼選、安裝前看什麼、Windows 踩坑實錄"),
+        ("tools-catalog", "裝第三方工具前怎麼看", "審查 SKILL、plugin、MCP 的步驟，和實際踩過的坑"),
     ]),
     ("實戰協作", [
-        ("claude-codex", "Claude Code + Codex 協作", "官方 plugin、直接呼叫 CLI、Cowork 的現況"),
+        ("claude-codex", "Claude Code + Codex 協作", "為什麼要兩個 agent 分工、怎麼分、踩過的坑"),
         ("skill-build", "把教材做成 SKILL", "安裝版與手動版的實作紀錄"),
-        ("claude-code-obsidian", "Claude Code 接上 Obsidian", "四條路徑、官方 CLI 與 MCP 的取捨"),
-        ("claude-code-cowork", "Claude Code + Cowork 並用", "帳號現況判斷、檔案交接工作流程、Dispatch 現況"),
+        ("claude-code-obsidian", "Claude Code 接上 Obsidian", "直接開 vault 資料夾，再用官方 CLI 補改名和搬檔"),
     ]),
     ("軟體開發流程 SDLC", [
         ("sdlc-traditional", "SDLC 與流程模型", "瀑布式、V 模型、螺旋模型、敏捷式各階段在做什麼"),
         ("dev-practices", "開發實踐：TDD、BDD、DDD 與 SDD", "寫程式時的具體方法，以及它們和 AI 代理怎麼搭配"),
         ("sdlc-ai-agent", "AI 代理時代的 SDLC", "規格、計畫、實作、驗證、交付各階段的 AI 分工"),
     ]),
-    ("官方建議設定", [
-        ("official-config", "Claude Code 設定總覽", "CLAUDE.md、rules、settings、權限怎麼寫"),
-        ("hooks-subagents", "Hooks 與 Subagent 設定", "自動化檢查與子代理定義"),
+    ("設定與隔離", [
+        ("official-config", "Claude Code 設定總覽", "CLAUDE.md 放在哪、怎麼寫，沒照做時怎麼查"),
         ("session-handoff", "跨 session 接力：session_log", "讓下一個對話接得上進度"),
-        ("checkpoints-rewind", "Checkpoints 與 /rewind：哪些能復原、哪些不能", "退回改壞的檔案與對話，以及要靠 Git 的情況"),
-        ("commands-cheatsheet", "新手指令速查", "依工作情境分組的斜線指令，含 /model、/effort、/compact"),
-    ]),
-    ("隔離與沙箱", [
         ("wsl2-isolation", "WSL2 當隔離環境", "WSL2 跟 Windows 的邊界、實驗用 distro、備份與還原"),
-        ("agent-sandbox", "Coding agent 沙箱：Claude Code 與 Codex", "/sandbox 與 Codex 沙箱怎麼裝、各層擋什麼、裝完怎麼確認"),
     ]),
     ("關於", [
-        ("about", "關於這個網站", "定位、查證原則與更新紀錄"),
+        ("about", "關於這個網站", "定位與更新紀錄"),
     ]),
 ]
+
+# 2026-12 縮站時刪掉的頁。舊網址仍產生一頁，轉到對題的官方文件。
+# 轉址頁不在 NAV 裡，所以不會進導覽、assets/index.json 和閱讀追蹤。
+# slug: (原標題, 官方文件名稱, 官方文件網址)
+REDIRECTS = {
+    "tools-compare": ("AI 介面比較總表", "Claude Code 官方文件的介面比較", "https://code.claude.com/docs/en/platforms"),
+    "free-tier": ("免付費區", "Claude 官方方案頁", "https://claude.com/pricing"),
+    "paid-tier": ("付費區", "Claude 官方方案頁", "https://claude.com/pricing"),
+    "projects": ("Projects 功能", "Claude 說明中心的 Projects 介紹", "https://support.claude.com/en/articles/9517075-what-are-projects"),
+    "claude-code-cowork": ("Claude Code + Cowork 並用", "Claude 說明中心的 Cowork 入門", "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"),
+    "agent-sandbox": ("Coding agent 沙箱：Claude Code 與 Codex", "Claude Code 官方文件的沙箱說明", "https://code.claude.com/docs/en/sandboxing"),
+    "commands-cheatsheet": ("新手指令速查", "Claude Code 官方文件的指令清單", "https://code.claude.com/docs/en/commands"),
+    "checkpoints-rewind": ("Checkpoints 與 /rewind：哪些能復原、哪些不能", "Claude Code 官方文件的 Checkpointing", "https://code.claude.com/docs/en/checkpointing"),
+    "hooks-subagents": ("Hooks 與 Subagent 設定", "Claude Code 官方文件的 hooks 指南", "https://code.claude.com/docs/en/hooks-guide"),
+    "subagent": ("Subagent 入門與實戰", "Claude Code 官方文件的 subagent 說明", "https://code.claude.com/docs/en/sub-agents"),
+    "mods": ("Mods：在 Claude Code 裡加自己的功能", "Claude Code 官方文件的 mods 總覽", "https://code.claude.com/docs/en/plugins/mods/overview"),
+}
 
 SLUG_TITLE = {}
 FLAT = []
@@ -164,14 +166,32 @@ TEMPLATE = """<!DOCTYPE html>
 
 
 SEC_DESC = {
-    "先搞懂工具": "Claude、ChatGPT、Codex 各種介面差在哪、免費能做到哪裡",
-    "AI Agent 原理": "代理怎麼運作、擴充機制是什麼",
-    "實戰協作": "多個 AI 工具怎麼分工",
+    "AI Agent 原理": "代理怎麼運作、擴充機制是什麼、裝工具前要看什麼",
+    "實戰協作": "多個 AI 工具怎麼分工，以及實際做過的紀錄",
     "軟體開發流程 SDLC": "傳統開發流程，以及 AI 代理加入後的變化",
-    "官方建議設定": "只整理官方文件的建議寫法",
-    "隔離與沙箱": "讓 agent 放手做事之前，WSL2 與沙箱怎麼疊、怎麼驗",
+    "設定與隔離": "說明檔怎麼寫、進度怎麼交接、環境怎麼隔開",
     "關於": "網站定位與更新紀錄",
 }
+
+REDIRECT_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}（已移除）｜AI Agent 筆記</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={url}">
+<link rel="canonical" href="{url}">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main id="main">
+<p>「{title}」這一頁已經移除。沒有自動跳轉的話，請點<a href="{url}">{name}</a>。</p>
+<p><a href="../index.html">回 AI Agent 筆記首頁</a></p>
+</main>
+</body>
+</html>
+"""
 
 INDEX_TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -183,6 +203,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <link rel="canonical" href="{site_url}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128218;</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/family.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -195,7 +216,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <h1>AI Agent 筆記</h1>
 <p><strong>開始用 Claude Code、Codex 這類 AI 代理工具之前，先弄懂它怎麼運作、怎麼設定，以及哪些事要自己把關。</strong></p>
 <p>Claude、Codex 與 AI 代理工具的整理筆記</p>
-<p>本站已不再定期更新，多數頁面的內容停在 2026 年 9 月到 10 月。工具與方案請以官方最新說明為準。</p>
+<p>本站已不再定期更新，各頁開頭寫有查證日期。工具與方案請以官方最新說明為準。</p>
 </header>
 
 <figure class="fam fam-shot">
@@ -206,39 +227,22 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <section class="fam fam-pains" aria-labelledby="fam-pains-h">
 <h2 id="fam-pains-h">你是不是卡在這裡</h2>
 <div class="fam-pain-grid">
-<div class="fam-pain"><b>不知道該用哪一個</b><q>網頁版、Claude Code、Codex 差在哪？要不要付錢？</q><p>先看一張比較總表，再看不付錢能做到哪裡。</p><p class="fam-go"><a href="pages/tools-compare.html">AI 介面比較總表</a><a href="pages/free-tier.html">免付費區</a></p></div>
+<div class="fam-pain"><b>不知道該用哪一個</b><q>網頁版、桌面版、終端機版差在哪？要不要付錢？</q><p>這些會一直改，直接看官方的介面比較和方案頁。</p><p class="fam-go"><a href="https://code.claude.com/docs/en/platforms">官方介面比較</a><a href="https://claude.com/pricing">官方方案頁</a></p></div>
 <div class="fam-pain"><b>每次開新對話都要重講一次</b><q>上次做到哪，能不能讓它自己記得？</q><p>先看 session_log 加 SessionStart hook 的接力做法，要直接套用就裝工作流 template。</p><p class="fam-go"><a href="pages/session-handoff.html">跨 session 接力</a><a href="https://wayhong0928.github.io/claude-workflow-template/">Claude Code 工作流 template</a></p></div>
-<div class="fam-pain"><b>怕它改壞檔案</b><q>讓 AI 代理動我的電腦，出事了怎麼退回？</q><p>先看沙箱各層擋什麼，再看哪些改動能用 /rewind 退回、哪些要靠 Git。</p><p class="fam-go"><a href="pages/agent-sandbox.html">Coding agent 沙箱</a><a href="pages/checkpoints-rewind.html">Checkpoints 與 /rewind</a></p></div>
+<div class="fam-pain"><b>怕它改壞檔案</b><q>讓 AI 代理動我的電腦，出事了怎麼退回？</q><p>先看哪些改動 /rewind 退不回去、為什麼動手前要先 commit，再看怎麼用 WSL2 把它隔開。</p><p class="fam-go"><a href="pages/agent-basics.html#動手前先-commitrewind-有些改動退不回去">動手前先 commit</a><a href="pages/wsl2-isolation.html">WSL2 當隔離環境</a></p></div>
 </div>
 </section>
-
-<!-- family:flow:start -->
-<link rel="stylesheet" href="assets/family.css">
-<div class="fam fam-flow" role="region" aria-labelledby="fam-flow-h">
-<h2 id="fam-flow-h">在整套論文流程的哪一站</h2>
-<a class="fam-guide" style="--i:0" href="https://wayhong0928.github.io/mis-thesis-guide/"><b>論文指南</b><span>每一站該怎麼做，都有一頁說明</span></a>
-<ol class="fam-stages">
-<li class="fam-stage" style="--i:1"><b>找題目</b><a class="fam-chip" href="https://github.com/wayhong0928/mis-thesis-skills">thesis-toolkit</a></li>
-<li class="fam-stage" style="--i:2"><b>讀文獻</b><a class="fam-chip" href="https://wayhong0928.github.io/thesis-notes-template/">論文筆記庫範本</a></li>
-<li class="fam-stage" style="--i:3"><b>設計與分析</b><a class="fam-chip" href="https://wayhong0928.github.io/thesis-notes-template/">論文筆記庫範本</a></li>
-<li class="fam-stage" style="--i:4"><b>寫論文</b><a class="fam-chip" href="https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html#skill-lite-writing">檢查寫法的提示詞</a></li>
-<li class="fam-stage" style="--i:5"><b>口試與修訂</b><a class="fam-chip" href="https://wayhong0928.github.io/md-to-slides/">md-to-slides</a></li>
-</ol>
-<div class="fam-base fam-on" style="--i:6"><b>每一站都用得到的 AI 工作環境</b><a class="fam-chip" href="https://wayhong0928.github.io/claude-workflow-template/">Claude Code 工作流 template</a><span class="fam-chip fam-here" aria-current="page">AI Agent 筆記<em class="fam-tag">你在這裡</em></span></div>
-<p class="fam-more"><a href="https://wayhong0928.github.io/mis-thesis-guide/pages/ai-thesis-stages.html">看整套流程怎麼走</a></p>
-</div>
-<!-- family:flow:end -->
 
 <section class="fam fam-install" aria-labelledby="fam-install-h">
 <h2 id="fam-install-h">怎麼開始</h2>
 <div class="fam-box">
-<p>本站不用安裝，直接讀。還沒裝過 Claude Code 或 Codex，先照論文指南的<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/ai-quickstart-agent.html">一小時上手</a>裝好，再回來看<a href="pages/commands-cheatsheet.html">新手指令速查</a>和<a href="pages/official-config.html">Claude Code 設定總覽</a>。想把論文工作環境一次裝好，用論文指南的<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/ai-full-install.html">整套安裝</a>。</p>
+<p>本站不用安裝，直接讀。還沒裝過 Claude Code 或 Codex，先照論文指南的<a href="https://wayhong0928.github.io/mis-thesis-guide/pages/ai-quickstart-agent.html">一小時上手</a>裝好，再回來從<a href="pages/agent-basics.html">AI Agent 怎麼運作</a>讀起，要寫說明檔時看<a href="pages/official-config.html">Claude Code 設定總覽</a>。</p>
 </div>
 </section>
 
 <div class="notice">
 <b>閱讀前請先注意</b>
-<p>這是個人整理筆記，不是官方文件；工具與方案變動很快，每頁標註查證日期，請以官方最新說明為準。</p>
+<p>這是個人整理筆記，不是官方文件；工具與方案變動很快，請以官方最新說明為準。</p>
 </div>
 
 <div class="homesearch">
@@ -273,6 +277,16 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 </body>
 </html>
 """
+
+
+def build_redirects():
+    """刪掉的頁各產生一頁轉址，舊網址不會變成 404。"""
+    for slug, (title, name, url) in REDIRECTS.items():
+        out = REDIRECT_TEMPLATE.format(title=html.escape(title), name=html.escape(name),
+                                       url=html.escape(url, quote=True))
+        with open(os.path.join(PAGES, slug + ".html"), "w", encoding="utf-8") as f:
+            f.write(out)
+        print("  ✓ %s.html（轉址到 %s）" % (slug, url))
 
 
 def build_index():
@@ -428,6 +442,7 @@ def build_reading():
 
 if __name__ == "__main__":
     build()
+    build_redirects()
     build_index()
     build_reading()
     print("完成。")

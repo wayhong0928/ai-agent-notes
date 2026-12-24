@@ -1,6 +1,6 @@
 # 把教材做成 SKILL：安裝版與手動版
 
-> 查證日期：2026-12-24（claude.ai 上傳的欄位限制）；2026-10-19（官方評測做法、validate 與 /skill-doctor）；其餘 2026-10-05。方案與功能變動快，請以官方最新說明為準。
+> 查證日期：2026-12-24（claude.ai 上傳的欄位限制）；2026-10-19（官方評測做法、validate 與 /skill-doctor）；其餘 2026-10-05。
 
 這一頁記錄一次真實發生的改造：把一批教材，從「使用者自己複製貼上的提示詞」，變成能用 `/plugin install` 裝進 Claude Code 的 SKILL。前半段是故事，包含一次規則被實務經驗糾正的真實教訓，都沒有美化；後半段是一套任何人都能照抄的步驟。
 
@@ -45,7 +45,7 @@ skills/research-question-audit/
 
 ### 2.2 Plugin：把多個 SKILL 包起來，變成可安裝、可分享的單位
 
-一個 SKILL 是本機資料夾，不透過任何機制也能用（Claude.ai 可以直接把資料夾包成 zip 上傳、Codex 可以用 `$skill-installer` 或直接放進它掃描的路徑，見第九節）。但若要在 Claude Code 裡提供可安裝、可版本化、可持續更新的發布體驗，通常會再包一層 plugin，也就是一個 `.claude-plugin/plugin.json` 加上放在根目錄的 `skills/`（欄位與資料夾配置見[SKILL、Plugin、MCP 與 Subagent](extensions.md)）。這裡只需要記住一件事：**一個 plugin 底下可以放不只一個 SKILL**，這次的案例就是同一個 plugin（`thesis-toolkit`）底下放了 `research-direction-finding`、`research-question-audit` 與 `academic-writing-discipline` 三個 SKILL 資料夾（最後一個 0.7.0 起已移除）。
+一個 SKILL 是本機資料夾，不透過任何機制也能用（Claude.ai 可以直接把資料夾包成 zip 上傳、Codex 可以用 `$skill-installer` 或直接放進它掃描的路徑[3]）。但若要在 Claude Code 裡提供可安裝、可版本化、可持續更新的發布體驗，通常會再包一層 plugin，也就是一個 `.claude-plugin/plugin.json` 加上放在根目錄的 `skills/`（欄位與資料夾配置見[SKILL、Plugin、MCP 與 Subagent](extensions.md)）。這裡只需要記住一件事：**一個 plugin 底下可以放不只一個 SKILL**，這次的案例就是同一個 plugin（`thesis-toolkit`）底下放了 `research-direction-finding`、`research-question-audit` 與 `academic-writing-discipline` 三個 SKILL 資料夾（最後一個 0.7.0 起已移除）。
 
 **要讓別人透過 `/plugin install` 裝得到，還需要再包一層：marketplace。** Marketplace 是由 `.claude-plugin/marketplace.json` 定義的 plugin 目錄，裡面列出這個 marketplace 收錄哪些 plugin、各自的原始碼在哪裡。它不一定要是獨立的 repo，`marketplace.json` 裡每個 plugin 的 `source` 欄位可以用 `./plugins/<plugin名稱>` 這種相對路徑，直接指向同一個 repo 底下的資料夾。使用者的安裝流程分兩步：先把 marketplace 加進自己的 Claude Code（`/plugin marketplace add <repo擁有者>/<marketplace repo>`），再從這個 marketplace 裡挑要裝的 plugin（`/plugin install <plugin名稱>@<marketplace名稱>`）。
 
@@ -73,7 +73,7 @@ skills/research-question-audit/
 
 這個 SKILL 管的是「完全沒有方向、或只有一個模糊領域興趣的人，怎麼收斂出一個具體到能寫成一句話的研究想法」。它跟研究問題稽核（下一節）刻意設計成互補：稽核是「你已經有想法，我來挑毛病」；收斂是「你還沒有想法，我陪你找」。兩者管的階段不一樣，也刻意不重疊。
 
-**這個定位不是憑空想出來的，是研究問題稽核 SKILL 自己留下的接口。** 研究問題稽核的前置檢查段落（`research-question-audit/SKILL.md` 第 1 節）當時就明文寫著：如果使用者連一個模糊方向都沒有，就告訴他「建議先用收斂漏斗（領域 → 主題 → 子題 → 題目 → 研究問題，五層逐步收斂）自己收斂出一個初步方向，帶著具體想法回來，我再幫你稽核」，然後停止，不勉強往下跑判準。這段話指名了方法（收斂漏斗），卻沒有給工具。第三個 SKILL 做的事，就是把這個被指名但沒被實作的方法，做成真正能用的工具。兩個 SKILL 的邊界因此是天然對上的，不需要事後協調。
+**這個定位不是憑空想出來的，是研究問題稽核 SKILL 自己留下的銜接點。** 研究問題稽核的前置檢查段落（`research-question-audit/SKILL.md` 第 1 節）當時就明文寫著：如果使用者連一個模糊方向都沒有，就告訴他「建議先用收斂漏斗（領域 → 主題 → 子題 → 題目 → 研究問題，五層逐步收斂）自己收斂出一個初步方向，帶著具體想法回來，我再幫你稽核」，然後停止，不勉強往下跑判準。這段話指名了方法（收斂漏斗），卻沒有給工具。第三個 SKILL 做的事，就是把這個被指名但沒被實作的方法，做成真正能用的工具。兩個 SKILL 的邊界因此是天然對上的，不需要事後協調。
 
 !!! tip "這段的教訓"
     一個設計良好的 SKILL，會在它拒絕服務的地方，留下下一個 SKILL 該長什麼樣的規格。研究問題稽核沒有含糊帶過「我不管這個」，而是具體寫出了替代方案的形狀（五層漏斗），這讓後續要不要做、做成什麼樣，幾乎不用重新設計。
@@ -154,79 +154,13 @@ skills/research-question-audit/
 
 ---
 
-## 九、最終產出：怎麼安裝
+## 九、最終產出：一個 repo，好幾種介面
 
-完成的東西是一個 repo，[wayhong0928/mis-thesis-skills](https://github.com/wayhong0928/mis-thesis-skills)（MIT 授權，公開），同時身兼 marketplace 跟 plugin 容器：根目錄的 `.claude-plugin/marketplace.json` 用相對路徑指向同一個 repo 裡的 `plugins/thesis-toolkit`，plugin 底下現在有兩個 SKILL：研究方向收斂和研究問題稽核。
+完成的東西是一個 repo，[wayhong0928/mis-thesis-skills](https://github.com/wayhong0928/mis-thesis-skills)，同時身兼 marketplace 跟 plugin 容器，plugin 底下現在有兩個 SKILL，研究方向收斂和研究問題稽核。各介面的安裝步驟寫在 repo 的 [README](https://github.com/wayhong0928/mis-thesis-skills#readme)。
 
-不同介面的安裝方式不一樣，因為不是每個介面都支援 plugin marketplace 這套格式：
+打包時學到的是，動手之前先查清楚目標讀者用哪個介面。`SKILL.md` 是開放標準，Claude Code、claude.ai、Codex 都讀得懂；plugin marketplace 是另一層打包與發布方式，每個介面支援的程度不同，包好了才發現裝不上去就得重來。
 
-| 介面 | 安裝方式 |
-|---|---|
-| **Claude Code** | 先加入 marketplace，再安裝裡面的 plugin，詳細步驟見下方 |
-| **Claude Cowork** | Customize → Plugins → Add marketplace，在欄位填入 `wayhong0928/mis-thesis-skills`，走 GUI 流程；跟 Claude Code 是同一套 marketplace 格式，只是介面換成圖形化 |
-| **Claude.ai 網頁版** | 付費方案（Pro、Max、Team、Enterprise）可在 Customize → Plugins 直接安裝 plugin，也可以用 Add marketplace 加入 GitHub repository 或 git URL；步驟見下方。只想裝單一 SKILL、不想動用 marketplace 時，仍可在 Customize → Skills 上傳單一資料夾包的 zip。上傳時 `description` 最多 1,024 字元、`name` 最多 64 字元[6] |
-| **OpenAI Codex** | 官方也支援 SKILL 這個開放格式（`name`＋`description` 是雙方相容的核心欄位），但走的是不同路徑：Codex 依序掃描目前工作目錄、上層目錄、repo 根目錄底下的 `.agents/skills`，再加上個人層的 `$HOME/.agents/skills` 與系統層的 `/etc/codex/skills`。這不是 Claude Code／Cowork 用的 plugin marketplace 機制（Codex 另有自己的 `codex plugin marketplace` 指令），marketplace 是打包與發布方式，不等於 SKILL 格式本身。[^fresh1]官方文件沒有寫死「從指定 repo 安裝」這個動作要用哪個旗標，`$skill-installer` 官方說明是可以要求它從其他 repository 下載，所以實際做法是用自然語言告訴它路徑，例如在 Codex 裡輸入「請用 `$skill-installer` 從 `https://github.com/wayhong0928/mis-thesis-skills` 這個 repo 的 `plugins/thesis-toolkit/skills/research-question-audit` 路徑安裝這個 SKILL」；也可以不假手安裝指令，直接把該路徑底下的資料夾複製或用 symlink 放進上面任一掃描路徑，兩邊共用同一份檔案。裝新 SKILL 後 Codex 通常會自動偵測到，偵測不到就重開 Codex。Claude Code 專屬的進階欄位（例如工具權限白名單）Codex 不支援，但不會因此壞掉，只是少了那部分免詢問權限的體驗 |
-
-!!! note "為什麼要特別列這張表"
-    同一份 SKILL 在不同介面能不能裝、怎麼裝，取決於各家支援哪一層格式：SKILL.md 本身是開放標準，Claude 生態系用的 plugin marketplace 是另一層打包與發布方式，兩者不能混為一談。動手打包之前先查清楚目標讀者實際用的是哪個介面、走哪一層，免得包好了才發現裝不上去。
-
-### Claude Code 詳細安裝步驟：三種方法任選一種
-
-以下三種方法裝的是同一個東西，效果一樣，差別只在你想自己打指令、用滑鼠點選單，還是懶得記指令、直接請 Claude Code 代勞。指令語法查證自官方文件，版本穩定；選單畫面的按鈕文字會隨版本更新，這裡只描述分頁名稱，不逐字描述按鈕上寫什麼字，避免日後畫面改版跟教學內容對不上。
-
-**方法一：指令法（最建議，兩行打完就好）**
-
-打開 Claude Code，在對話框依序輸入以下兩行，每行輸完按 Enter，等上一行顯示成功訊息再輸入下一行：
-
-第一行，把這個 repo 登記成一個可安裝的 marketplace 來源：
-
-```
-/plugin marketplace add wayhong0928/mis-thesis-skills
-```
-
-第二行，安裝這個 marketplace 裡面實際的 plugin：
-
-```
-/plugin install thesis-toolkit@mis-thesis-skills
-```
-
-`thesis-toolkit@mis-thesis-skills` 這個寫法讀作「安裝 `mis-thesis-skills` 這個 marketplace 裡名叫 `thesis-toolkit` 的 plugin」。一個 marketplace 底下可能放不只一個 plugin，所以要指名裝哪一個，不能只寫 marketplace 名稱。兩行都成功後，開一個新對話，兩個 SKILL（研究方向收斂、研究問題稽核）就會依你貼的內容自動被叫用，不用再手動切換或啟用。
-
-**方法二：互動選單（滑鼠點選，不用背指令）**
-
-在對話框只打 `/plugin`（後面不接任何字），會跳出一個分頁式介面，用 Tab 或 Shift+Tab 在分頁間切換，分頁名稱是 **Discover**（瀏覽可裝的 plugin）、**Installed**（已裝清單）、**Marketplaces**（管理 marketplace 來源）、**Errors**、**Stats**。操作順序：
-
-1. 切到 **Marketplaces** 分頁，把這個 repo（`wayhong0928/mis-thesis-skills`）加進去
-2. 加完後切到 **Discover** 或 **Installed** 分頁，找到 `thesis-toolkit` 這個 plugin
-3. 選擇安裝範圍，會看到 **Install for you (user scope)**、**Install for all collaborators on this repository (project scope)**、**Install for you, in this repo only (local scope)** 三個選項，個人自己用選第一個（user scope）就好[^fresh2]，之後不管開哪個資料夾的對話都能用到
-
-**方法三：直接請 Claude Code 幫你裝**
-
-把 repo 網址複製給 Claude Code，用一般對話的方式請它處理，例如：
-
-```
-請幫我安裝這個 Claude Code plugin marketplace：
-https://github.com/wayhong0928/mis-thesis-skills
-裡面要裝的 plugin 叫 thesis-toolkit。
-```
-
-Claude Code 收到後，實際上做的事跟方法一是同一件事，它會執行對應的安裝指令，只是把「查兩行指令的確切語法」交給它處理，過程中可能會先問你要不要授權它執行。
-
-!!! warning "誠實提醒"
-    這個方法沒有經過官方文件逐版本背書，本站也還沒實測過每個版本都適用；如果它卡住、說做不到，或裝完沒生效，回頭用方法一自己手打那兩行指令。方法一是本站逐字對照官方語法、最容易排錯的方法，但網路狀況、GitHub 權限、Claude Code 版本、管理員政策或 marketplace 格式寫錯，都可能讓任何一種方法失敗，沒有一種寫法能保證每次都成功。
-
-### Claude.ai 網頁版安裝步驟
-
-付費方案（Pro、Max、Team、Enterprise）也能直接裝，不需要 Claude Code：
-
-1. 開左側選單的 **Customize**，切到 **Plugins** 分頁。
-2. 在 Plugins 頁面點 **Add**，再選 **Add marketplace**。[^fresh3]
-3. 選 **Add from a repository**，欄位填入 `wayhong0928/mis-thesis-skills`（GitHub repository 或 git URL 都接受）。
-4. 加入後回到 Plugins 分頁點 **Browse plugins**，找到 `thesis-toolkit` 裝上去。
-
-只想裝單一 SKILL、不想管 marketplace 時，另一條路是把單個 SKILL 資料夾包成 zip，在 Customize → Skills 手動上傳；`description` 最多 1,024 字元。
-
-這條路的 frontmatter 也比 Claude Code 窄。Claude Code 接受它文件裡列的所有欄位，但上傳到 claude.ai、走 Skills API，或用 anthropics/skills 的 `package_skill.py` 打包時，只能用 Agent Skills 規格裡的 `name`、`description`、`license`、`compatibility`、`metadata`、`allowed-tools`[1]。多放了規格不允許的欄位，打包或上傳會直接報錯失敗，不會略過那個欄位[1]。動態注入這類只有 Claude Code 才有的內文功能，在 claude.ai 對話和 API 裡也不會作用[1]。
+同一份 `SKILL.md` 換介面也可能出錯。Claude Code 接受它文件裡列的所有欄位，上傳到 claude.ai 時只能用 `name`、`description`、`license`、`compatibility`、`metadata`、`allowed-tools`，多放別的欄位會直接報錯，不會略過[1]。`description` 在 claude.ai 最多 1,024 字元[6]。想讓兩邊都能用，開頭就只寫這幾個欄位。
 
 ---
 
@@ -320,7 +254,7 @@ SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、�
 
 官方文件也把「有沒有觸發」和「觸發之後有沒有用」分開看。看到 skill 被觸發，只代表 Claude 找到它，不代表它照你的意思做了；要分別量 Claude 在該用的 prompt 上有沒有叫用，以及叫用之後的輸出符不符合預期[1]。官方建議的做法是收集幾個實際會遇到的 prompt，每個都在新的 session 裡跑兩次，一次開著 skill、一次關掉，再比較結果；`skill-creator` plugin 可以在 Claude Code 裡自動跑這套比較[1]。
 
-評測之前，先確認 frontmatter 沒寫壞。YAML 解析失敗時 skill 照樣載入，但欄位全空，Claude 比對不到 `description`，看起來就像「沒觸發」[1]。對 skills 資料夾跑一次 `claude plugin validate`，例如 `claude plugin validate .claude/skills`（v2.1.233 起），就能找出解析失敗的 `SKILL.md`[1]。裝了一陣子之後，再用 `/skill-doctor`（v2.1.252 起）看每個 skill 每回合佔多少 context、多常被用到，決定哪些該關[1]。
+評測之前，先確認 frontmatter 沒寫壞。YAML 解析失敗時 skill 照樣載入，但欄位全空，Claude 比對不到 `description`，看起來就像「沒觸發」[1]。對 skills 資料夾跑一次 `claude plugin validate`，例如 `claude plugin validate .claude/skills`，就能找出解析失敗的 `SKILL.md`[1]。裝了一陣子之後，再用 `/skill-doctor` 看每個 skill 每回合佔多少 context、多常被用到，決定哪些該關[1]。
 
 ### 7. 分層發布
 
@@ -328,42 +262,15 @@ SKILL.md 正文本身幾乎都要整份貼，流程邏輯、檢查點定義、�
 
 ---
 
-## 本頁重點回顧
-
-- 起點是一條很多教學都提過的經驗法則：連續貼第三次同樣的提示詞，就該包成 SKILL。這次是親自示範一次完整的過程，案例雖然取材自論文寫作，方法本身跟領域無關。
-- SKILL 是資料夾＋`SKILL.md`，靠 `description` 決定觸發時機，用 progressive disclosure 分層展開內容，平常不佔用對話脈絡；Plugin 是把多個 SKILL 包起來、在 Claude Code 裡可安裝可分享的單位（Claude.ai 直接上傳 zip、Codex 直接放進掃描路徑則不需要 Plugin 這層）；Marketplace 是由 `.claude-plugin/marketplace.json` 定義的 plugin 目錄，可以獨立成一個 repo，也可以跟它收錄的 plugin 放在同一個 repo，要先加 marketplace 再裝 plugin。
-- 架構決策先做窄後做寬：單一階段起步，用 plugin marketplace 格式，未來加階段只是加資料夾，不用重新設計。
-- 當時三個 SKILL 分工清楚：一個管還沒有方向的人怎麼收出一個方向，一個管研究設計邏輯站不站得住腳，一個管文字與格式品質（0.7.0 起已移除），各自從不同的來源提煉。
-- 一個設計良好的 SKILL，會在它拒絕服務的地方留下下一個 SKILL 該長什麼樣的規格：研究問題稽核指名了收斂漏斗這個方法卻沒給工具，第三個 SKILL 補的正是那個工具。
-- 同一個目標下的不同起點，未必都該走同一條流程：延伸老師計畫這條起步策略本質是可行性判斷，不是興趣判斷，刻意跳過收斂漏斗直接交棒稽核，比硬塞進主流程划算。
-- 規則寫得太死一樣會出錯：因果動詞規則被使用者的實務經驗糾正，教訓是規則要留有條件允許的空間，不是非黑即白的禁用詞清單。
-- 動手改一份設定檔之前先確認它是輸入還是輸出：手動改建置產出物不但不生效，下次建置還會被整個覆寫，要用產出物本身（html 檔案是否真的出現）驗收，不能只看自己有沒有寫入成功。
-- 評測不能省，而且要誠實面對「差異不大」這種結果：SKILL 的價值常常是一致性與覆蓋率，不是能力升級；評測也真的抓到一個輸出格式的缺口並修好。三個 SKILL 當時都做過評測，後來加上和提示詞的比較，才決定拿掉一個。
-- 結構化檢查清單本身也可能變成新的盲點：一次評測抓到判準本身把稽核者的注意力鎖進清單規定要查的點，反而錯過清單沒設計到的更深層問題：沒有清單的基準版靠一般批判性閱讀，反而抓到了清單版漏掉的核心破綻。清單保證覆蓋率，不保證沒有盲區，這兩者不能混為一談。
-- 稽核報告只列問題清單還不夠，主動邀請、同意才進入的逐項引導模式，是把「知道有問題」帶到「解決問題」的關鍵一步。
-- 同一份 SKILL 在不同介面能不能裝、怎麼裝不一樣，動手包裝前先確認目標介面支不支援 plugin marketplace 格式；Codex 走的是 `.agents/skills` 這條完全不同的路徑，有自己的 `$skill-installer` 安裝指令。
-- 沒有 Claude Code／Codex 的讀者也能用：把 SKILL.md 正文＋判斷為必要的 references 一起貼給任何對話式 AI，並明講「不要用自己的判斷取代規則」；哪些 references 非貼不可，判斷標準是拿掉它對應的檢查點還能不能執行，這個手動版本身沒有跑過評測，效果不保證跟真 SKILL 一致。
-- 把教材變成 SKILL 的七步，跟具體內容無關：盤點原料、去重分層、授權檢查、可檢查化、正反例、真實評測、分層發布。
-
----
-
 ## 資料來源
 
 | 標記 | 來源 | URL |
 |---|---|---|
-| [1] | Extend Claude with skills（SKILL.md 結構、放置位置）[^fresh5] | <https://code.claude.com/docs/en/skills> |
-| [2] | Plugin manifest reference（plugin.json、目錄結構限制） | <https://code.claude.com/docs/en/plugins/manifest-reference>[^fresh6] |
+| [1] | Extend Claude with skills（SKILL.md 結構、放置位置） | <https://code.claude.com/docs/en/skills> |
+| [2] | Plugin manifest reference（plugin.json、目錄結構限制） | <https://code.claude.com/docs/en/plugins/manifest-reference> |
 | [3] | Build skills（Codex/ChatGPT Skills 掃描路徑、`$skill-installer`、與 Plugins 關係） | <https://learn.chatgpt.com/docs/build-skills> |
-| [4] | Use plugins in Claude（Claude.ai 網頁版／Cowork 安裝 plugin、Add marketplace 的步驟） | <https://support.claude.com/en/articles/13837440-use-plugins-in-claude> |
 | [5] | wayhong0928/mis-thesis-skills（本頁案例的實際 repo） | <https://github.com/wayhong0928/mis-thesis-skills> |
 | [6] | How to create custom skills（`description` 上限 1,024 字元，2026-12-24 查） | <https://support.claude.com/en/articles/12512198-how-to-create-custom-skills> |
-| [7] | Create a marketplace（marketplace 可與 plugin 同一個 repo，相對路徑 `source`） | <https://code.claude.com/docs/en/plugins/create-marketplace>[^fresh7] |
+| [7] | Create a marketplace（marketplace 可與 plugin 同一個 repo，相對路徑 `source`） | <https://code.claude.com/docs/en/plugins/create-marketplace> |
 
-延伸：[SKILL、Plugin、MCP 與 Subagent](extensions.md)｜[Claude Code + Codex 協作](claude-codex.md)｜[AI 代理工具懶人包（原站）](https://wayhong0928.github.io/mis-thesis-guide/pages/ai-agents.html)｜[AI 提示詞範本（原站）](https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html)
-
-[^fresh1]: 2026-10-05 依官方原文更新，出處：<https://learn.chatgpt.com/docs/developer-commands?surface=cli>
-[^fresh2]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/plugins/install>
-[^fresh3]: 2026-10-05 依官方原文更新，出處：<https://support.claude.com/en/articles/13837440-use-plugins-in-claude>
-[^fresh5]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/skills>
-[^fresh6]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/plugins/manifest-reference>
-[^fresh7]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/plugins/create-marketplace>
+延伸：[SKILL、Plugin、MCP 與 Subagent](extensions.md)｜[Claude Code + Codex 協作](claude-codex.md)｜[論文指南的 AI 提示詞範本](https://wayhong0928.github.io/mis-thesis-guide/pages/prompts.html)

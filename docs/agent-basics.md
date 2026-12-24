@@ -1,6 +1,6 @@
 # AI Agent 怎麼運作
 
-> 查證日期：2026-10-05。方案與功能變動快，請以官方最新說明為準。
+> 查證日期：2026-12-24（第三節）；其餘 2026-10-05。方案與功能變動快，請以官方最新說明為準。
 
 你跟 ChatGPT 或 Claude 網頁版聊天時，發生的事情很單純：你打字、模型回一段文字、結束。這頁要講的是另一種東西，叫「agent」（代理），中文教材常譯「AI 代理」。它跟聊天機器人的差別在於多了工具，跟一個會反覆執行的迴圈。搞懂這個差異，才看得懂後面 SKILL、MCP、Subagent 這些機制到底在解決什麼問題。
 
@@ -33,42 +33,26 @@ Agent 多了兩個東西：**工具**跟**迴圈**。Claude Code 的官方文件
 
 為什麼會滿？兩個原因加在一起。一是視窗本身有上限，做得越多、讀得越多，累積的內容自然越多；二是模型的注意力機制本身，讓內容越長，模型從中間精準抓出某一句話的能力越弱，官方研究稱這個現象是「context rot」：隨著視窗裡的 token 數增加，模型從中準確回想資訊的能力會下降，而且是漸進式的衰退，不是忽然斷崖式失憶[3]。舉例來說，一場很長的對話裡，你在最前面交代過「不要動 `data/raw/` 資料夾」，這類早期講過的限制條件，到對話後段就可能被模型忽略，不是它故意不聽，是回想的準確度已經隨著內容變長而下降。
 
-滿了之後會發生什麼事？Claude Code 會自動處理，但代價是舊資訊可能被犧牲：「它會先清掉比較舊的工具輸出，需要的話再把整段對話做摘要。你的原始需求跟關鍵程式碼片段會被保留，但對話早期的詳細指示可能會遺失」[2]。這也是為什麼官方建議把「一定要記住的規則」寫進 CLAUDE.md 這類常駐檔案，不要只講一次就指望它記得，對話一旦被摘要壓縮過，早期講的細節本來就有可能保不住[2]。
+滿了之後會發生什麼事？Claude Code 會自動把整段對話濃縮成摘要，代價是舊資訊可能被犧牲：摘要會保留你提過的需求和關鍵程式碼片段，對話早期的詳細指示可能會遺失[2]。這也是為什麼官方建議把「一定要記住的規則」寫進 CLAUDE.md 這類常駐檔案，不要只講一次就指望它記得，對話一旦被摘要壓縮過，早期講的細節本來就有可能保不住[2]。
 
 那「新開一個對話」跟「等它自動壓縮」有什麼不同？壓縮（compaction）是在同一個對話裡，把舊內容摘要濃縮之後繼續用同一個上下文；新開一個對話（Claude Code 裡是新的 session）則是完全重置，帶著全新的上下文視窗，不記得上一個對話的任何細節，除非你自己把重點寫進 CLAUDE.md 或機制上自動累積的記憶檔案裡[2][4]。官方對「一直反覆修正同一個錯誤，卻越改越糟」這種情況的建議，正是新開一個對話重新開始，而不是在已經被錯誤答案汙染過的上下文裡繼續修。這代表新開對話有時候是止血的辦法[4]。
 
 ## 三、工具權限與沙箱：為什麼要先問過你
 
-Agent 能真的去改你的檔案、跑你的指令，這正是它最有價值也最危險的地方。兩家主要的代理型工具都在動手前設了預設防線，只是切法不太一樣；其中 Claude Code 從 v2.1.283 起，終端機與 VS Code 互動 session 的內建起始模式是 auto（由背景分類器先審過動作），不再是每次先問你的 Manual。[^fresh1]
+Agent 能真的去改你的檔案、跑你的指令，這正是它最有價值也最危險的地方。兩家主要的代理型工具都有兩層防線可以設，一層是權限，決定動手前要不要先問你；一層是沙箱，在指令跑起來之後，由作業系統限制它碰得到哪些檔案和網路。Claude Code 的沙箱不支援原生 Windows，要在 WSL2（Windows 裡的 Linux 環境）裡用。
 
-### Claude Code 的 permission modes
+各有哪些模式、預設是哪一種，會隨版本改，直接看 [Claude Code 的權限模式](https://code.claude.com/docs/en/permission-modes)[5]與 [Codex 的沙箱說明](https://learn.chatgpt.com/docs/sandboxing)[6]。
 
-官方文件目前列出六種 permission mode，但 `Shift+Tab` 只在其中三種之間循環（`default → acceptEdits → plan → default`），其他幾種要另外設定或啟用之後才會加入。官方原文提醒「不是每種模式都在預設循環裡」（"Not every mode is in the default cycle."）[5][8]：
+### 動手前先 commit：`/rewind` 有些改動退不回去
 
-| 模式 | 行為 | 在 `Shift+Tab` 循環裡嗎 |
-|---|---|---|
-| **default**（介面顯示 Manual） | 每次要編輯檔案或跑指令都先問你 | 是，循環起點 |
-| **acceptEdits** | 編輯檔案跟常見的檔案系統指令（`mkdir`、`mv` 之類）自動放行，其他指令仍會問 | 是 |
-| **plan** | 只讀檔、只探索，不動你的原始檔案 | 是 |
-| **auto** | 背景有一個分類器幫你先審過大部分動作，只擋下真正危險的 | auto mode 對目前 session 可用時就會加進循環（官方列的方案條件已是所有方案）[^fresh2] |
-| **dontAsk** | 原本要問你的動作直接拒絕，只執行已經核准的工具 | 不會，永遠要另外設定 |
-| **bypassPermissions** | 完全跳過詢問；官方警告只該在容器或虛擬機這類隔離環境使用，因為連 `.git`、`.claude` 這類受保護路徑也會一起放行 | 預設不在循環裡，要先用 `--permission-mode bypassPermissions` 之類的旗標或設定啟用，啟用後才會插進 `plan` 之後 |
+Claude Code 會在你每次送出要求時留一個復原點（checkpoint），改壞了用 `/rewind` 退回去。它只管 Claude 用檔案編輯工具改的東西，有幾種情況要自己留意[8]：
 
-設定檔（`settings.json`）裡還可以更細緻地指定 allow／ask／deny 規則。這幾種更進階的設定寫法，見[Claude Code 設定總覽](official-config.md)。
+- **只被 Bash 指令改過的檔案**不追蹤，倒回去之後還是改過的樣子。
+- **多數 subagent（Claude 派出去另開視窗做事的分身）改的檔案**退不了，除非 Claude 在你的對話裡已經編輯過同一個檔。
+- **符號連結和硬連結的檔案**，還原時會跳過。
+- **你自己或另一個 session 後來對同一個檔做的修改**，還原時可能一起被蓋掉。
 
-### Codex 的 sandbox modes
-
-Codex 用三段式的沙箱模式決定它能碰到什麼[6]：
-
-| 模式 | 能做什麼 |
-|---|---|
-| **read-only** | 只能檢視，不能改任何東西 |
-| **workspace-write**（本機預設） | 可以在你指定的工作區內編輯檔案、跑指令 |
-| **danger-full-access** | 移除所有檔案系統與網路邊界，等於完全不設防 |
-
-搭配沙箱模式的是核准政策（approval policy），預設是 `on-request`：Codex 遇到超出目前沙箱範圍的動作，會停下來問你[6]。
-
-兩家工具的邏輯其實一致：**風險越高的動作，越需要人在場核准**，差別只在於「用一個分類器幫你先篩一輪」還是「用固定的三段式沙箱切好邊界」。
+所以讓 Claude 跑會動到檔案的指令、或派 subagent 之前，先確認資料夾在 Git（替檔案存下每一版的工具）裡，而且目前的狀態已經 commit（存成一版），出事時才有地方退。Checkpoint 是給 session 內快速復原用的，要長久保留的版本歷史，繼續靠 Git[8]。
 
 ## 四、workflow 跟 agent，官方怎麼分
 
@@ -166,16 +150,13 @@ Anthropic 也提醒，agent 要能自主運作，關鍵是每一步都要能從�
 
 | 標記 | 來源 | URL |
 |---|---|---|
-| [1] | How Claude Code works（agentic loop、permission modes） | <https://code.claude.com/docs/en/how-claude-code-works> |
+| [1] | How Claude Code works（agentic loop） | <https://code.claude.com/docs/en/how-claude-code-works> |
 | [2] | 同上，The context window 一節 | <https://code.claude.com/docs/en/how-claude-code-works> |
 | [3] | Effective context engineering for AI agents（context rot） | <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents> |
 | [4] | Best practices for Claude Code（反覆修正同一錯誤時改用 `/clear`） | <https://code.claude.com/docs/en/best-practices> |
-| [5] | Settings files and precedence；Configure permissions（permission modes、bypassPermissions 警告） | <https://code.claude.com/docs/en/settings>、<https://code.claude.com/docs/en/permissions> |
+| [5] | Choose a permission mode（Claude Code 的權限模式） | <https://code.claude.com/docs/en/permission-modes> |
 | [6] | Codex sandboxing（三段式沙箱模式、核准政策） | <https://learn.chatgpt.com/docs/sandboxing> |
 | [7] | Building effective agents（workflow 與 agent 的定義） | <https://www.anthropic.com/engineering/building-effective-agents> |
-| [8] | Choose a permission mode（六種模式清單、`Shift+Tab` 循環規則） | <https://code.claude.com/docs/en/permission-modes> |
+| [8] | Checkpointing（`/rewind` 的追蹤範圍與限制） | <https://code.claude.com/docs/en/checkpointing> |
 
 延伸：[SKILL、Plugin、MCP 與 Subagent](extensions.md)｜[把 AI 代理的工作環境設計得可靠](harness.md)
-
-[^fresh1]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/permission-modes>
-[^fresh2]: 2026-10-05 依官方原文更新，出處：<https://code.claude.com/docs/en/permission-modes>
